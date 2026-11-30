@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-11-29T11:08:02.600Z",
-  "totalDownloads": 2686,
+  "updatedAt": "2026-11-30T12:30:24.198Z",
+  "totalDownloads": 2708,
   "projects": {
     "personal-kiosk": 81,
     "shitufa": 80,
@@ -9,8 +9,8 @@
     "purification-board": 70,
     "authenticator": 2,
     "goodmusic": 17,
-    "between-times": 225,
-    "work-clock": 1760,
+    "between-times": 228,
+    "work-clock": 1779,
     "backtrack": 1,
     "channel-center-desktop": 63
   },
@@ -79,13 +79,13 @@
       "htmlUrl": "https://github.com/Lev-Good/goodmusic-releases/releases/tag/v1.2.0"
     },
     "between-times": {
-      "tag": "v1.8.6",
-      "version": "1.8.6",
-      "name": "בין הזמנים 1.8.6",
-      "publishedAt": "2026-11-27T02:59:25Z",
-      "exeUrl": "https://github.com/Lev-Good/Between-times/releases/download/v1.8.6/Setup.1.8.6.exe",
+      "tag": "v1.8.7",
+      "version": "1.8.7",
+      "name": "בין הזמנים 1.8.7",
+      "publishedAt": "2026-11-30T09:37:04Z",
+      "exeUrl": "https://github.com/Lev-Good/Between-times/releases/download/v1.8.7/Setup.1.8.7.exe",
       "zipUrl": null,
-      "htmlUrl": "https://github.com/Lev-Good/Between-times/releases/tag/v1.8.6"
+      "htmlUrl": "https://github.com/Lev-Good/Between-times/releases/tag/v1.8.7"
     },
     "work-clock": {
       "tag": "v1.2.3",
