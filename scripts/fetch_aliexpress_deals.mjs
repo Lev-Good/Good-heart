@@ -19,23 +19,18 @@ const POSTS_PER_RUN = Number(process.env.ALIEXPRESS_POSTS_PER_RUN || 3);
 const MIN_SALES = Number(process.env.ALIEXPRESS_MIN_SALES || 40);
 const MIN_RATING_PCT = Number(process.env.ALIEXPRESS_MIN_RATING_PCT || 90);
 const MIN_COMMISSION_PCT = Number(process.env.ALIEXPRESS_MIN_COMMISSION_PCT || 5);
-const MIN_PRICE_ILS = Number(process.env.ALIEXPRESS_MIN_PRICE_ILS || 10);
+const MIN_PRICE_ILS = Number(process.env.ALIEXPRESS_MIN_PRICE_ILS || 0);
 const MAX_PRICE_ILS = Number(process.env.ALIEXPRESS_MAX_PRICE_ILS || 450);
 const DRY_RUN = String(process.env.DRY_RUN || '0') === '1';
 
-const SEARCH_QUERIES = [
-  'cool smart home gadget',
-  'unique kitchen gadget',
-  'creative desk gadget',
-  'magnetic home organizer',
-  'mini portable gadget',
-  'smart led sensor light',
-  'useful home improvement tool',
-  'creative coffee gadget',
-  'smart storage organizer',
-  'portable mini vacuum cleaner',
-  'digital kitchen scale timer',
-  'usb rechargeable gadget'
+// קטגוריות-על רחבות ונקיות באליאקספרס (מיליוני מוצרים, ללא חזרה על אותם פריטים)
+const BROAD_CATEGORIES = [
+  { id: '44', label: 'Consumer Electronics' },
+  { id: '15', label: 'Home & Garden' },
+  { id: '7', label: 'Computer & Office' },
+  { id: '1420', label: 'Tools' },
+  { id: '13', label: 'Home Improvement' },
+  { id: '34', label: 'Automobiles & Accessories' }
 ];
 
 // מילות חסימה מחמירות (תואם נטפרי וקדושת המחנה)
@@ -101,8 +96,8 @@ function getHebrewCopyFallback(product) {
   };
 }
 
-function pickRandomQueries(count = 3) {
-  const copy = [...SEARCH_QUERIES];
+function pickRandomCategories(count = 3) {
+  const copy = [...BROAD_CATEGORIES];
   for (let i = copy.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [copy[i], copy[j]] = [copy[j], copy[i]];
@@ -122,14 +117,14 @@ function signAliExpressParams(params) {
     .toUpperCase();
 }
 
-async function queryAliExpressProducts(keywords, pageNo = 1) {
+async function queryAliExpressProductsByCategory(categoryId, pageNo = 1) {
   const params = {
     app_key: ALIEXPRESS_APP_KEY,
     method: 'aliexpress.affiliate.product.query',
     sign_method: 'sha256',
     timestamp: String(Date.now()),
     tracking_id: ALIEXPRESS_TRACKING_ID,
-    keywords,
+    category_ids: String(categoryId),
     page_no: String(pageNo),
     page_size: '20',
     sort: 'LAST_VOLUME_DESC',
@@ -305,21 +300,21 @@ async function main() {
   const existingDeals = loadExistingDeals();
   const existingIds = new Set(existingDeals.map((d) => d.external_id || `aliexpress:${d.id}`).filter(Boolean));
 
-  const queries = pickRandomQueries(3);
+  const categories = pickRandomCategories(3);
   const byId = new Map();
 
-  for (const q of queries) {
+  for (const cat of categories) {
     try {
-      const pageNo = Math.floor(Math.random() * 3) + 1;
-      const items = await queryAliExpressProducts(q, pageNo);
-      console.log(`[AliExpress] "${q}" (page ${pageNo}): fetched ${items.length} items`);
+      const pageNo = Math.floor(Math.random() * 15) + 1;
+      const items = await queryAliExpressProductsByCategory(cat.id, pageNo);
+      console.log(`[AliExpress] category ${cat.id} (${cat.label}, page ${pageNo}): fetched ${items.length} items`);
       for (const p of items) {
         if (isGoodProduct(p) && !byId.has(String(p.product_id))) {
-          byId.set(String(p.product_id), { ...p, _query: q });
+          byId.set(String(p.product_id), { ...p, _query: `cat:${cat.id}:${cat.label}` });
         }
       }
     } catch (err) {
-      console.warn(`[AliExpress] "${q}" failed: ${err.message}`);
+      console.warn(`[AliExpress] category ${cat.id} (${cat.label}) failed: ${err.message}`);
     }
   }
 

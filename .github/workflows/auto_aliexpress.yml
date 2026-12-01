@@ -33,7 +33,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ALIEXPRESS_POSTS_PER_RUN: '3'
           ALIEXPRESS_MIN_SALES: '40'
-          ALIEXPRESS_MIN_PRICE_ILS: '10'
+          ALIEXPRESS_MIN_PRICE_ILS: '0'
           ALIEXPRESS_MAX_PRICE_ILS: '450'
         run: node scripts/fetch_aliexpress_deals.mjs
 
