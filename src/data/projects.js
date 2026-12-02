@@ -1,6 +1,34 @@
 /** Project catalog for לב טוב דיגיטל — migrated from source PROJECT_DATA */
 export const projects = [
   {
+    "id": "framefit",
+    "title": "FrameFit",
+    "subtitle": "תוכנה ל-Windows להתאמת שולחן העבודה לשטח המסך הגלוי בפועל",
+    "category": "desktop",
+    "icon": "fa-solid fa-crop-simple",
+    "colorClass": "in",
+    "githubRepos": ["Lev-Good/FrameFit"],
+    "description": "FrameFit היא תוכנה ייעודית ל-Windows עם ממשק עברי מלא, המתאימה את שולחן העבודה לשטח המסך שגלוי בפועל כאשר מסגרת דקורטיבית, מסגרת עץ או מתקן תצוגה מכסים חלק משולי המסך — כולל תמיכה מלאה בשוליים לא-סימטריים. התוכנה מאפשרת להגדיר לכל צד בנפרד כמה פיקסלים מוסתרים, לצפות בתצוגה מקדימה בזמן אמת, להשחיר את השוליים המתים ולוודא שחלונות מסך-מלא, חלונות מוגדלים וסמן העכבר יישארו אך ורק בתוך האזור הגלוי.",
+    "guide": "<ul><li><strong>הורדה והתקנה ללא הרשאות מנהל:</strong> ניתן לבחור בין מתקין רגיל (<code>FrameFit-v0.1.4-x64.msi</code>) היוצר קיצור דרך בתפריט התחל, לבין גרסה ניידת בקובץ יחיד (<code>FrameFit-v0.1.4-win-x64-portable.exe</code>). שתי הגרסאות כוללות את .NET 10 מובנה ואינן דורשות הרשאות מנהל.</li><li><strong>הגדרת שוליים לכל צד בנפרד:</strong> קובעים בדיוק כמה פיקסלים מוסתרים למעלה, למטה, מימין ומשמאל (גם בצורה לא-סימטרית), ורואים תצוגה מקדימה חיה על המסך.</li><li><strong>שמירה על שטח גלוי בלבד:</strong> השוליים המוסתרים מושחרים, וחלונות מוגדלים, מסך-מלא וסמן העכבר מותאמים להישאר אך ורק באזור הגלוי.</li><li><strong>בטיחות ומקש חירום גלובלי:</strong> כל שינוי הפיך לחלוטין — תצוגה מקדימה מתבטלת אוטומטית אחרי 20 שניות ללא אישור, ולחיצה על <code>Ctrl + Alt + Shift + F12</code> משחזרת את Windows למצב נקי בכל רגע.</li><li><strong>קוד פתוח (MIT):</strong> פותח ב-C# / .NET 10 / WPF תחת רישיון MIT חופשי לשימוש, שינוי והפצה.</li></ul>",
+    "links": [
+      {
+        "text": "הורדת מתקין MSI (v0.1.4) <i class=\"fa-solid fa-download\"></i>",
+        "url": "https://github.com/Lev-Good/FrameFit/releases/download/v0.1.4/FrameFit-v0.1.4-x64.msi",
+        "className": "btn-primary"
+      },
+      {
+        "text": "גרסה ניידת Portable (v0.1.4) <i class=\"fa-solid fa-bolt\"></i>",
+        "url": "https://github.com/Lev-Good/FrameFit/releases/download/v0.1.4/FrameFit-v0.1.4-win-x64-portable.exe",
+        "className": "btn-secondary"
+      },
+      {
+        "text": "מאגר הפרויקט ב-GitHub <i class=\"fa-brands fa-github\"></i>",
+        "url": "https://github.com/Lev-Good/FrameFit",
+        "className": "btn-secondary"
+      }
+    ]
+  },
+  {
     "id": "mishnat-yosef",
     "title": "מוסיף למשנת",
     "subtitle": "תוסף כרום להוספת פונקציות מיוחדות לאתר משנת יוסף",
