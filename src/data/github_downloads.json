@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-12-08T13:44:53.394Z",
-  "totalDownloads": 2963,
+  "updatedAt": "2026-12-09T15:38:53.727Z",
+  "totalDownloads": 2982,
   "projects": {
-    "personal-kiosk": 82,
-    "shitufa": 90,
+    "personal-kiosk": 83,
+    "shitufa": 91,
     "daily-tasks": 176,
-    "torah-ai": 234,
-    "purification-board": 82,
+    "torah-ai": 235,
+    "purification-board": 83,
     "authenticator": 6,
     "goodmusic": 17,
     "between-times": 274,
-    "work-clock": 1933,
-    "backtrack": 1,
-    "channel-center-desktop": 68
+    "work-clock": 1946,
+    "backtrack": 2,
+    "channel-center-desktop": 69
   },
   "latestReleases": {
     "personal-kiosk": {
