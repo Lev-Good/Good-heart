@@ -30,7 +30,7 @@
   </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NCWH7BZB"></script>
 
-  <link rel="stylesheet" href="./src/styles/v3.css?v=4.1.0" />
+  <link rel="stylesheet" href="./src/styles/v3.css?v=5.0.0" />
 </head>
 <body>
   <div id="reading-progress" class="reading-progress"></div>
@@ -39,7 +39,10 @@
     <div class="nav-inner">
       <a class="brand" href="./index.html">
         <img src="./assets/logo-animated.gif" alt="לוגו לב טוב דיגיטל" class="brand-logo-gif" />
-        <span>לב טוב דיגיטל</span>
+        <span class="brand-text-wrap">
+          <span>לב טוב דיגיטל</span>
+          <span class="brand-sub">בלוג אישי • פיתוח ותוכנות</span>
+        </span>
       </a>
 
       <nav class="nav-links" aria-label="ניווט ראשי">
@@ -63,10 +66,15 @@
   <main class="page-main">
     <div class="container">
       <article class="article-wrap">
-        <div style="margin-bottom:1.25rem;">
-          <a href="./index.html" class="btn-secondary" style="font-size:0.86rem;">
+        <div class="post-top-bar">
+          <a href="./index.html" class="btn-secondary">
             <i class="fa-solid fa-arrow-right"></i> חזרה לכל הפוסטים
           </a>
+          <div class="post-breadcrumb">
+            <a href="./index.html"><i class="fa-solid fa-house"></i> ראשי</a>
+            <i class="fa-solid fa-angle-left"></i>
+            <span>קריאת פוסט</span>
+          </div>
         </div>
 
         <header id="post-header" class="article-header">
@@ -80,7 +88,10 @@
 
         <!-- Reactions Bar -->
         <section class="reactions-box" aria-label="תגובות מהירות">
-          <div class="reactions-title">אהבת את הפוסט? השאר תגובה מהירה:</div>
+          <div class="reactions-title">
+            <i class="fa-solid fa-star"></i>
+            <span>אהבת את הפוסט? השאר תגובה מהירה:</span>
+          </div>
           <div id="reactions-bar" class="reactions-bar"></div>
         </section>
 
@@ -90,15 +101,15 @@
 
         <!-- Mini-Forum Comments (Public & Private) -->
         <section class="forum-section lazy-section" aria-label="תגובות והודעות">
-          <div style="display:flex; align-items:center; gap:0.55rem; margin-bottom:1rem;">
-            <i class="fa-solid fa-comments" style="color:var(--accent); font-size:1.25rem;"></i>
-            <h2 style="margin:0; font-family:var(--font-display); font-size:1.35rem;">תגובות ושיח</h2>
+          <div class="forum-header">
+            <span class="forum-header-icon"><i class="fa-solid fa-comments"></i></span>
+            <h2>תגובות ושיח</h2>
           </div>
 
           <form id="comment-form" class="forum-composer">
             <div id="replying-banner" class="replying-banner">
               <span><i class="fa-solid fa-reply"></i> משיב לתגובה של <strong id="replying-to-name"></strong></span>
-              <button type="button" id="cancel-reply-btn" style="border:none; background:transparent; color:inherit; cursor:pointer; font-weight:800;">ביטול</button>
+              <button type="button" id="cancel-reply-btn" class="reply-cancel-btn">ביטול</button>
             </div>
             <div class="privacy-toggle" role="tablist">
               <button type="button" id="tab-public" class="privacy-tab active" role="tab" aria-selected="true">
@@ -109,7 +120,7 @@
               </button>
             </div>
 
-            <div id="privacy-hint" style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.85rem;">
+            <div id="privacy-hint" class="privacy-hint-text">
               התגובה תוצג לכולם מתחת לפוסט.
             </div>
 
@@ -132,13 +143,46 @@
   </main>
 
   <footer class="site-footer lazy-section">
-    <div class="container footer-inner">
-      <div>© 2026 לב טוב דיגיטל — מערכות טכנולוגיות עם נשמה</div>
-      <div class="footer-links">
-        <a href="./index.html">בלוג</a>
-        <a href="./software.html">תוכנות ופרויקטים</a>
-        <a href="./about.html">אודות</a>
-        <a href="./privacy.html">מדיניות פרטיות</a>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-block">
+          <div class="footer-brand-title">
+            <span class="footer-brand-icon"><i class="fa-solid fa-code"></i></span>
+            <span>לב טוב דיגיטל</span>
+          </div>
+          <p class="footer-brand-desc">
+            בלוג אישי, מדריכי טכנולוגיה וקטלוג של 46 תוכנות, תוספים וכלים חכמים — מערכות טכנולוגיות עם נשמה לציבור הירא לדבר ה'.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title"><i class="fa-solid fa-compass"></i> ניווט מהיר</h4>
+          <div class="footer-col-links">
+            <a href="./index.html"><i class="fa-solid fa-pen-nib"></i> בלוג אישי</a>
+            <a href="./software.html"><i class="fa-solid fa-cubes"></i> תוכנות ופרויקטים</a>
+            <a href="./about.html"><i class="fa-solid fa-user"></i> אודות</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title"><i class="fa-solid fa-link"></i> שירותים וקישורים</h4>
+          <div class="footer-col-links">
+            <a href="./rss.xml"><i class="fa-solid fa-rss"></i> פיד RSS לעדכונים</a>
+            <a href="./privacy.html"><i class="fa-solid fa-shield-halved"></i> מדיניות פרטיות</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-inner">
+        <div>© 2026 לב טוב דיגיטל — מערכות טכנולוגיות עם נשמה</div>
+        <div class="footer-links">
+          <a href="./index.html">בלוג</a>
+          <a href="./software.html">תוכנות ופרויקטים</a>
+          <a href="./about.html">אודות</a>
+          <a href="./privacy.html">מדיניות פרטיות</a>
+        </div>
       </div>
     </div>
   </footer>
