@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>פאנל ניהול הבלוג — לב טוב דיגיטל</title>
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Heebo:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles/v3.css?v=3.0.0" />
+  <style>
+    .admin-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow-sm); margin-bottom: 1.5rem; }
+    .editor-toolbar { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.55rem; background: var(--surface-2); border: 1px solid var(--border-strong); border-bottom: none; border-radius: 12px 12px 0 0; }
+    .editor-toolbar button { padding: 0.35rem 0.65rem; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 700; cursor: pointer; font-size: 0.85rem; }
+    .editor-toolbar button:hover { border-color: var(--accent); color: var(--accent); }
+    .rich-editor { min-height: 280px; padding: 1rem; border: 1px solid var(--border-strong); border-radius: 0 0 12px 12px; background: var(--bg); color: var(--text); outline: none; line-height: 1.8; }
+    .rich-editor img { max-width: 100%; border-radius: 10px; margin: 0.75rem 0; }
+    .admin-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html">
+        <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Fountain%20Pen.png" alt="" class="icon-3d" />
+        <span>ניהול הבלוג — לב טוב</span>
+      </a>
+      <div class="nav-actions">
+        <a class="btn-secondary" href="./index.html">צפייה באתר</a>
+        <button id="logout-btn" class="btn-secondary" style="display:none;">התנתק</button>
+        <button id="theme-toggle" class="icon-btn" aria-label="החלפת מצב תצוגה"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container" style="max-width:920px;">
+      <!-- Login View -->
+      <section id="login-section" class="admin-card" style="max-width:440px; margin:3rem auto;">
+        <h1 style="margin:0 0 0.5rem; font-family:var(--font-display); font-size:1.5rem;">כניסת מנהל</h1>
+        <p style="margin:0 0 1.25rem; color:var(--text-muted); font-size:0.92rem;">התחבר עם חשבון ה-Supabase שלך כדי לכתוב פוסטים, להעלות תמונות ולקרוא הודעות פרטיות.</p>
+        <form id="login-form" style="display:flex; flex-direction:column; gap:0.85rem;">
+          <input id="login-email" class="input-field" type="email" placeholder="אימייל" required />
+          <input id="login-password" class="input-field" type="password" placeholder="סיסמה" required />
+          <button type="submit" class="btn-primary w-full">התחברות</button>
+        </form>
+      </section>
+
+      <!-- Dashboard View -->
+      <section id="dashboard-section" style="display:none;">
+        <div class="admin-tabs">
+          <button class="pill active" data-tab="editor">✍️ כתיבת / עריכת פוסט</button>
+          <button class="pill" data-tab="posts">📚 כל הפוסטים</button>
+          <button class="pill" data-tab="inbox">🔒 הודעות פרטיות ותגובות</button>
+        </div>
+
+        <!-- Tab 1: Post Editor -->
+        <div id="tab-editor" class="admin-card">
+          <form id="post-form" style="display:flex; flex-direction:column; gap:1rem;">
+            <input type="hidden" id="post-id" />
+            <div class="form-grid">
+              <input id="post-title" class="input-field" type="text" placeholder="כותרת הפוסט *" required />
+              <input id="post-slug" class="input-field" type="text" placeholder="כתובת באנגלית (slug), למשל: my-new-post *" required />
+            </div>
+            <div class="form-grid">
+              <input id="post-category" class="input-field" type="text" placeholder="קטגוריה (למשל: טכנולוגיה, עדכונים, מדריכים)" value="כללי" />
+              <input id="post-tags" class="input-field" type="text" placeholder="תגיות מופרדות בפסיק (AI, אוטומציה)" />
+            </div>
+            <textarea id="post-excerpt" class="textarea-field" style="min-height:70px; margin:0;" placeholder="תקציר קצר לפוסט (מוצג בדף הבית ובגוגל SEO)..."></textarea>
+
+            <!-- Cover Image Upload -->
+            <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+              <input id="post-cover" class="input-field" style="flex:1;" type="url" placeholder="קישור לתמונת שער או העלה מהמחשב ←" />
+              <label class="btn-secondary" style="cursor:pointer;">
+                🖼️ העלה תמונת שער
+                <input id="cover-upload" type="file" accept="image/*" hidden />
+              </label>
+            </div>
+
+            <!-- Rich Text Toolbar & Editor -->
+            <div>
+              <div class="editor-toolbar">
+                <button type="button" data-cmd="formatBlock" data-val="H2">כותרת H2</button>
+                <button type="button" data-cmd="formatBlock" data-val="H3">כותרת H3</button>
+                <button type="button" data-cmd="bold"><b>B</b></button>
+                <button type="button" data-cmd="italic"><i>I</i></button>
+                <button type="button" data-cmd="insertUnorderedList">• רשימה</button>
+                <button type="button" data-cmd="insertOrderedList">1. רשימה</button>
+                <button type="button" data-cmd="formatBlock" data-val="BLOCKQUOTE">❝ ציטוט</button>
+                <button type="button" id="btn-insert-link">🔗 קישור</button>
+                <label class="btn-secondary" style="padding:0.3rem 0.65rem; font-size:0.85rem; cursor:pointer;">
+                  📷 הוסף תמונה לטקסט
+                  <input id="inline-img-upload" type="file" accept="image/*" hidden />
+                </label>
+              </div>
+              <div id="rich-editor" class="rich-editor" contenteditable="true"></div>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:1.25rem; flex-wrap:wrap;">
+              <label style="display:flex; align-items:center; gap:0.4rem; font-weight:600;">
+                <input id="post-published" type="checkbox" checked /> פרסם באתר מיד
+              </label>
+              <label style="display:flex; align-items:center; gap:0.4rem; font-weight:600;">
+                <input id="post-featured" type="checkbox" /> הצג כפוסט מובלט בראש הבלוג
+              </label>
+              <label style="display:flex; align-items:center; gap:0.4rem; font-weight:600;">
+                <input id="post-send-push" type="checkbox" /> שלח התראת דפדפן לכל המנויים 🔔
+              </label>
+            </div>
+
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+              <button type="submit" class="btn-primary" id="save-post-btn">שמור ופרסם פוסט</button>
+              <button type="button" class="btn-secondary" id="reset-post-btn">פוסט חדש</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tab 2: Posts List -->
+        <div id="tab-posts" class="admin-card" style="display:none;">
+          <div id="admin-posts-list">טוען פוסטים...</div>
+        </div>
+
+        <!-- Tab 3: Private Messages & Comments -->
+        <div id="tab-inbox" class="admin-card" style="display:none;">
+          <div id="admin-inbox-list">טוען הודעות ותגובות...</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="./src/js/admin.js?v=3.0.0"></script>
+</body>
+</html>

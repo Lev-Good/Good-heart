@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+  <channel>
+    <title>לב טוב דיגיטל — הבלוג האישי</title>
+    <link>https://digital.levtov.uk/</link>
+    <description>פוסטים אישיים, מדריכים, טכנולוגיה ותוכנות עם נשמה.</description>
+    <language>he</language>
+    <item>
+      <title>ברוכים הבאים לבית החדש של "לב טוב דיגיטל"</title>
+      <link>https://digital.levtov.uk/post.html?slug=welcome-to-the-new-blog</link>
+      <description>הבלוג האישי החדש של לב טוב דיגיטל לצד כל 46 התוכנות והפרויקטים.</description>
+      <pubDate>Thu, 10 Dec 2026 10:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

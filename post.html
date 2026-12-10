@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>פוסט בבלוג — לב טוב דיגיטל</title>
+  <meta name="description" content="קריאת פוסט בבלוג האישי של לב טוב דיגיטל." />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Heebo:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Google Analytics 4 & Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EPXMHXC2SW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-EPXMHXC2SW');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NCWH7BZB"></script>
+
+  <link rel="stylesheet" href="./src/styles/v3.css?v=3.0.0" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html">
+        <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Smilies/Sparkling%20Heart.png" alt="" class="icon-3d" />
+        <span>לב טוב דיגיטל</span>
+      </a>
+
+      <nav class="nav-links" aria-label="ניווט ראשי">
+        <a class="nav-link active" href="./index.html">בלוג</a>
+        <a class="nav-link" href="./software.html">תוכנות ופרויקטים</a>
+        <a class="nav-link" href="./about.html">אודות</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" data-push-subscribe>
+          <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Bell.png" alt="" class="icon-3d icon-3d-sm" />
+          <span class="btn-label">התראות</span>
+        </button>
+        <button id="theme-toggle" class="icon-btn" aria-label="החלפת מצב תצוגה"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <article class="article-wrap">
+        <div style="margin-bottom:1.25rem;">
+          <a href="./index.html" class="btn-secondary" style="font-size:0.86rem;">→ חזרה לכל הפוסטים</a>
+        </div>
+
+        <header id="post-header" class="article-header"></header>
+        <div id="post-cover-wrap"></div>
+        <div id="post-body" class="article-content"></div>
+
+        <!-- 3D Emoji Reactions Bar -->
+        <section class="reactions-box reveal visible" aria-label="תגובות אימוג'י">
+          <div class="reactions-title">אהבת את הפוסט? השאר תגובה מהירה:</div>
+          <div id="reactions-bar" class="reactions-bar"></div>
+        </section>
+
+        <!-- Mini-Forum Comments (Public & Private) -->
+        <section class="forum-section" aria-label="תגובות והודעות">
+          <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:1rem;">
+            <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Smilies/Speech%20Balloon.png" alt="" class="icon-3d" />
+            <h2 style="margin:0; font-family:var(--font-display); font-size:1.35rem;">תגובות ושיח</h2>
+          </div>
+
+          <form id="comment-form" class="forum-composer">
+            <div class="privacy-toggle" role="tablist">
+              <button type="button" id="tab-public" class="privacy-tab active" role="tab" aria-selected="true">
+                💬 תגובה ציבורית
+              </button>
+              <button type="button" id="tab-private" class="privacy-tab" role="tab" aria-selected="false">
+                🔒 הודעה פרטית רק ללב טוב
+              </button>
+            </div>
+
+            <div id="privacy-hint" style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.85rem;">
+              התגובה תוצג לכולם מתחת לפוסט.
+            </div>
+
+            <div class="form-grid">
+              <input id="comment-name" class="input-field" type="text" placeholder="השם שלך *" required />
+              <input id="comment-email" class="input-field" type="email" placeholder="מייל (אופציונלי — לא מוצג באתר)" />
+            </div>
+
+            <textarea id="comment-text" class="textarea-field" placeholder="כתוב כאן את התגובה או השאלה שלך..." required></textarea>
+
+            <button type="submit" class="btn-primary" id="comment-submit-btn">שליחת תגובה ציבורית</button>
+          </form>
+
+          <div id="comments-list"></div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 לב טוב דיגיטל — מערכות טכנולוגיות עם נשמה</div>
+      <div class="footer-links">
+        <a href="./index.html">בלוג</a>
+        <a href="./software.html">תוכנות ופרויקטים</a>
+        <a href="./about.html">אודות</a>
+        <a href="./privacy.html">מדיניות פרטיות</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/js/post.js?v=3.0.0"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+name: GA4 Email Reports (Daily / Weekly / Monthly)
+
+on:
+  schedule:
+    # דוח יומי: כל יום ב-06:00 UTC (08:00/09:00 שעון ישראל)
+    - cron: '0 6 * * *'
+    # דוח שבועי: כל יום ראשון ב-07:00 UTC
+    - cron: '0 7 * * 0'
+    # דוח חודשי: ב-1 לכל חודש ב-07:30 UTC
+    - cron: '30 7 1 * *'
+  workflow_dispatch:
+    inputs:
+      period:
+        description: 'Report period (daily, weekly, monthly)'
+        required: true
+        default: 'weekly'
+
+jobs:
+  send-report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install GA4 Data API client
+        run: npm install --no-save @google-analytics/data
+
+      - name: Determine report period & send email
+        env:
+          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
+          GA4_SERVICE_ACCOUNT_JSON: ${{ secrets.GA4_SERVICE_ACCOUNT_JSON }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          REPORT_EMAIL_TO: ${{ secrets.REPORT_EMAIL_TO }}
+        run: |
+          if [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
+            PERIOD="${{ github.event.inputs.period }}"
+          elif [ "${{ github.event.schedule }}" == "30 7 1 * *" ]; then
+            PERIOD="monthly"
+          elif [ "${{ github.event.schedule }}" == "0 7 * * 0" ]; then
+            PERIOD="weekly"
+          else
+            PERIOD="daily"
+          fi
+          REPORT_PERIOD="$PERIOD" node scripts/send_ga4_report.mjs

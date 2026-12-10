@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>תוכנות, תוספים וכלים — לב טוב דיגיטל</title>
+  <meta name="description" content="קטלוג מלא של 46 תוכנות למחשב, תוספי כרום, אתרים ומערכות, סקריפטים ואוטומציות מבית לב טוב דיגיטל — להורדה חינמית וישירה." />
+  <link rel="canonical" href="https://digital.levtov.uk/software.html" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Heebo:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Google Analytics 4 & Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EPXMHXC2SW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-EPXMHXC2SW');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NCWH7BZB"></script>
+
+  <link rel="stylesheet" href="./src/styles/v3.css?v=3.0.0" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html">
+        <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Smilies/Sparkling%20Heart.png" alt="" class="icon-3d" />
+        <span>לב טוב דיגיטל</span>
+      </a>
+
+      <nav class="nav-links" aria-label="ניווט ראשי">
+        <a class="nav-link" href="./index.html">בלוג</a>
+        <a class="nav-link active" href="./software.html">תוכנות ופרויקטים</a>
+        <a class="nav-link" href="./about.html">אודות</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" data-push-subscribe>
+          <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Bell.png" alt="" class="icon-3d icon-3d-sm" />
+          <span class="btn-label">התראות</span>
+        </button>
+        <button id="theme-toggle" class="icon-btn" aria-label="החלפת מצב תצוגה"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <section class="blog-intro reveal">
+        <div style="display:flex; align-items:center; gap:0.85rem;">
+          <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Laptop.png" alt="" class="icon-3d icon-3d-xl" />
+          <div>
+            <h1>תוכנות, תוספים וכלים</h1>
+            <p>כל הפרויקטים והכלים הדיגיטליים שפיתחתי — פרטים מלאים, מדריכי שימוש והורדה ישירה.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="filter-bar reveal">
+        <div id="sw-category-pills" class="pills"></div>
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input id="sw-search" type="search" class="search-input" placeholder="חיפוש תוכנה או תוסף..." aria-label="חיפוש תוכנה" />
+        </div>
+      </div>
+
+      <div id="software-grid" class="software-grid"></div>
+      <div id="sw-empty" style="display:none; text-align:center; padding:3rem 1rem; color:var(--text-muted);">
+        לא נמצאו תוכנות התואמות לחיפוש.
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 לב טוב דיגיטל — מערכות טכנולוגיות עם נשמה</div>
+      <div class="footer-links">
+        <a href="./index.html">בלוג</a>
+        <a href="./about.html">אודות</a>
+        <a href="./privacy.html">מדיניות פרטיות</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/js/software.js?v=3.0.0"></script>
+</body>
+</html>
