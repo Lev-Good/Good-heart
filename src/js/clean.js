@@ -748,9 +748,9 @@ function renderCards(isUserFilter = false) {
   const doStagger = isUserFilter && !prefersReducedMotion();
 
   const adPositions = new Map([
-    [3, 'story'],
+    [3, 'sidebar'],
     [11, 'sidebar'],
-    [19, 'story']
+    [19, 'sidebar']
   ]);
 
   const cardsHtml = [];
