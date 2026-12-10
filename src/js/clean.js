@@ -747,15 +747,9 @@ function renderCards(isUserFilter = false) {
 
   const doStagger = isUserFilter && !prefersReducedMotion();
 
-  const adPositions = new Map([
-    [3, 'sidebar'],
-    [11, 'sidebar'],
-    [19, 'sidebar']
-  ]);
-
-  const cardsHtml = [];
-  list.forEach((p, idx) => {
-    cardsHtml.push(`
+  root.innerHTML = list
+    .map(
+      (p) => `
     <article class="project-card accent-${p.colorClass || 'bl'} scroll-reveal ${doStagger ? 'is-entering' : ''}" data-id="${p.id}" tabindex="0" role="button" aria-haspopup="dialog">
       <div class="card-head">
         <div class="card-icon" aria-hidden="true"><i class="${p.icon}"></i></div>
@@ -778,44 +772,9 @@ function renderCards(isUserFilter = false) {
           </div>
         </div>
       </div>
-    </article>`);
-
-    if (adPositions.has(idx) && list.length > idx + 1) {
-      const slot = adPositions.get(idx);
-      cardsHtml.push(`
-    <article class="project-card easyclick-ad-card scroll-reveal ${doStagger ? 'is-entering' : ''}" aria-label="פרסומת ממומנת">
-      <div class="card-head easyclick-ad-head">
-        <span class="card-pill easyclick-ad-pill"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i> פרסום • EasyClick</span>
-      </div>
-      <div class="easyclick-ad-slot" data-ec-slot="${slot}"></div>
-    </article>`);
-    }
-  });
-
-  root.innerHTML = cardsHtml.join('');
-
-  // Execute EasyClick embed scripts sequentially with unique cache-buster per slot
-  const adSlots = $$('.easyclick-ad-slot[data-ec-slot]', root);
-  adSlots.forEach((slotEl, i) => {
-    const slotName = slotEl.dataset.ecSlot || 'sidebar';
-    const cardEl = slotEl.closest('.easyclick-ad-card');
-
-    window.setTimeout(() => {
-      if (!slotEl.isConnected) return;
-      const s = document.createElement('script');
-      s.src = `https://easy-click.online/wp-content/plugins/easy-click/ads.js?ref=153&slot=${encodeURIComponent(slotName)}&_cb=${Date.now()}_${i}`;
-      slotEl.appendChild(s);
-
-      // Hide card cleanly if ad network returns empty or is blocked
-      window.setTimeout(() => {
-        if (!slotEl.isConnected || !cardEl) return;
-        const hasAd = slotEl.querySelector('.ec-ad, img, iframe, a');
-        if (!hasAd) {
-          cardEl.style.display = 'none';
-        }
-      }, 4500);
-    }, i * 350);
-  });
+    </article>`
+    )
+    .join('');
 
   if (doStagger) {
     const cards = $$('.project-card.is-entering', root);
