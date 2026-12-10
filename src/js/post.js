@@ -7,8 +7,10 @@ import {
   submitComment
 } from './supabase.js';
 import {
+  hydrate3dIcons,
   initThemeToggle,
   initPushButtons,
+  initReadingProgress,
   showToast,
   formatHebrewDate
 } from './ui.js';
@@ -180,8 +182,10 @@ function initCommentForm() {
 }
 
 async function init() {
+  hydrate3dIcons();
   initThemeToggle();
   initPushButtons();
+  initReadingProgress();
   await renderPost();
   await renderReactions();
   await renderComments();

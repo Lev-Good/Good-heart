@@ -71,14 +71,14 @@
   </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NCWH7BZB"></script>
 
-  <link rel="stylesheet" href="./src/styles/v3.css?v=3.0.0" />
+  <link rel="stylesheet" href="./src/styles/v3.css?v=3.5.0" />
 </head>
 <body>
-  <!-- Sticky Minimalist Navbar -->
+  <!-- Floating Glass Navbar -->
   <header class="site-nav">
-    <div class="container nav-inner">
+    <div class="nav-inner">
       <a class="brand" href="./index.html">
-        <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Smilies/Sparkling%20Heart.png" alt="" class="icon-3d" />
+        <span data-icon3d="heart"></span>
         <span>לב טוב דיגיטל</span>
       </a>
 
@@ -90,36 +90,34 @@
 
       <div class="nav-actions">
         <button class="icon-btn" data-push-subscribe title="הרשמה להתראות דפדפן על פוסט חדש">
-          <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Bell.png" alt="" class="icon-3d icon-3d-sm" />
+          <span data-icon3d="bell" data-icon3d-size="icon-3d-sm"></span>
           <span class="btn-label">התראות</span>
         </button>
-        <button id="theme-toggle" class="icon-btn" aria-label="החלפת מצב תצוגה"></button>
+        <button id="theme-toggle" class="icon-btn" style="padding:0 0.65rem;" aria-label="החלפת מצב תצוגה"></button>
       </div>
     </div>
   </header>
 
   <main class="page-main">
     <div class="container">
-      <!-- EasyClick Header Slot (Minimalist Integrated) -->
-      <div class="easyclick-header-wrap" aria-label="פרסומת EasyClick">
-        <span class="ad-label">פרסום • EasyClick</span>
-        <script src="https://easy-click.online/wp-content/plugins/easy-click/ads.js?ref=153&slot=header"></script>
-      </div>
-
-      <!-- Blog Intro -->
-      <section class="blog-intro reveal">
+      <!-- Premium Editorial Hero -->
+      <section class="editorial-hero reveal visible">
         <div>
-          <h1>הבלוג של לב טוב</h1>
-          <p>מחשבות, מדריכים, פיתוח תוכנות ואוטומציות — טכנולוגיה נקייה עם נשמה.</p>
+          <div class="hero-eyebrow">
+            <span class="pulse-dot"></span>
+            <span>בלוג אישי • פיתוח • טכנולוגיה עם נשמה</span>
+          </div>
+          <h1>המחשבות והפיתוחים של <span class="gradient-text">לב טוב</span></h1>
+          <p>מאחורי הקלעים של התוכנות, מדריכי AI ואוטומציות חכמות — נקי, פשוט וממוקד בערך אמיתי.</p>
         </div>
         <a class="btn-secondary" href="./software.html">
-          <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Laptop.png" alt="" class="icon-3d icon-3d-sm" />
+          <span data-icon3d="laptop" data-icon3d-size="icon-3d-sm"></span>
           <span>לכל 46 התוכנות והכלים ←</span>
         </a>
       </section>
 
       <!-- Filter & Search -->
-      <div class="filter-bar reveal">
+      <div class="filter-bar reveal visible">
         <div id="category-pills" class="pills">
           <button class="pill active" data-cat="all">הכל</button>
         </div>
@@ -129,7 +127,7 @@
         </div>
       </div>
 
-      <!-- Main Layout: 70% Blog Feed + 30% Minimalist Sidebar -->
+      <!-- Main Layout: Blog Feed + Refined Sidebar -->
       <div class="blog-layout">
         <div>
           <div id="hero-post-container"></div>
@@ -137,13 +135,19 @@
           <div id="empty-state" style="display:none; text-align:center; padding:3rem 1rem; color:var(--text-muted);">
             לא נמצאו פוסטים התואמים לחיפוש.
           </div>
+
+          <!-- EasyClick Header Slot (Refined placement below feed so Hero stays pristine) -->
+          <div class="easyclick-inline-wrap" aria-label="פרסומת EasyClick">
+            <span class="ad-label">פרסום • EasyClick</span>
+            <script src="https://easy-click.online/wp-content/plugins/easy-click/ads.js?ref=153&slot=header"></script>
+          </div>
         </div>
 
         <aside class="sidebar">
           <!-- Browser Push Notification Card -->
-          <div class="side-card reveal">
+          <div class="side-card accent-card reveal visible">
             <div class="side-card-head">
-              <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Bell.png" alt="" class="icon-3d" />
+              <span data-icon3d="bell"></span>
               <h3>התראות דפדפן</h3>
             </div>
             <p>רוצה לקבל עדכון עדין ישירות לדפדפן בכל פעם שעולה פוסט חדש בבלוג?</p>
@@ -153,9 +157,9 @@
           </div>
 
           <!-- AliExpress Deals Card -->
-          <div class="side-card reveal">
+          <div class="side-card reveal visible">
             <div class="side-card-head">
-              <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Shopping%20Bags.png" alt="" class="icon-3d" />
+              <span data-icon3d="shopping"></span>
               <h3>דילים מומלצים מאליאקספרס</h3>
             </div>
             <div id="ali-deals-list">
@@ -164,13 +168,13 @@
           </div>
 
           <!-- EasyClick Sidebar Slot -->
-          <div class="side-card reveal" aria-label="פרסומת EasyClick">
+          <div class="side-card reveal visible" aria-label="פרסומת EasyClick">
             <span class="ad-label">פרסום • EasyClick</span>
             <script src="https://easy-click.online/wp-content/plugins/easy-click/ads.js?ref=153&slot=sidebar"></script>
           </div>
 
           <!-- EasyClick Story Slot -->
-          <div class="side-card reveal" aria-label="פרסומת EasyClick">
+          <div class="side-card reveal visible" aria-label="פרסומת EasyClick">
             <span class="ad-label">פרסום • EasyClick</span>
             <script src="https://easy-click.online/wp-content/plugins/easy-click/ads.js?ref=153&slot=story"></script>
           </div>
@@ -192,6 +196,6 @@
     </div>
   </footer>
 
-  <script type="module" src="./src/js/blog.js?v=3.0.0"></script>
+  <script type="module" src="./src/js/blog.js?v=3.5.0"></script>
 </body>
 </html>

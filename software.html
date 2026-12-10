@@ -30,13 +30,13 @@
   </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NCWH7BZB"></script>
 
-  <link rel="stylesheet" href="./src/styles/v3.css?v=3.0.0" />
+  <link rel="stylesheet" href="./src/styles/v3.css?v=3.5.0" />
 </head>
 <body>
   <header class="site-nav">
-    <div class="container nav-inner">
+    <div class="nav-inner">
       <a class="brand" href="./index.html">
-        <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Smilies/Sparkling%20Heart.png" alt="" class="icon-3d" />
+        <span data-icon3d="heart"></span>
         <span>לב טוב דיגיטל</span>
       </a>
 
@@ -48,27 +48,28 @@
 
       <div class="nav-actions">
         <button class="icon-btn" data-push-subscribe>
-          <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Bell.png" alt="" class="icon-3d icon-3d-sm" />
+          <span data-icon3d="bell" data-icon3d-size="icon-3d-sm"></span>
           <span class="btn-label">התראות</span>
         </button>
-        <button id="theme-toggle" class="icon-btn" aria-label="החלפת מצב תצוגה"></button>
+        <button id="theme-toggle" class="icon-btn" style="padding:0 0.65rem;" aria-label="החלפת מצב תצוגה"></button>
       </div>
     </div>
   </header>
 
   <main class="page-main">
     <div class="container">
-      <section class="blog-intro reveal">
-        <div style="display:flex; align-items:center; gap:0.85rem;">
-          <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Laptop.png" alt="" class="icon-3d icon-3d-xl" />
+      <section class="editorial-hero reveal visible">
+        <div style="display:flex; align-items:center; gap:1rem;">
+          <span data-icon3d="laptop" data-icon3d-size="icon-3d-xl"></span>
           <div>
-            <h1>תוכנות, תוספים וכלים</h1>
-            <p>כל הפרויקטים והכלים הדיגיטליים שפיתחתי — פרטים מלאים, מדריכי שימוש והורדה ישירה.</p>
+            <div class="hero-eyebrow"><span>קטלוג מלא • 46 פרויקטים</span></div>
+            <h1>תוכנות, תוספים <span class="gradient-text">וכלים חכמים</span></h1>
+            <p>כל הכלים הדיגיטליים שפיתחתי — פרטים מלאים, מדריכי שימוש והורדה ישירה.</p>
           </div>
         </div>
       </section>
 
-      <div class="filter-bar reveal">
+      <div class="filter-bar reveal visible">
         <div id="sw-category-pills" class="pills"></div>
         <div class="search-input-wrap">
           <span class="search-icon">🔍</span>
@@ -94,6 +95,6 @@
     </div>
   </footer>
 
-  <script type="module" src="./src/js/software.js?v=3.0.0"></script>
+  <script type="module" src="./src/js/software.js?v=3.5.0"></script>
 </body>
 </html>

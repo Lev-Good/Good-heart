@@ -1,17 +1,24 @@
 import { projects, categories } from '../data/projects.js';
-import { ICONS_3D, initThemeToggle, initPushButtons, initScrollReveal } from './ui.js';
+import {
+  icon3d,
+  hydrate3dIcons,
+  initThemeToggle,
+  initPushButtons,
+  initScrollReveal,
+  initSpotlightCards
+} from './ui.js';
 
 let activeCat = 'all';
 let searchQuery = '';
 let downloadsMap = {};
 
 const CAT_ICONS_3D = {
-  desktop: ICONS_3D.laptop,
-  ext: ICONS_3D.puzzle,
-  web: ICONS_3D.globe,
-  auto: ICONS_3D.bolt,
-  paid: ICONS_3D.gem,
-  channels: ICONS_3D.antenna
+  desktop: 'laptop',
+  ext: 'puzzle',
+  web: 'globe',
+  auto: 'bolt',
+  paid: 'gem',
+  channels: 'antenna'
 };
 
 function renderCategories() {
@@ -64,31 +71,33 @@ function renderGrid() {
 
   grid.innerHTML = filtered
     .map((p) => {
-      const iconUrl = CAT_ICONS_3D[p.category] || ICONS_3D.sparkles;
+      const iconName = CAT_ICONS_3D[p.category] || 'sparkles';
       const dlCount = downloadsMap[p.id] || p.downloads || 0;
       const primaryLink = p.links?.[0]?.url || `./p/${p.id}.html`;
 
       return `
-      <div class="software-card reveal visible">
+      <div class="software-card spotlight-card reveal visible">
         <div>
           <div class="software-card-top">
             <div class="software-icon-wrap">
-              <img src="${iconUrl}" alt="" class="icon-3d icon-3d-lg" loading="lazy" />
+              ${icon3d(iconName, 'icon-3d-lg')}
             </div>
             ${dlCount > 0 ? `<span class="dl-badge">⬇️ ${dlCount.toLocaleString('he-IL')}</span>` : ''}
           </div>
-          <h3 style="margin:0.85rem 0 0.35rem; font-family:var(--font-display); font-size:1.12rem;">${p.title}</h3>
-          <p style="margin:0; color:var(--text-muted); font-size:0.9rem;">${p.subtitle || ''}</p>
+          <h3 style="margin:0.95rem 0 0.4rem; font-family:var(--font-display); font-size:1.15rem; font-weight:800;">${p.title}</h3>
+          <p style="margin:0; color:var(--text-muted); font-size:0.91rem; line-height:1.55;">${p.subtitle || ''}</p>
         </div>
 
-        <div style="display:flex; gap:0.5rem; margin-top:0.5rem;">
-          <a class="btn-primary" style="flex:1; font-size:0.86rem;" href="./p/${p.id}.html">פרטים ומדריך</a>
-          <a class="btn-secondary" style="font-size:0.86rem;" href="${primaryLink}" target="_blank" rel="noopener" data-dl-project="${p.id}">הורדה</a>
+        <div style="display:flex; gap:0.55rem; margin-top:0.5rem;">
+          <a class="btn-primary" style="flex:1; font-size:0.86rem; padding:0.58rem 0.9rem;" href="./p/${p.id}.html">פרטים ומדריך</a>
+          <a class="btn-secondary" style="font-size:0.86rem; padding:0.58rem 0.9rem;" href="${primaryLink}" target="_blank" rel="noopener" data-dl-project="${p.id}">הורדה</a>
         </div>
       </div>
     `;
     })
     .join('');
+
+  initSpotlightCards();
 
   grid.querySelectorAll('[data-dl-project]').forEach((a) => {
     a.addEventListener('click', () => {
@@ -102,6 +111,7 @@ function renderGrid() {
 }
 
 async function init() {
+  hydrate3dIcons();
   initThemeToggle();
   initPushButtons();
   initScrollReveal();

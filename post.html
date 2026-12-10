@@ -29,13 +29,15 @@
   </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NCWH7BZB"></script>
 
-  <link rel="stylesheet" href="./src/styles/v3.css?v=3.0.0" />
+  <link rel="stylesheet" href="./src/styles/v3.css?v=3.5.0" />
 </head>
 <body>
+  <div id="reading-progress" class="reading-progress"></div>
+
   <header class="site-nav">
-    <div class="container nav-inner">
+    <div class="nav-inner">
       <a class="brand" href="./index.html">
-        <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Smilies/Sparkling%20Heart.png" alt="" class="icon-3d" />
+        <span data-icon3d="heart"></span>
         <span>לב טוב דיגיטל</span>
       </a>
 
@@ -47,10 +49,10 @@
 
       <div class="nav-actions">
         <button class="icon-btn" data-push-subscribe>
-          <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Bell.png" alt="" class="icon-3d icon-3d-sm" />
+          <span data-icon3d="bell" data-icon3d-size="icon-3d-sm"></span>
           <span class="btn-label">התראות</span>
         </button>
-        <button id="theme-toggle" class="icon-btn" aria-label="החלפת מצב תצוגה"></button>
+        <button id="theme-toggle" class="icon-btn" style="padding:0 0.65rem;" aria-label="החלפת מצב תצוגה"></button>
       </div>
     </div>
   </header>
@@ -58,7 +60,7 @@
   <main class="page-main">
     <div class="container">
       <article class="article-wrap">
-        <div style="margin-bottom:1.25rem;">
+        <div style="margin-bottom:1.35rem;">
           <a href="./index.html" class="btn-secondary" style="font-size:0.86rem;">→ חזרה לכל הפוסטים</a>
         </div>
 
@@ -66,7 +68,7 @@
         <div id="post-cover-wrap"></div>
         <div id="post-body" class="article-content"></div>
 
-        <!-- 3D Emoji Reactions Bar -->
+        <!-- Reactions Bar -->
         <section class="reactions-box reveal visible" aria-label="תגובות אימוג'י">
           <div class="reactions-title">אהבת את הפוסט? השאר תגובה מהירה:</div>
           <div id="reactions-bar" class="reactions-bar"></div>
@@ -74,9 +76,9 @@
 
         <!-- Mini-Forum Comments (Public & Private) -->
         <section class="forum-section" aria-label="תגובות והודעות">
-          <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:1rem;">
-            <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Smilies/Speech%20Balloon.png" alt="" class="icon-3d" />
-            <h2 style="margin:0; font-family:var(--font-display); font-size:1.35rem;">תגובות ושיח</h2>
+          <div style="display:flex; align-items:center; gap:0.65rem; margin-bottom:1.15rem;">
+            <span data-icon3d="speech"></span>
+            <h2 style="margin:0; font-family:var(--font-display); font-size:1.4rem;">תגובות ושיח</h2>
           </div>
 
           <form id="comment-form" class="forum-composer">
@@ -89,7 +91,7 @@
               </button>
             </div>
 
-            <div id="privacy-hint" style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.85rem;">
+            <div id="privacy-hint" style="font-size:0.86rem; color:var(--text-muted); margin-bottom:0.9rem;">
               התגובה תוצג לכולם מתחת לפוסט.
             </div>
 
@@ -121,6 +123,6 @@
     </div>
   </footer>
 
-  <script type="module" src="./src/js/post.js?v=3.0.0"></script>
+  <script type="module" src="./src/js/post.js?v=3.5.0"></script>
 </body>
 </html>

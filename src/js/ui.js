@@ -1,25 +1,15 @@
 import { subscribeToPushNotifications } from './supabase.js';
+import { icon3d } from './icons3d.js';
 
-// אייקונים תלת-ממד מודרניים (Microsoft Fluent 3D Emoji CDN)
-const FLUENT_3D_BASE = 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis';
+export { icon3d };
 
-export const ICONS_3D = {
-  heart: `${FLUENT_3D_BASE}/Smilies/Sparkling%20Heart.png`,
-  bell: `${FLUENT_3D_BASE}/Objects/Bell.png`,
-  pen: `${FLUENT_3D_BASE}/Objects/Fountain%20Pen.png`,
-  laptop: `${FLUENT_3D_BASE}/Objects/Laptop.png`,
-  puzzle: `${FLUENT_3D_BASE}/Activities/Puzzle%20Piece.png`,
-  globe: `${FLUENT_3D_BASE}/Travel%20and%20places/Globe%20Showing%20Europe-Africa.png`,
-  bolt: `${FLUENT_3D_BASE}/Travel%20and%20places/High%20Voltage.png`,
-  gem: `${FLUENT_3D_BASE}/Objects/Gem%20Stone.png`,
-  antenna: `${FLUENT_3D_BASE}/Objects/Satellite%20Antenna.png`,
-  sparkles: `${FLUENT_3D_BASE}/Activities/Sparkles.png`,
-  lock: `${FLUENT_3D_BASE}/Objects/Locked.png`,
-  speech: `${FLUENT_3D_BASE}/Smilies/Speech%20Balloon.png`,
-  shopping: `${FLUENT_3D_BASE}/Objects/Shopping%20Bags.png`,
-  sun: `${FLUENT_3D_BASE}/Travel%20and%20places/Sun.png`,
-  moon: `${FLUENT_3D_BASE}/Travel%20and%20places/Crescent%20Moon.png`
-};
+export function hydrate3dIcons() {
+  document.querySelectorAll('[data-icon3d]').forEach((el) => {
+    const name = el.getAttribute('data-icon3d');
+    const size = el.getAttribute('data-icon3d-size') || '';
+    el.innerHTML = icon3d(name, size);
+  });
+}
 
 export function initThemeToggle() {
   const btn = document.getElementById('theme-toggle');
@@ -27,7 +17,7 @@ export function initThemeToggle() {
 
   const updateIcon = () => {
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    btn.innerHTML = `<img src="${isDark ? ICONS_3D.sun : ICONS_3D.moon}" alt="" class="icon-3d icon-3d-sm" />`;
+    btn.innerHTML = icon3d(isDark ? 'sun' : 'moon', 'icon-3d-sm');
     btn.setAttribute('aria-label', isDark ? 'מעבר למצב בהיר' : 'מעבר למצב כהה');
   };
 
@@ -40,6 +30,33 @@ export function initThemeToggle() {
     localStorage.setItem('theme', next);
     updateIcon();
   });
+}
+
+export function initSpotlightCards() {
+  document.querySelectorAll('.spotlight-card').forEach((card) => {
+    if (card.dataset.spotlightBound) return;
+    card.dataset.spotlightBound = '1';
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    });
+  });
+}
+
+export function initReadingProgress() {
+  const bar = document.getElementById('reading-progress');
+  if (!bar) return;
+  window.addEventListener(
+    'scroll',
+    () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      bar.style.width = `${pct}%`;
+    },
+    { passive: true }
+  );
 }
 
 export function showToast(message) {
@@ -98,7 +115,7 @@ export function initScrollReveal() {
         }
       });
     },
-    { threshold: 0.08 }
+    { threshold: 0.06 }
   );
   els.forEach((el) => obs.observe(el));
 }
@@ -127,7 +144,7 @@ export async function renderAliExpressWidget(containerId) {
       )
       .join('');
   } catch {
-    // שקט אם אין קובץ דילים
+    // ignore
   }
 }
 

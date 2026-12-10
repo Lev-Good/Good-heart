@@ -1,8 +1,10 @@
 import { fetchPosts } from './supabase.js';
 import {
+  hydrate3dIcons,
   initThemeToggle,
   initPushButtons,
   initScrollReveal,
+  initSpotlightCards,
   renderAliExpressWidget,
   formatHebrewDate
 } from './ui.js';
@@ -58,7 +60,6 @@ function renderFeed() {
 
   emptyState.style.display = 'none';
 
-  // Hero post (featured or newest when viewing all without search)
   let heroPost = null;
   let restPosts = filtered;
 
@@ -69,9 +70,10 @@ function renderFeed() {
 
   if (heroPost) {
     heroContainer.innerHTML = `
-      <a class="hero-post-card reveal visible" href="./post.html?slug=${encodeURIComponent(heroPost.slug)}">
+      <a class="hero-post-card spotlight-card reveal visible" href="./post.html?slug=${encodeURIComponent(heroPost.slug)}">
         <div class="hero-post-media">
-          <img src="${heroPost.cover_image || './assets/glowing_tech_heart.png'}" alt="${heroPost.title}" />
+          <span class="featured-ribbon">✨ פוסט מובלט</span>
+          <img src="${heroPost.cover_image || './assets/blog/cover-welcome.svg'}" alt="${heroPost.title}" />
         </div>
         <div class="hero-post-body">
           <div class="post-meta-row">
@@ -81,8 +83,9 @@ function renderFeed() {
           </div>
           <h2>${heroPost.title}</h2>
           <p>${heroPost.excerpt || ''}</p>
-          <div class="post-meta-row" style="margin-top:0.25rem; color:var(--accent); font-weight:700;">
-            <span>לקריאת הפוסט המלא ←</span>
+          <div class="card-footer-meta">
+            <span class="mini-reactions">❤️ 🔥 👏 תגובות ואימוג׳ים</span>
+            <span class="read-more-cta">קריאה מלאה <span>←</span></span>
           </div>
         </div>
       </a>
@@ -93,10 +96,10 @@ function renderFeed() {
 
   gridContainer.innerHTML = restPosts
     .map(
-      (post) => `
-    <a class="post-card reveal visible" href="./post.html?slug=${encodeURIComponent(post.slug)}">
+      (post, idx) => `
+    <a class="post-card spotlight-card reveal visible" style="transition-delay:${idx * 60}ms" href="./post.html?slug=${encodeURIComponent(post.slug)}">
       <div class="post-card-media">
-        <img src="${post.cover_image || './assets/glowing_tech_brain.png'}" alt="${post.title}" loading="lazy" />
+        <img src="${post.cover_image || './assets/blog/cover-ai.svg'}" alt="${post.title}" loading="lazy" />
       </div>
       <div class="post-card-body">
         <div class="post-meta-row">
@@ -105,17 +108,21 @@ function renderFeed() {
         </div>
         <h3>${post.title}</h3>
         <p>${post.excerpt || ''}</p>
-        <div class="post-meta-row" style="margin-top:auto; padding-top:0.4rem;">
-          <span>⏱️ ${post.reading_time || 3} דק׳ קריאה</span>
+        <div class="card-footer-meta" style="margin-top:auto;">
+          <span class="mini-reactions">⏱️ ${post.reading_time || 3} דק׳ קריאה</span>
+          <span class="read-more-cta">קרא ←</span>
         </div>
       </div>
     </a>
   `
     )
     .join('');
+
+  initSpotlightCards();
 }
 
 async function init() {
+  hydrate3dIcons();
   initThemeToggle();
   initPushButtons();
   initScrollReveal();

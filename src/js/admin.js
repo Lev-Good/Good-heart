@@ -5,7 +5,7 @@ import {
   deletePost,
   uploadBlogImage
 } from './supabase.js';
-import { initThemeToggle, showToast, formatHebrewDate } from './ui.js';
+import { hydrate3dIcons, initThemeToggle, showToast, formatHebrewDate } from './ui.js';
 
 let supabase = null;
 
@@ -170,6 +170,7 @@ async function loadInbox() {
 }
 
 async function init() {
+  hydrate3dIcons();
   initThemeToggle();
   initToolbar();
   initTabs();

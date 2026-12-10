@@ -49,7 +49,7 @@ export const FALLBACK_POSTS = [
       </ul>
       <p>מוזמנים להירשם ל<strong>התראות הדפדפן</strong> (דרך כפתור הפעמון למעלה) כדי לקבל עדכון עדין ברגע שעולה פוסט חדש. שתהיה קריאה מהנה!</p>
     `,
-    cover_image: './assets/glowing_tech_heart.png',
+    cover_image: './assets/blog/cover-welcome.svg',
     category: 'עדכונים',
     tags: ['בלוג', 'לב טוב דיגיטל', 'השקה'],
     reading_time: 2,
@@ -72,7 +72,7 @@ export const FALLBACK_POSTS = [
       </ol>
       <p>אשמח לשמוע בתגובות למטה אילו כלים נוספים הייתם רוצים לראות בעתיד!</p>
     `,
-    cover_image: './assets/glowing_tech_brain.png',
+    cover_image: './assets/blog/cover-ai.svg',
     category: 'טכנולוגיה ו-AI',
     tags: ['AI', 'פיתוח', 'כלים תורניים'],
     reading_time: 3,
@@ -90,7 +90,7 @@ export const FALLBACK_POSTS = [
       <p>את רוב הכלים האלו שיתפתי בחינם בעמוד <a href="./software.html">התוכנות והפרויקטים</a>, כולל סנכרון ג'ימייל לדרייב, מחלץ קבצים חכם, וסקריפטים לניהול יומיומי.</p>
       <p>בפוסטים הבאים אעלה מדריכים מצולמים איך להגדיר כל אחד מהם צעד אחר צעד.</p>
     `,
-    cover_image: './assets/glowing_torah_scroll.png',
+    cover_image: './assets/blog/cover-automation.svg',
     category: 'אוטומציה',
     tags: ['אוטומציה', 'פרודוקטיביות', 'מדריכים'],
     reading_time: 4,
