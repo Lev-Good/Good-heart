@@ -272,6 +272,16 @@ export async function submitComment({
     .single();
 
   if (error) throw error;
+
+  // שליחת התראת מייל מיידית לבעל האתר על הודעה פרטית
+  if (isPrivate) {
+    sb.functions
+      .invoke('notify-private-comment', {
+        body: { postSlug, authorName, authorEmail, content }
+      })
+      .catch(() => {});
+  }
+
   return data;
 }
 

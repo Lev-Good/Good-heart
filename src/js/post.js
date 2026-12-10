@@ -1,21 +1,24 @@
-import { SITE_CONFIG } from './config.js?v=4.0.0';
+import { SITE_CONFIG } from './config.js?v=4.1.0';
 import {
+  fetchPosts,
   fetchPostBySlug,
   fetchReactions,
   toggleReaction,
   fetchComments,
   submitComment
-} from './supabase.js?v=4.0.0';
+} from './supabase.js?v=4.1.0';
 import {
   initThemeToggle,
   initPushButtons,
+  initGlobalSearch,
   initReadingProgress,
   showToast,
   formatHebrewDate
-} from './ui.js?v=4.0.0';
+} from './ui.js?v=4.1.0';
 
 let currentSlug = '';
 let isPrivateMode = false;
+let replyingToId = null;
 
 function getSlugFromUrl() {
   const params = new URLSearchParams(window.location.search);
@@ -36,7 +39,7 @@ async function renderPost() {
 
   if (!post) {
     document.getElementById('post-header').innerHTML = '<h1>הפוסט לא נמצא</h1>';
-    return;
+    return null;
   }
 
   document.title = `${post.title} — לב טוב דיגיטל`;
@@ -67,6 +70,77 @@ async function renderPost() {
   }
 
   document.getElementById('post-body').innerHTML = post.content_html || '';
+  return post;
+}
+
+async function renderPrevNextAndRelated(currentPost) {
+  const navWrap = document.getElementById('post-nav-wrap');
+  const relatedWrap = document.getElementById('related-posts-wrap');
+  if (!navWrap && !relatedWrap) return;
+
+  const allPosts = await fetchPosts();
+  const idx = allPosts.findIndex((p) => p.slug === currentSlug);
+
+  if (navWrap && idx !== -1) {
+    const prevPost = allPosts[idx + 1] || null;
+    const nextPost = allPosts[idx - 1] || null;
+
+    if (prevPost || nextPost) {
+      navWrap.innerHTML = `
+        <div class="post-nav-grid">
+          ${
+            nextPost
+              ? `<a class="post-nav-card" href="./post.html?slug=${encodeURIComponent(nextPost.slug)}">
+                  <span class="post-nav-label"><i class="fa-solid fa-arrow-right"></i> הפוסט הבא</span>
+                  <span class="post-nav-title">${escapeHtml(nextPost.title)}</span>
+                </a>`
+              : '<div></div>'
+          }
+          ${
+            prevPost
+              ? `<a class="post-nav-card" style="text-align:left;" href="./post.html?slug=${encodeURIComponent(prevPost.slug)}">
+                  <span class="post-nav-label">הפוסט הקודם <i class="fa-solid fa-arrow-left"></i></span>
+                  <span class="post-nav-title">${escapeHtml(prevPost.title)}</span>
+                </a>`
+              : '<div></div>'
+          }
+        </div>
+      `;
+    }
+  }
+
+  if (relatedWrap) {
+    const others = allPosts.filter((p) => p.slug !== currentSlug);
+    const sameCat = others.filter((p) => currentPost && p.category === currentPost.category);
+    const related = [...sameCat, ...others.filter((p) => !sameCat.includes(p))].slice(0, 2);
+
+    if (related.length) {
+      relatedWrap.innerHTML = `
+        <div style="margin:2rem 0 0.5rem;">
+          <h3 style="margin:0; font-family:var(--font-display); font-size:1.15rem;">
+            <i class="fa-solid fa-bookmark" style="color:var(--accent);"></i> פוסטים נוספים שעשויים לעניין אותך
+          </h3>
+          <div class="related-posts-grid">
+            ${related
+              .map(
+                (p) => `
+              <a class="post-card structural-card" href="./post.html?slug=${encodeURIComponent(p.slug)}">
+                <div class="post-card-body">
+                  <div class="post-meta-row">
+                    <span class="category-badge">${escapeHtml(p.category || 'בלוג')}</span>
+                    <span>${formatHebrewDate(p.created_at)}</span>
+                  </div>
+                  <h3>${escapeHtml(p.title)}</h3>
+                  <p>${escapeHtml(p.excerpt || '')}</p>
+                </div>
+              </a>`
+              )
+              .join('')}
+          </div>
+        </div>
+      `;
+    }
+  }
 }
 
 async function renderReactions() {
@@ -97,6 +171,31 @@ async function renderReactions() {
   });
 }
 
+function buildCommentCardHtml(c, isReply = false) {
+  return `
+    <div class="comment-card ${isReply ? 'reply' : ''}">
+      <div class="comment-head">
+        <div class="comment-author">
+          <i class="fa-regular fa-circle-user" style="color:var(--text-subtle);"></i>
+          <span>${escapeHtml(c.author_name)}</span>
+          ${c.is_author_reply ? '<span class="author-badge">מחבר הפוסט</span>' : ''}
+        </div>
+        <div style="display:flex; align-items:center; gap:0.65rem;">
+          <span class="comment-date">${formatHebrewDate(c.created_at)}</span>
+          ${
+            !isReply
+              ? `<button type="button" class="reply-btn" data-reply-id="${c.id}" data-reply-name="${escapeHtml(c.author_name)}">
+                  <i class="fa-solid fa-reply"></i> השב
+                </button>`
+              : ''
+          }
+        </div>
+      </div>
+      <p class="comment-body">${escapeHtml(c.content)}</p>
+    </div>
+  `;
+}
+
 async function renderComments() {
   const listEl = document.getElementById('comments-list');
   const comments = await fetchComments(currentSlug);
@@ -110,23 +209,36 @@ async function renderComments() {
     return;
   }
 
-  listEl.innerHTML = comments
-    .map(
-      (c) => `
-    <div class="comment-card ${c.parent_id ? 'reply' : ''}">
-      <div class="comment-head">
-        <div class="comment-author">
-          <i class="fa-regular fa-circle-user" style="color:var(--text-subtle);"></i>
-          <span>${escapeHtml(c.author_name)}</span>
-          ${c.is_author_reply ? '<span class="author-badge">מחבר הפוסט</span>' : ''}
-        </div>
-        <span class="comment-date">${formatHebrewDate(c.created_at)}</span>
-      </div>
-      <p class="comment-body">${escapeHtml(c.content)}</p>
-    </div>
-  `
-    )
+  const roots = comments.filter((c) => !c.parent_id);
+  const repliesByParent = {};
+  comments
+    .filter((c) => c.parent_id)
+    .forEach((r) => {
+      (repliesByParent[r.parent_id] ||= []).push(r);
+    });
+
+  listEl.innerHTML = roots
+    .map((root) => {
+      const children = (repliesByParent[root.id] || [])
+        .map((rep) => buildCommentCardHtml(rep, true))
+        .join('');
+      return buildCommentCardHtml(root, false) + children;
+    })
     .join('');
+
+  listEl.querySelectorAll('[data-reply-id]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      replyingToId = btn.dataset.replyId;
+      const banner = document.getElementById('replying-banner');
+      const label = document.getElementById('replying-to-name');
+      if (banner && label) {
+        label.textContent = btn.dataset.replyName;
+        banner.classList.add('show');
+      }
+      document.getElementById('tab-public')?.click();
+      document.getElementById('comment-text')?.focus();
+    });
+  });
 }
 
 function initCommentForm() {
@@ -135,9 +247,18 @@ function initCommentForm() {
   const hint = document.getElementById('privacy-hint');
   const submitBtn = document.getElementById('comment-submit-btn');
   const form = document.getElementById('comment-form');
+  const cancelReplyBtn = document.getElementById('cancel-reply-btn');
+
+  const clearReply = () => {
+    replyingToId = null;
+    document.getElementById('replying-banner')?.classList.remove('show');
+  };
+
+  cancelReplyBtn?.addEventListener('click', clearReply);
 
   const setMode = (priv) => {
     isPrivateMode = priv;
+    if (priv) clearReply();
     tabPublic.classList.toggle('active', !priv);
     tabPrivate.classList.toggle('active', priv);
     tabPrivate.classList.toggle('private-mode', priv);
@@ -163,12 +284,14 @@ function initCommentForm() {
     try {
       await submitComment({
         postSlug: currentSlug,
+        parentId: isPrivateMode ? null : replyingToId,
         authorName,
         authorEmail,
         content,
         isPrivate: isPrivateMode
       });
       form.reset();
+      clearReply();
       showToast(
         isPrivateMode
           ? 'ההודעה הפרטית נשלחה בהצלחה.'
@@ -186,10 +309,14 @@ function initCommentForm() {
 async function init() {
   initThemeToggle();
   initPushButtons();
+  initGlobalSearch();
   initReadingProgress();
-  await renderPost();
-  await renderReactions();
-  await renderComments();
+  const post = await renderPost();
+  await Promise.all([
+    renderReactions(),
+    renderComments(),
+    renderPrevNextAndRelated(post)
+  ]);
   initCommentForm();
 }
 

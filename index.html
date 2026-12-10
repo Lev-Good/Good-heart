@@ -72,7 +72,7 @@
   </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NCWH7BZB"></script>
 
-  <link rel="stylesheet" href="./src/styles/v3.css?v=4.0.0" />
+  <link rel="stylesheet" href="./src/styles/v3.css?v=4.1.0" />
 </head>
 <body>
   <!-- Fixed Edge-to-Edge Square Navbar -->
@@ -90,6 +90,9 @@
       </nav>
 
       <div class="nav-actions">
+        <button class="icon-btn" data-open-search title="חיפוש מהיר (Ctrl+K)" aria-label="חיפוש מהיר">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        </button>
         <button class="icon-btn" data-push-subscribe title="התראות דפדפן על תוכן חדש" aria-label="התראות דפדפן">
           <i class="fa-regular fa-bell" aria-hidden="true"></i>
         </button>
@@ -131,8 +134,14 @@
       <!-- Main Full-Width Layout -->
       <div class="blog-layout">
         <div>
-          <div id="hero-post-container"></div>
-          <div id="posts-grid" class="posts-grid"></div>
+          <div id="hero-post-container">
+            <div class="skeleton skeleton-hero"></div>
+          </div>
+          <div id="posts-grid" class="posts-grid">
+            <div class="skeleton skeleton-card"></div>
+            <div class="skeleton skeleton-card"></div>
+            <div class="skeleton skeleton-card"></div>
+          </div>
           <div id="posts-sentinel" style="height:2px; display:none;"></div>
           <div id="empty-state" style="display:none; text-align:center; padding:3rem 1rem; color:var(--text-muted);">
             לא נמצאו פוסטים התואמים לחיפוש.
@@ -195,6 +204,6 @@
     </div>
   </footer>
 
-  <script type="module" src="./src/js/blog.js?v=4.0.0"></script>
+  <script type="module" src="./src/js/blog.js?v=4.1.0"></script>
 </body>
 </html>

@@ -228,3 +228,142 @@ export function formatHebrewDate(isoString) {
     return '';
   }
 }
+
+/**
+ * חיפוש גלובלי מהיר (Ctrl+K) — מחפש בו-זמנית בבלוג ובכל 46 התוכנות
+ */
+export function initGlobalSearch() {
+  if (document.getElementById('cmd-search-backdrop')) return;
+
+  const backdrop = document.createElement('div');
+  backdrop.id = 'cmd-search-backdrop';
+  backdrop.className = 'cmd-backdrop';
+  backdrop.innerHTML = `
+    <div class="cmd-modal" role="dialog" aria-label="חיפוש מהיר באתר">
+      <div class="cmd-input-row">
+        <i class="fa-solid fa-magnifying-glass" style="color:var(--text-subtle);"></i>
+        <input id="cmd-search-input" class="cmd-input" type="search" placeholder="חפש פוסטים בבלוג או תוכנות ופרויקטים..." autocomplete="off" />
+        <span class="cmd-kbd">ESC</span>
+      </div>
+      <div id="cmd-search-results" class="cmd-results">
+        <div style="padding:1rem; text-align:center; color:var(--text-muted); font-size:0.9rem;">
+          הקלד מילת חיפוש כדי למצוא פוסטים ותוכנות...
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(backdrop);
+
+  const input = backdrop.querySelector('#cmd-search-input');
+  const resultsEl = backdrop.querySelector('#cmd-search-results');
+  let cachedPosts = null;
+  let cachedProjects = null;
+
+  const ensureData = async () => {
+    if (!cachedPosts) {
+      const { fetchPosts } = await import('./supabase.js?v=4.1.0');
+      cachedPosts = await fetchPosts();
+    }
+    if (!cachedProjects) {
+      const { projects } = await import('../data/projects.js');
+      cachedProjects = projects;
+    }
+  };
+
+  const renderResults = (q) => {
+    const query = q.trim().toLowerCase();
+    if (!query) {
+      resultsEl.innerHTML = `
+        <div style="padding:1rem; text-align:center; color:var(--text-muted); font-size:0.9rem;">
+          הקלד מילת חיפוש (למשל: AI, אוטומציה, זמן עבודה, תוסף...)
+        </div>`;
+      return;
+    }
+
+    const matchedPosts = (cachedPosts || [])
+      .filter(
+        (p) =>
+          (p.title || '').toLowerCase().includes(query) ||
+          (p.excerpt || '').toLowerCase().includes(query)
+      )
+      .slice(0, 5);
+
+    const matchedProjects = (cachedProjects || [])
+      .filter(
+        (p) =>
+          (p.title || '').toLowerCase().includes(query) ||
+          (p.subtitle || '').toLowerCase().includes(query)
+      )
+      .slice(0, 6);
+
+    if (!matchedPosts.length && !matchedProjects.length) {
+      resultsEl.innerHTML = `<div style="padding:1rem; text-align:center; color:var(--text-muted);">לא נמצאו תוצאות עבור "${q}"</div>`;
+      return;
+    }
+
+    let html = '';
+    if (matchedPosts.length) {
+      html += `<div class="cmd-group-title"><i class="fa-solid fa-pen-nib"></i> פוסטים בבלוג</div>`;
+      html += matchedPosts
+        .map(
+          (p) => `
+        <a class="cmd-item" href="./post.html?slug=${encodeURIComponent(p.slug)}">
+          <div>
+            <div style="font-weight:700;">${p.title}</div>
+            <div class="cmd-item-sub">${p.category || 'בלוג'}</div>
+          </div>
+          <i class="fa-solid fa-arrow-left" style="font-size:0.8rem; opacity:0.6;"></i>
+        </a>`
+        )
+        .join('');
+    }
+
+    if (matchedProjects.length) {
+      html += `<div class="cmd-group-title"><i class="fa-solid fa-cubes"></i> תוכנות ופרויקטים</div>`;
+      html += matchedProjects
+        .map(
+          (p) => `
+        <a class="cmd-item" href="./p/${p.id}.html">
+          <div>
+            <div style="font-weight:700;">${p.title}</div>
+            <div class="cmd-item-sub">${p.subtitle || ''}</div>
+          </div>
+          <i class="fa-solid fa-arrow-left" style="font-size:0.8rem; opacity:0.6;"></i>
+        </a>`
+        )
+        .join('');
+    }
+
+    resultsEl.innerHTML = html;
+  };
+
+  const openModal = async () => {
+    backdrop.classList.add('open');
+    input.focus();
+    await ensureData();
+    if (input.value) renderResults(input.value);
+  };
+
+  const closeModal = () => {
+    backdrop.classList.remove('open');
+  };
+
+  document.querySelectorAll('[data-open-search]').forEach((btn) => {
+    btn.addEventListener('click', openModal);
+  });
+
+  backdrop.addEventListener('click', (e) => {
+    if (e.target === backdrop) closeModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      backdrop.classList.contains('open') ? closeModal() : openModal();
+    } else if (e.key === 'Escape' && backdrop.classList.contains('open')) {
+      closeModal();
+    }
+  });
+
+  input.addEventListener('input', (e) => renderResults(e.target.value));
+}

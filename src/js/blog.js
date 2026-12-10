@@ -1,10 +1,11 @@
-import { fetchPosts } from './supabase.js?v=4.0.0';
+import { fetchPosts } from './supabase.js?v=4.1.0';
 import {
   initThemeToggle,
   initPushButtons,
+  initGlobalSearch,
   renderAliExpressWidget,
   formatHebrewDate
-} from './ui.js?v=4.0.0';
+} from './ui.js?v=4.1.0';
 
 let allPosts = [];
 let filteredPosts = [];
@@ -158,6 +159,7 @@ function renderFeed() {
 async function init() {
   initThemeToggle();
   initPushButtons();
+  initGlobalSearch();
 
   const searchInput = document.getElementById('blog-search');
   if (searchInput) {

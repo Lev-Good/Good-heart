@@ -1125,3 +1125,172 @@ img { max-width: 100%; display: block; }
   .hero-post-card, .posts-grid, .software-grid, .form-grid { grid-template-columns: 1fr; }
   .article-wrap { padding: 1.25rem; }
 }
+
+/* ============================================================
+   v4.1 — Skeleton Loaders, Ctrl+K Search, Related Posts & Replies
+   ============================================================ */
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--border) 50%, var(--surface-2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skeleton-hero { height: 290px; margin-bottom: 1.5rem; border-radius: var(--radius-md); }
+.skeleton-card { height: 280px; border-radius: var(--radius-md); }
+
+/* Global Search Modal (Ctrl+K) */
+.cmd-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 8vh 1rem 2rem;
+}
+
+.cmd-backdrop.open { display: flex; }
+
+.cmd-modal {
+  width: 100%;
+  max-width: 640px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.cmd-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.cmd-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  outline: none;
+}
+
+.cmd-kbd {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 3px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+}
+
+.cmd-results {
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+
+.cmd-group-title {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--text-subtle);
+  padding: 0.45rem 0.65rem 0.25rem;
+}
+
+.cmd-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-sm);
+  transition: background 0.14s ease;
+}
+
+.cmd-item:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.cmd-item-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Prev / Next & Related Posts */
+.post-nav-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.post-nav-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem 1.15rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.16s ease;
+}
+
+.post-nav-card:hover { border-color: var(--accent); }
+.post-nav-label { font-size: 0.78rem; color: var(--text-subtle); font-weight: 700; }
+.post-nav-title { font-family: var(--font-display); font-weight: 700; font-size: 0.96rem; }
+
+.related-posts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 0.85rem;
+}
+
+/* Threaded Reply Button & Banner */
+.reply-btn {
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0.2rem 0.4rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.reply-btn:hover { text-decoration: underline; }
+
+.replying-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.75rem;
+  margin-bottom: 0.75rem;
+  background: var(--accent-soft);
+  border-right: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.replying-banner.show { display: flex; }
+
+@media (max-width: 720px) {
+  .post-nav-grid, .related-posts-grid { grid-template-columns: 1fr; }
+}

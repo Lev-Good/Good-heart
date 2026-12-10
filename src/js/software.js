@@ -1,5 +1,5 @@
 import { projects, categories } from '../data/projects.js';
-import { initThemeToggle, initPushButtons } from './ui.js?v=4.0.0';
+import { initThemeToggle, initPushButtons, initGlobalSearch } from './ui.js?v=4.1.0';
 
 let activeCat = 'all';
 let searchQuery = '';
@@ -134,6 +134,7 @@ function renderGrid() {
 async function init() {
   initThemeToggle();
   initPushButtons();
+  initGlobalSearch();
 
   // רינדור ראשוני מיידי עוד לפני fetch ההורדות
   renderCategories();
