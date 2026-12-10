@@ -19,6 +19,9 @@ const POSTS_PER_RUN = Number(process.env.ALIEXPRESS_POSTS_PER_RUN || 3);
 const MIN_SALES = Number(process.env.ALIEXPRESS_MIN_SALES || 40);
 const MIN_RATING_PCT = Number(process.env.ALIEXPRESS_MIN_RATING_PCT || 90);
 const MIN_COMMISSION_PCT = Number(process.env.ALIEXPRESS_MIN_COMMISSION_PCT || 5);
+const PURIM_MIN_SALES = Number(process.env.ALIEXPRESS_PURIM_MIN_SALES || 100);
+const PURIM_MIN_RATING_PCT = Number(process.env.ALIEXPRESS_PURIM_MIN_RATING_PCT || 90);
+const PURIM_MIN_COMMISSION_PCT = Number(process.env.ALIEXPRESS_PURIM_MIN_COMMISSION_PCT || 3);
 const MIN_PRICE_ILS = Number(process.env.ALIEXPRESS_MIN_PRICE_ILS || 0);
 const MAX_PRICE_ILS = Number(process.env.ALIEXPRESS_MAX_PRICE_ILS || 450);
 const DRY_RUN = String(process.env.DRY_RUN || '0') === '1';
@@ -31,6 +34,22 @@ const BROAD_CATEGORIES = [
   { id: '1420', label: 'Tools' },
   { id: '13', label: 'Home Improvement' },
   { id: '34', label: 'Automobiles & Accessories' }
+];
+
+// שאילתות תחפושות לפורים (50% מהמוצרים בכל ריצה)
+const PURIM_QUERIES = [
+  'kids costume cosplay',
+  'inflatable dinosaur costume',
+  'inflatable costume',
+  'kids animal onesie costume',
+  'baby animal costume',
+  'kids police costume',
+  'kids firefighter costume',
+  'kids astronaut costume',
+  'kids doctor costume',
+  'kids chef costume',
+  'kids knight costume',
+  'kids king costume'
 ];
 
 // מילות חסימה מחמירות (תואם נטפרי וקדושת המחנה)
@@ -96,8 +115,8 @@ function getHebrewCopyFallback(product) {
   };
 }
 
-function pickRandomCategories(count = 3) {
-  const copy = [...BROAD_CATEGORIES];
+function pickRandomItems(list, count) {
+  const copy = [...list];
   for (let i = copy.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [copy[i], copy[j]] = [copy[j], copy[i]];
@@ -117,14 +136,14 @@ function signAliExpressParams(params) {
     .toUpperCase();
 }
 
-async function queryAliExpressProductsByCategory(categoryId, pageNo = 1) {
+async function queryAliExpressProducts(extraParams, pageNo = 1) {
   const params = {
     app_key: ALIEXPRESS_APP_KEY,
     method: 'aliexpress.affiliate.product.query',
     sign_method: 'sha256',
     timestamp: String(Date.now()),
     tracking_id: ALIEXPRESS_TRACKING_ID,
-    category_ids: String(categoryId),
+    ...extraParams,
     page_no: String(pageNo),
     page_size: '20',
     sort: 'LAST_VOLUME_DESC',
@@ -175,7 +194,7 @@ function parseCommissionPercent(p) {
   return Math.max(base, hot);
 }
 
-function isGoodProduct(p) {
+function isGoodProduct(p, limits = { minSales: MIN_SALES, minRatingPct: MIN_RATING_PCT, minCommissionPct: MIN_COMMISSION_PCT }) {
   if (!p?.product_id || !p?.product_title || !p?.promotion_link || !p?.product_main_image_url) {
     return false;
   }
@@ -192,17 +211,17 @@ function isGoodProduct(p) {
   }
 
   const sales = Number(p.lastest_volume || 0);
-  if (sales < MIN_SALES) {
+  if (sales < limits.minSales) {
     return false;
   }
 
   const ratingPct = parseRatingPercent(p.evaluate_rate);
-  if (ratingPct > 0 && ratingPct < MIN_RATING_PCT) {
+  if (ratingPct > 0 && ratingPct < limits.minRatingPct) {
     return false;
   }
 
   const commissionPct = parseCommissionPercent(p);
-  if (commissionPct < MIN_COMMISSION_PCT) {
+  if (commissionPct < limits.minCommissionPct) {
     return false;
   }
 
@@ -300,17 +319,34 @@ async function main() {
   const existingDeals = loadExistingDeals();
   const existingIds = new Set(existingDeals.map((d) => d.external_id || `aliexpress:${d.id}`).filter(Boolean));
 
-  const categories = pickRandomCategories(3);
-  const byId = new Map();
+  const wantedPurim = Math.round(POSTS_PER_RUN / 2);
+  const wantedRegular = POSTS_PER_RUN - wantedPurim;
 
-  for (const cat of categories) {
+  const selectDiverse = (list, count) => {
+    const out = [];
+    const used = new Set();
+    for (const p of list) {
+      if (out.length >= count) break;
+      if (used.has(p._query)) continue;
+      used.add(p._query);
+      out.push(p);
+    }
+    for (const p of list) {
+      if (out.length >= count) break;
+      if (!out.includes(p)) out.push(p);
+    }
+    return out;
+  };
+
+  const regularById = new Map();
+  for (const cat of pickRandomItems(BROAD_CATEGORIES, 3)) {
     try {
       const pageNo = Math.floor(Math.random() * 15) + 1;
-      const items = await queryAliExpressProductsByCategory(cat.id, pageNo);
+      const items = await queryAliExpressProducts({ category_ids: String(cat.id) }, pageNo);
       console.log(`[AliExpress] category ${cat.id} (${cat.label}, page ${pageNo}): fetched ${items.length} items`);
       for (const p of items) {
-        if (isGoodProduct(p) && !byId.has(String(p.product_id))) {
-          byId.set(String(p.product_id), { ...p, _query: `cat:${cat.id}:${cat.label}` });
+        if (isGoodProduct(p) && !regularById.has(String(p.product_id))) {
+          regularById.set(String(p.product_id), { ...p, _query: `cat:${cat.id}:${cat.label}` });
         }
       }
     } catch (err) {
@@ -318,26 +354,35 @@ async function main() {
     }
   }
 
-  const candidates = Array.from(byId.values())
+  const purimById = new Map();
+  const purimLimits = { minSales: PURIM_MIN_SALES, minRatingPct: PURIM_MIN_RATING_PCT, minCommissionPct: PURIM_MIN_COMMISSION_PCT };
+  for (const q of pickRandomItems(PURIM_QUERIES, 3)) {
+    try {
+      const pageNo = Math.floor(Math.random() * 5) + 1;
+      const items = await queryAliExpressProducts({ keywords: q }, pageNo);
+      console.log(`[AliExpress Purim] "${q}" (page ${pageNo}): fetched ${items.length} items`);
+      for (const p of items) {
+        if (isGoodProduct(p, purimLimits) && !purimById.has(String(p.product_id)) && !regularById.has(String(p.product_id))) {
+          purimById.set(String(p.product_id), { ...p, _query: `purim:${q}` });
+        }
+      }
+    } catch (err) {
+      console.warn(`[AliExpress Purim] "${q}" failed: ${err.message}`);
+    }
+  }
+
+  const regularCandidates = Array.from(regularById.values())
+    .filter((p) => !existingIds.has(`aliexpress:${p.product_id}`))
+    .sort((a, b) => scoreProduct(b) - scoreProduct(a));
+  const purimCandidates = Array.from(purimById.values())
     .filter((p) => !existingIds.has(`aliexpress:${p.product_id}`))
     .sort((a, b) => scoreProduct(b) - scoreProduct(a));
 
-  console.log(`Filtered quality candidates: ${candidates.length}`);
+  const selectedRegular = selectDiverse(regularCandidates, wantedRegular);
+  const selectedPurim = selectDiverse(purimCandidates, wantedPurim);
+  const selected = [...selectedPurim, ...selectedRegular];
 
-  const selected = [];
-  const usedQueries = new Set();
-  for (const p of candidates) {
-    if (selected.length >= POSTS_PER_RUN) break;
-    if (usedQueries.has(p._query)) continue;
-    usedQueries.add(p._query);
-    selected.push(p);
-  }
-  if (selected.length < POSTS_PER_RUN) {
-    for (const p of candidates) {
-      if (selected.length >= POSTS_PER_RUN) break;
-      if (!selected.includes(p)) selected.push(p);
-    }
-  }
+  console.log(`Selected ${selected.length} products (${selectedPurim.length} Purim, ${selectedRegular.length} regular)`);
 
   if (!selected.length) {
     console.log('No new qualifying products in this run.');
