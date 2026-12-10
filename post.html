@@ -18,6 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Heebo:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Google Analytics 4 & Tag Manager -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-EPXMHXC2SW"></script>
@@ -29,7 +30,7 @@
   </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NCWH7BZB"></script>
 
-  <link rel="stylesheet" href="./src/styles/v3.css?v=3.5.0" />
+  <link rel="stylesheet" href="./src/styles/v3.css?v=4.0.0" />
 </head>
 <body>
   <div id="reading-progress" class="reading-progress"></div>
@@ -37,22 +38,21 @@
   <header class="site-nav">
     <div class="nav-inner">
       <a class="brand" href="./index.html">
-        <span data-icon3d="heart"></span>
+        <img src="./assets/logo-animated.gif" alt="לוגו לב טוב דיגיטל" class="brand-logo-gif" />
         <span>לב טוב דיגיטל</span>
       </a>
 
       <nav class="nav-links" aria-label="ניווט ראשי">
-        <a class="nav-link active" href="./index.html">בלוג</a>
-        <a class="nav-link" href="./software.html">תוכנות ופרויקטים</a>
-        <a class="nav-link" href="./about.html">אודות</a>
+        <a class="nav-link active" href="./index.html"><i class="fa-solid fa-pen-nib"></i> בלוג</a>
+        <a class="nav-link" href="./software.html"><i class="fa-solid fa-cubes"></i> תוכנות ופרויקטים</a>
+        <a class="nav-link" href="./about.html"><i class="fa-solid fa-user"></i> אודות</a>
       </nav>
 
       <div class="nav-actions">
-        <button class="icon-btn" data-push-subscribe>
-          <span data-icon3d="bell" data-icon3d-size="icon-3d-sm"></span>
-          <span class="btn-label">התראות</span>
+        <button class="icon-btn" data-push-subscribe title="התראות דפדפן" aria-label="התראות דפדפן">
+          <i class="fa-regular fa-bell" aria-hidden="true"></i>
         </button>
-        <button id="theme-toggle" class="icon-btn" style="padding:0 0.65rem;" aria-label="החלפת מצב תצוגה"></button>
+        <button id="theme-toggle" class="icon-btn" aria-label="החלפת מצב תצוגה"></button>
       </div>
     </div>
   </header>
@@ -60,8 +60,10 @@
   <main class="page-main">
     <div class="container">
       <article class="article-wrap">
-        <div style="margin-bottom:1.35rem;">
-          <a href="./index.html" class="btn-secondary" style="font-size:0.86rem;">→ חזרה לכל הפוסטים</a>
+        <div style="margin-bottom:1.25rem;">
+          <a href="./index.html" class="btn-secondary" style="font-size:0.86rem;">
+            <i class="fa-solid fa-arrow-right"></i> חזרה לכל הפוסטים
+          </a>
         </div>
 
         <header id="post-header" class="article-header"></header>
@@ -69,29 +71,29 @@
         <div id="post-body" class="article-content"></div>
 
         <!-- Reactions Bar -->
-        <section class="reactions-box reveal visible" aria-label="תגובות אימוג'י">
+        <section class="reactions-box" aria-label="תגובות מהירות">
           <div class="reactions-title">אהבת את הפוסט? השאר תגובה מהירה:</div>
           <div id="reactions-bar" class="reactions-bar"></div>
         </section>
 
         <!-- Mini-Forum Comments (Public & Private) -->
-        <section class="forum-section" aria-label="תגובות והודעות">
-          <div style="display:flex; align-items:center; gap:0.65rem; margin-bottom:1.15rem;">
-            <span data-icon3d="speech"></span>
-            <h2 style="margin:0; font-family:var(--font-display); font-size:1.4rem;">תגובות ושיח</h2>
+        <section class="forum-section lazy-section" aria-label="תגובות והודעות">
+          <div style="display:flex; align-items:center; gap:0.55rem; margin-bottom:1rem;">
+            <i class="fa-solid fa-comments" style="color:var(--accent); font-size:1.25rem;"></i>
+            <h2 style="margin:0; font-family:var(--font-display); font-size:1.35rem;">תגובות ושיח</h2>
           </div>
 
           <form id="comment-form" class="forum-composer">
             <div class="privacy-toggle" role="tablist">
               <button type="button" id="tab-public" class="privacy-tab active" role="tab" aria-selected="true">
-                💬 תגובה ציבורית
+                <i class="fa-regular fa-comment-dots"></i> תגובה ציבורית
               </button>
               <button type="button" id="tab-private" class="privacy-tab" role="tab" aria-selected="false">
-                🔒 הודעה פרטית רק ללב טוב
+                <i class="fa-solid fa-lock"></i> הודעה פרטית רק ללב טוב
               </button>
             </div>
 
-            <div id="privacy-hint" style="font-size:0.86rem; color:var(--text-muted); margin-bottom:0.9rem;">
+            <div id="privacy-hint" style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.85rem;">
               התגובה תוצג לכולם מתחת לפוסט.
             </div>
 
@@ -102,7 +104,9 @@
 
             <textarea id="comment-text" class="textarea-field" placeholder="כתוב כאן את התגובה או השאלה שלך..." required></textarea>
 
-            <button type="submit" class="btn-primary" id="comment-submit-btn">שליחת תגובה ציבורית</button>
+            <button type="submit" class="btn-primary" id="comment-submit-btn">
+              <i class="fa-regular fa-paper-plane"></i> שליחת תגובה ציבורית
+            </button>
           </form>
 
           <div id="comments-list"></div>
@@ -111,7 +115,7 @@
     </div>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer lazy-section">
     <div class="container footer-inner">
       <div>© 2026 לב טוב דיגיטל — מערכות טכנולוגיות עם נשמה</div>
       <div class="footer-links">
@@ -123,6 +127,6 @@
     </div>
   </footer>
 
-  <script type="module" src="./src/js/post.js?v=3.5.0"></script>
+  <script type="module" src="./src/js/post.js?v=4.0.0"></script>
 </body>
 </html>

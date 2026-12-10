@@ -1,19 +1,18 @@
-import { SITE_CONFIG } from './config.js?v=3.5.0';
+import { SITE_CONFIG } from './config.js?v=4.0.0';
 import {
   fetchPostBySlug,
   fetchReactions,
   toggleReaction,
   fetchComments,
   submitComment
-} from './supabase.js?v=3.5.0';
+} from './supabase.js?v=4.0.0';
 import {
-  hydrate3dIcons,
   initThemeToggle,
   initPushButtons,
   initReadingProgress,
   showToast,
   formatHebrewDate
-} from './ui.js?v=3.5.0';
+} from './ui.js?v=4.0.0';
 
 let currentSlug = '';
 let isPrivateMode = false;
@@ -54,16 +53,16 @@ async function renderPost() {
   document.getElementById('post-header').innerHTML = `
     <div class="post-meta-row">
       <span class="category-badge">${escapeHtml(post.category || 'בלוג')}</span>
-      <span>${formatHebrewDate(post.created_at)}</span>
-      <span>• ⏱️ ${post.reading_time || 3} דק׳ קריאה</span>
+      <span><i class="fa-regular fa-calendar"></i> ${formatHebrewDate(post.created_at)}</span>
+      <span><i class="fa-regular fa-clock"></i> ${post.reading_time || 3} דק׳ קריאה</span>
     </div>
     <h1>${escapeHtml(post.title)}</h1>
-    ${post.excerpt ? `<p style="color:var(--text-muted); font-size:1.1rem; margin:0;">${escapeHtml(post.excerpt)}</p>` : ''}
+    ${post.excerpt ? `<p style="color:var(--text-muted); font-size:1.08rem; margin:0;">${escapeHtml(post.excerpt)}</p>` : ''}
   `;
 
   if (post.cover_image) {
     document.getElementById('post-cover-wrap').innerHTML = `
-      <img class="article-cover" src="${post.cover_image}" alt="${escapeHtml(post.title)}" />
+      <img class="article-cover" src="${post.cover_image}" alt="${escapeHtml(post.title)}" fetchpriority="high" />
     `;
   }
 
@@ -80,8 +79,9 @@ async function renderReactions() {
       const count = counts[r.key] || 0;
       return `
         <button class="reaction-btn ${active ? 'active' : ''}" data-emoji="${r.key}" title="${r.label}">
-          <span style="font-size:1.25rem;">${r.emoji}</span>
-          <span>${count}</span>
+          <i class="${r.icon}" style="${active ? '' : `color:${r.color};`}"></i>
+          <span>${r.label}</span>
+          <span style="opacity:0.85;">(${count})</span>
         </button>
       `;
     })
@@ -91,7 +91,6 @@ async function renderReactions() {
     btn.addEventListener('click', async () => {
       const key = btn.dataset.emoji;
       const active = btn.classList.contains('active');
-      btn.classList.add('pop');
       await toggleReaction(currentSlug, key, active);
       await renderReactions();
     });
@@ -104,8 +103,8 @@ async function renderComments() {
 
   if (!comments.length) {
     listEl.innerHTML = `
-      <p style="text-align:center; color:var(--text-muted); padding:1.5rem 0;">
-        עדיין אין תגובות ציבוריות. היה הראשון להגיב!
+      <p style="text-align:center; color:var(--text-muted); padding:1.25rem 0;">
+        עדיין אין תגובות ציבוריות. היה הראשון להגיב.
       </p>
     `;
     return;
@@ -117,6 +116,7 @@ async function renderComments() {
     <div class="comment-card ${c.parent_id ? 'reply' : ''}">
       <div class="comment-head">
         <div class="comment-author">
+          <i class="fa-regular fa-circle-user" style="color:var(--text-subtle);"></i>
           <span>${escapeHtml(c.author_name)}</span>
           ${c.is_author_reply ? '<span class="author-badge">מחבר הפוסט</span>' : ''}
         </div>
@@ -142,9 +142,11 @@ function initCommentForm() {
     tabPrivate.classList.toggle('active', priv);
     tabPrivate.classList.toggle('private-mode', priv);
     hint.textContent = priv
-      ? '🔒 הודעה זו תישלח ישירות ובאופן פרטי אליי בלבד — היא לא תוצג באתר.'
+      ? 'הודעה זו תישלח ישירות ובאופן פרטי לבעל האתר בלבד — היא לא תוצג באתר.'
       : 'התגובה תוצג לכולם מתחת לפוסט.';
-    submitBtn.textContent = priv ? 'שליחת הודעה פרטית 🔒' : 'שליחת תגובה ציבורית';
+    submitBtn.innerHTML = priv
+      ? '<i class="fa-solid fa-lock"></i> שליחת הודעה פרטית'
+      : '<i class="fa-regular fa-paper-plane"></i> שליחת תגובה ציבורית';
   };
 
   tabPublic.addEventListener('click', () => setMode(false));
@@ -169,8 +171,8 @@ function initCommentForm() {
       form.reset();
       showToast(
         isPrivateMode
-          ? 'ההודעה הפרטית נשלחה אליי בהצלחה! 🔒'
-          : 'התגובה שלך נוספה בהצלחה! 💬'
+          ? 'ההודעה הפרטית נשלחה בהצלחה.'
+          : 'התגובה שלך נוספה בהצלחה.'
       );
       if (!isPrivateMode) await renderComments();
     } catch (err) {
@@ -182,7 +184,6 @@ function initCommentForm() {
 }
 
 async function init() {
-  hydrate3dIcons();
   initThemeToggle();
   initPushButtons();
   initReadingProgress();

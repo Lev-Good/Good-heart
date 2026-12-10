@@ -1,15 +1,4 @@
-import { subscribeToPushNotifications } from './supabase.js?v=3.5.0';
-import { icon3d } from './icons3d.js?v=3.5.0';
-
-export { icon3d };
-
-export function hydrate3dIcons() {
-  document.querySelectorAll('[data-icon3d]').forEach((el) => {
-    const name = el.getAttribute('data-icon3d');
-    const size = el.getAttribute('data-icon3d-size') || '';
-    el.innerHTML = icon3d(name, size);
-  });
-}
+import { subscribeToPushNotifications } from './supabase.js?v=4.0.0';
 
 export function initThemeToggle() {
   const btn = document.getElementById('theme-toggle');
@@ -17,8 +6,9 @@ export function initThemeToggle() {
 
   const updateIcon = () => {
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    btn.innerHTML = icon3d(isDark ? 'sun' : 'moon', 'icon-3d-sm');
+    btn.innerHTML = `<i class="fa-solid ${isDark ? 'fa-sun' : 'fa-moon'}" aria-hidden="true"></i>`;
     btn.setAttribute('aria-label', isDark ? 'מעבר למצב בהיר' : 'מעבר למצב כהה');
+    btn.setAttribute('title', isDark ? 'מצב בהיר' : 'מצב כהה');
   };
 
   updateIcon();
@@ -29,18 +19,6 @@ export function initThemeToggle() {
     document.documentElement.setAttribute('data-theme', next);
     localStorage.setItem('theme', next);
     updateIcon();
-  });
-}
-
-export function initSpotlightCards() {
-  document.querySelectorAll('.spotlight-card').forEach((card) => {
-    if (card.dataset.spotlightBound) return;
-    card.dataset.spotlightBound = '1';
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-    });
   });
 }
 
@@ -73,26 +51,53 @@ export function showToast(message) {
   el._timer = setTimeout(() => el.classList.remove('show'), 3200);
 }
 
-export function initPushButtons() {
-  const buttons = document.querySelectorAll('[data-push-subscribe]');
-  const isSubscribed = localStorage.getItem('lt_push_subscribed') === '1';
+async function detectPushSubscription() {
+  if (localStorage.getItem('lt_push_subscribed') === '1') return true;
+  if ('Notification' in window && Notification.permission === 'granted') {
+    if ('serviceWorker' in navigator) {
+      try {
+        const reg = await navigator.serviceWorker.getRegistration();
+        if (reg && (await reg.pushManager.getSubscription())) return true;
+      } catch {
+        // ignore
+      }
+    }
+    return true;
+  }
+  return false;
+}
 
-  const markSubscribed = () => {
+export async function initPushButtons() {
+  const buttons = document.querySelectorAll('[data-push-subscribe]');
+  const sidebarBanner = document.getElementById('push-sidebar-card');
+
+  const applySubscribedUI = () => {
+    // הסתרת הבאנר הצדדי אוטומטית למי שכבר רשום!
+    if (sidebarBanner) {
+      sidebarBanner.style.display = 'none';
+    }
+    // בסרגל העליון — אייקון בלבד עם סימון סטטוס עדין
     buttons.forEach((btn) => {
       btn.classList.add('subscribed');
-      const label = btn.querySelector('.btn-label');
-      if (label) label.textContent = 'רשום להתראות ✓';
+      btn.setAttribute('title', 'רשום להתראות דפדפן');
+      btn.setAttribute('aria-label', 'רשום להתראות דפדפן');
     });
   };
 
-  if (isSubscribed) markSubscribed();
+  if (await detectPushSubscription()) {
+    applySubscribedUI();
+  }
 
   buttons.forEach((btn) => {
     btn.addEventListener('click', async () => {
+      if (btn.classList.contains('subscribed')) {
+        showToast('אתה כבר רשום להתראות על פוסטים חדשים.');
+        return;
+      }
       try {
         await subscribeToPushNotifications();
-        markSubscribed();
-        showToast('נרשמת בהצלחה! תקבל התראה בדפדפן כשיעלה פוסט חדש 🔔');
+        applySubscribedUI();
+        showToast('נרשמת בהצלחה להתראות דפדפן על תוכן חדש.');
       } catch (err) {
         showToast(err.message || 'לא ניתן להפעיל התראות בדפדפן זה');
       }
@@ -100,49 +105,113 @@ export function initPushButtons() {
   });
 }
 
-export function initScrollReveal() {
-  const els = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)) {
-    els.forEach((el) => el.classList.add('visible'));
-    return;
-  }
-  const obs = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.06 }
-  );
-  els.forEach((el) => obs.observe(el));
-}
-
+/**
+ * שחזור מלא של באנר הדילים מאליאקספרס מהאתר הישן:
+ * דפדוף בין דילים, דפדוף בין כל התמונות של המוצר, תיאור מלא, דירוג, הזמנות ומחירים
+ */
 export async function renderAliExpressWidget(containerId) {
   const container = document.getElementById(containerId);
   if (!container) return;
+
   try {
     const res = await fetch('./src/data/aliexpress_deals.json');
     if (!res.ok) return;
-    const data = await res.json();
-    const deals = (Array.isArray(data) ? data : data.deals || []).slice(0, 3);
+    const raw = await res.json();
+    const deals = Array.isArray(raw) ? raw : raw.deals || [];
     if (!deals.length) return;
 
-    container.innerHTML = deals
-      .map(
-        (d) => `
-      <a class="ali-deal-item" href="${d.url || d.link || '#'}" target="_blank" rel="noopener sponsored">
-        ${d.image ? `<img class="ali-deal-thumb" src="${d.image}" alt="" loading="lazy" />` : ''}
-        <div>
-          <div class="ali-deal-title">${d.title || 'דיל מומלץ'}</div>
-          ${d.price ? `<div class="ali-deal-price">${d.price}</div>` : ''}
+    let dealIdx = 0;
+    let imgIdx = 0;
+
+    const stripEmojis = (str) =>
+      String(str || '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').trim();
+
+    const renderCurrent = () => {
+      const d = deals[dealIdx];
+      const imgs = Array.isArray(d.images) && d.images.length ? d.images : [d.media_url].filter(Boolean);
+      if (imgIdx >= imgs.length) imgIdx = 0;
+      const activeImg = imgs[imgIdx] || '';
+      const hasMultiImg = imgs.length > 1;
+      const discount = d.discount ? (String(d.discount).startsWith('-') ? d.discount : `-${d.discount}`) : '';
+
+      container.innerHTML = `
+        <div class="side-card-head">
+          <div class="side-card-title-wrap">
+            <i class="fa-solid fa-bag-shopping" style="color:#ea580c;" aria-hidden="true"></i>
+            <div>
+              <h3>מציאות מאליאקספרס</h3>
+              <div style="font-size:0.75rem; color:var(--text-subtle);">דיל ${dealIdx + 1} מתוך ${deals.length}</div>
+            </div>
+          </div>
+          <div class="ali-nav">
+            <button type="button" class="ali-nav-btn" id="ali-prev-deal" title="הדיל הקודם" aria-label="הדיל הקודם">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+            <button type="button" class="ali-nav-btn" id="ali-next-deal" title="הדיל הבא" aria-label="הדיל הבא">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+          </div>
         </div>
-      </a>
-    `
-      )
-      .join('');
+
+        <div class="ali-img-container">
+          ${activeImg ? `<img src="${activeImg}" alt="${stripEmojis(d.title)}" class="ali-img" loading="lazy" decoding="async" />` : ''}
+          ${discount ? `<span class="ali-badge-discount">${discount}</span>` : ''}
+          ${
+            hasMultiImg
+              ? `
+            <button type="button" class="ali-img-nav-btn ali-img-prev" id="ali-prev-img" aria-label="תמונה קודמת">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+            <button type="button" class="ali-img-nav-btn ali-img-next" id="ali-next-img" aria-label="תמונה הבאה">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <span class="ali-img-counter">${imgIdx + 1} / ${imgs.length}</span>
+          `
+              : ''
+          }
+        </div>
+
+        <h4 class="ali-deal-title-full">${stripEmojis(d.title)}</h4>
+        ${d.description ? `<p class="ali-deal-desc-full">${d.description}</p>` : ''}
+
+        <div class="ali-meta-stats">
+          ${d.evaluate_rate ? `<span><i class="fa-solid fa-star" style="color:#f59e0b;"></i> ${d.evaluate_rate}</span>` : ''}
+          ${d.lastest_volume ? `<span><i class="fa-solid fa-fire" style="color:#ea580c;"></i> ${Number(d.lastest_volume).toLocaleString('he-IL')} הזמנות</span>` : ''}
+        </div>
+
+        <div class="ali-pricing-row">
+          <div>
+            ${d.target_sale_price ? `<span class="ali-price-new">₪${d.target_sale_price}</span>` : ''}
+            ${d.target_original_price ? `<span class="ali-price-old">₪${d.target_original_price}</span>` : ''}
+          </div>
+          <a class="btn-ali" href="${d.promotion_link || '#'}" target="_blank" rel="noopener sponsored">
+            <span>לרכישה בדיל</span>
+            <i class="fa-solid fa-arrow-up-left-from-square" style="font-size:0.75rem;"></i>
+          </a>
+        </div>
+      `;
+
+      container.querySelector('#ali-prev-deal')?.addEventListener('click', () => {
+        dealIdx = (dealIdx - 1 + deals.length) % deals.length;
+        imgIdx = 0;
+        renderCurrent();
+      });
+      container.querySelector('#ali-next-deal')?.addEventListener('click', () => {
+        dealIdx = (dealIdx + 1) % deals.length;
+        imgIdx = 0;
+        renderCurrent();
+      });
+      container.querySelector('#ali-prev-img')?.addEventListener('click', () => {
+        imgIdx = (imgIdx - 1 + imgs.length) % imgs.length;
+        renderCurrent();
+      });
+      container.querySelector('#ali-next-img')?.addEventListener('click', () => {
+        imgIdx = (imgIdx + 1) % imgs.length;
+        renderCurrent();
+      });
+    };
+
+    renderCurrent();
   } catch {
     // ignore
   }

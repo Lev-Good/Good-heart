@@ -56,10 +56,11 @@
   }
   </script>
 
-  <!-- Fonts -->
+  <!-- Fonts & FontAwesome Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Heebo:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Google Analytics 4 & Tag Manager -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-EPXMHXC2SW"></script>
@@ -71,131 +72,129 @@
   </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NCWH7BZB"></script>
 
-  <link rel="stylesheet" href="./src/styles/v3.css?v=3.5.0" />
+  <link rel="stylesheet" href="./src/styles/v3.css?v=4.0.0" />
 </head>
 <body>
-  <!-- Floating Glass Navbar -->
+  <!-- Fixed Edge-to-Edge Square Navbar -->
   <header class="site-nav">
     <div class="nav-inner">
       <a class="brand" href="./index.html">
-        <span data-icon3d="heart"></span>
+        <img src="./assets/logo-animated.gif" alt="לוגו לב טוב דיגיטל" class="brand-logo-gif" />
         <span>לב טוב דיגיטל</span>
       </a>
 
       <nav class="nav-links" aria-label="ניווט ראשי">
-        <a class="nav-link active" href="./index.html">בלוג</a>
-        <a class="nav-link" href="./software.html">תוכנות ופרויקטים</a>
-        <a class="nav-link" href="./about.html">אודות</a>
+        <a class="nav-link active" href="./index.html"><i class="fa-solid fa-pen-nib"></i> בלוג</a>
+        <a class="nav-link" href="./software.html"><i class="fa-solid fa-cubes"></i> תוכנות ופרויקטים</a>
+        <a class="nav-link" href="./about.html"><i class="fa-solid fa-user"></i> אודות</a>
       </nav>
 
       <div class="nav-actions">
-        <button class="icon-btn" data-push-subscribe title="הרשמה להתראות דפדפן על פוסט חדש">
-          <span data-icon3d="bell" data-icon3d-size="icon-3d-sm"></span>
-          <span class="btn-label">התראות</span>
+        <button class="icon-btn" data-push-subscribe title="התראות דפדפן על תוכן חדש" aria-label="התראות דפדפן">
+          <i class="fa-regular fa-bell" aria-hidden="true"></i>
         </button>
-        <button id="theme-toggle" class="icon-btn" style="padding:0 0.65rem;" aria-label="החלפת מצב תצוגה"></button>
+        <button id="theme-toggle" class="icon-btn" aria-label="החלפת מצב תצוגה"></button>
       </div>
     </div>
   </header>
 
   <main class="page-main">
     <div class="container">
-      <!-- Premium Editorial Hero -->
-      <section class="editorial-hero reveal visible">
+      <!-- Structural Editorial Header -->
+      <section class="editorial-hero">
         <div>
           <div class="hero-eyebrow">
-            <span class="pulse-dot"></span>
+            <i class="fa-solid fa-terminal"></i>
             <span>בלוג אישי • פיתוח • טכנולוגיה עם נשמה</span>
           </div>
-          <h1>המחשבות והפיתוחים של <span class="gradient-text">לב טוב</span></h1>
-          <p>מאחורי הקלעים של התוכנות, מדריכי AI ואוטומציות חכמות — נקי, פשוט וממוקד בערך אמיתי.</p>
+          <h1>הבלוג של לב טוב דיגיטל</h1>
+          <p>פוסטים, מדריכים, תובנות מפיתוח תוכנות ואוטומציות חכמות — תוכן נקי, חד וממוקד.</p>
         </div>
         <a class="btn-secondary" href="./software.html">
-          <span data-icon3d="laptop" data-icon3d-size="icon-3d-sm"></span>
-          <span>לכל 46 התוכנות והכלים ←</span>
+          <i class="fa-solid fa-laptop-code"></i>
+          <span>לכל 46 התוכנות והכלים</span>
+          <i class="fa-solid fa-arrow-left"></i>
         </a>
       </section>
 
-      <!-- Filter & Search -->
-      <div class="filter-bar reveal visible">
+      <!-- Filter & Search Bar -->
+      <div class="filter-bar">
         <div id="category-pills" class="pills">
-          <button class="pill active" data-cat="all">הכל</button>
+          <button class="pill active" data-cat="all"><i class="fa-solid fa-layer-group"></i> הכל</button>
         </div>
         <div class="search-input-wrap">
-          <span class="search-icon">🔍</span>
+          <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
           <input id="blog-search" type="search" class="search-input" placeholder="חיפוש בפוסטים..." aria-label="חיפוש בפוסטים" />
         </div>
       </div>
 
-      <!-- Main Layout: Blog Feed + Refined Sidebar -->
+      <!-- Main Full-Width Layout -->
       <div class="blog-layout">
         <div>
           <div id="hero-post-container"></div>
           <div id="posts-grid" class="posts-grid"></div>
+          <div id="posts-sentinel" style="height:2px; display:none;"></div>
           <div id="empty-state" style="display:none; text-align:center; padding:3rem 1rem; color:var(--text-muted);">
             לא נמצאו פוסטים התואמים לחיפוש.
           </div>
 
-          <!-- EasyClick Header Slot (Refined placement below feed so Hero stays pristine) -->
-          <div class="easyclick-inline-wrap" aria-label="פרסומת EasyClick">
-            <span class="ad-label">פרסום • EasyClick</span>
-            <script src="https://easy-click.online/wp-content/plugins/easy-click/ads.js?ref=153&slot=header"></script>
+          <!-- EasyClick Header Slot (Deferred below-the-fold) -->
+          <div class="easyclick-inline-wrap lazy-section" aria-label="פרסומת EasyClick">
+            <span class="ad-label"><i class="fa-solid fa-bullhorn"></i> פרסום • EasyClick</span>
+            <script defer src="https://easy-click.online/wp-content/plugins/easy-click/ads.js?ref=153&slot=header"></script>
           </div>
         </div>
 
         <aside class="sidebar">
-          <!-- Browser Push Notification Card -->
-          <div class="side-card accent-card reveal visible">
+          <!-- Browser Push Notification Card (Auto-hidden for subscribed users!) -->
+          <div id="push-sidebar-card" class="side-card accent-card">
             <div class="side-card-head">
-              <span data-icon3d="bell"></span>
-              <h3>התראות דפדפן</h3>
+              <div class="side-card-title-wrap">
+                <i class="fa-solid fa-bell" style="color:var(--accent);"></i>
+                <h3>התראות דפדפן</h3>
+              </div>
             </div>
-            <p>רוצה לקבל עדכון עדין ישירות לדפדפן בכל פעם שעולה פוסט חדש בבלוג?</p>
+            <p>קבל עדכון עדין ישירות לדפדפן בכל פעם שעולה פוסט חדש בבלוג.</p>
             <button class="btn-primary w-full" data-push-subscribe>
-              <span class="btn-label">הפעל התראות על פוסט חדש</span>
+              <i class="fa-solid fa-bell-concierge"></i>
+              <span>הפעל התראות על פוסט חדש</span>
             </button>
           </div>
 
-          <!-- AliExpress Deals Card -->
-          <div class="side-card reveal visible">
-            <div class="side-card-head">
-              <span data-icon3d="shopping"></span>
-              <h3>דילים מומלצים מאליאקספרס</h3>
-            </div>
-            <div id="ali-deals-list">
-              <p style="margin:0; font-size:0.85rem;">טוען דילים עדכניים...</p>
-            </div>
+          <!-- Full Legacy AliExpress Deals Card (Restored!) -->
+          <div class="side-card lazy-section" id="ali-deals-card" aria-label="מציאות מאליאקספרס">
+            <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">טוען מציאות מאליאקספרס...</p>
           </div>
 
           <!-- EasyClick Sidebar Slot -->
-          <div class="side-card reveal visible" aria-label="פרסומת EasyClick">
-            <span class="ad-label">פרסום • EasyClick</span>
-            <script src="https://easy-click.online/wp-content/plugins/easy-click/ads.js?ref=153&slot=sidebar"></script>
+          <div class="side-card lazy-section" aria-label="פרסומת EasyClick">
+            <span class="ad-label"><i class="fa-solid fa-bullhorn"></i> פרסום • EasyClick</span>
+            <script defer src="https://easy-click.online/wp-content/plugins/easy-click/ads.js?ref=153&slot=sidebar"></script>
           </div>
 
           <!-- EasyClick Story Slot -->
-          <div class="side-card reveal visible" aria-label="פרסומת EasyClick">
-            <span class="ad-label">פרסום • EasyClick</span>
-            <script src="https://easy-click.online/wp-content/plugins/easy-click/ads.js?ref=153&slot=story"></script>
+          <div class="side-card lazy-section" aria-label="פרסומת EasyClick">
+            <span class="ad-label"><i class="fa-solid fa-bullhorn"></i> פרסום • EasyClick</span>
+            <script defer src="https://easy-click.online/wp-content/plugins/easy-click/ads.js?ref=153&slot=story"></script>
           </div>
         </aside>
       </div>
     </div>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer lazy-section">
     <div class="container footer-inner">
       <div>© 2026 לב טוב דיגיטל — מערכות טכנולוגיות עם נשמה</div>
       <div class="footer-links">
         <a href="./software.html">תוכנות ופרויקטים</a>
         <a href="./about.html">אודות</a>
         <a href="./privacy.html">מדיניות פרטיות</a>
-        <a href="./rss.xml">RSS</a>
-        <a href="./admin.html" title="כניסת מנהל">ניהול</a>
+        <a href="./rss.xml"><i class="fa-solid fa-rss"></i> RSS</a>
+        <a href="./admin.html"><i class="fa-solid fa-lock"></i> ניהול</a>
       </div>
     </div>
   </footer>
 
-  <script type="module" src="./src/js/blog.js?v=3.5.0"></script>
+  <script type="module" src="./src/js/blog.js?v=4.0.0"></script>
 </body>
 </html>

@@ -18,13 +18,13 @@ export const SITE_CONFIG = {
   // Web Push VAPID Public Key
   vapidPublicKey: 'BBGlvN42eFyPLrRGzbFx1DW86OHbqplO-IyqK48BiN6T4iKu1rx3715c07y_6Nlhs4RBN82BAGC48jg6TV9oTgs',
 
-  // סט אימוג'ים לפוסטים
+  // סט תגובות אייקונים לפוסטים
   reactions: [
-    { key: 'heart', emoji: '❤️', label: 'אהבתי' },
-    { key: 'fire', emoji: '🔥', label: 'מעולה' },
-    { key: 'clap', emoji: '👏', label: 'תודה' },
-    { key: 'bulb', emoji: '💡', label: 'מחכים' },
-    { key: 'wow', emoji: '😮', label: 'וואו' }
+    { key: 'heart', icon: 'fa-solid fa-heart', color: '#e11d48', label: 'אהבתי' },
+    { key: 'fire', icon: 'fa-solid fa-fire', color: '#ea580c', label: 'מעולה' },
+    { key: 'clap', icon: 'fa-solid fa-hands-clapping', color: '#2563eb', label: 'תודה' },
+    { key: 'bulb', icon: 'fa-solid fa-lightbulb', color: '#d97706', label: 'מחכים' },
+    { key: 'wow', icon: 'fa-solid fa-star', color: '#7c3aed', label: 'מרשים' }
   ]
 };
 
