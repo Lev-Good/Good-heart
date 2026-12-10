@@ -36,20 +36,13 @@ const BROAD_CATEGORIES = [
   { id: '34', label: 'Automobiles & Accessories' }
 ];
 
-// שאילתות תחפושות לפורים (50% מהמוצרים בכל ריצה)
+// שאילתות כלליות רחבות לתחפושות לפורים (עשרות אלפי תוצאות, 50% מהמוצרים בכל ריצה)
 const PURIM_QUERIES = [
-  'kids costume cosplay',
-  'inflatable dinosaur costume',
-  'inflatable costume',
-  'kids animal onesie costume',
-  'baby animal costume',
-  'kids police costume',
-  'kids firefighter costume',
-  'kids astronaut costume',
-  'kids doctor costume',
-  'kids chef costume',
-  'kids knight costume',
-  'kids king costume'
+  'kids costume',
+  'boys costume',
+  'baby costume',
+  'funny costume',
+  'inflatable costume'
 ];
 
 // מילות חסימה מחמירות (תואם נטפרי וקדושת המחנה)
@@ -358,7 +351,7 @@ async function main() {
   const purimLimits = { minSales: PURIM_MIN_SALES, minRatingPct: PURIM_MIN_RATING_PCT, minCommissionPct: PURIM_MIN_COMMISSION_PCT };
   for (const q of pickRandomItems(PURIM_QUERIES, 3)) {
     try {
-      const pageNo = Math.floor(Math.random() * 5) + 1;
+      const pageNo = Math.floor(Math.random() * 15) + 1;
       const items = await queryAliExpressProducts({ keywords: q }, pageNo);
       console.log(`[AliExpress Purim] "${q}" (page ${pageNo}): fetched ${items.length} items`);
       for (const p of items) {
