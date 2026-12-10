@@ -476,6 +476,90 @@
     background: #0369a1;
   }
 
+
+  /* EasyClick Ads Integration */
+  .easyclick-header-slot {
+    width: 100%;
+    margin: 0 auto 1.25rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: 14px;
+    background: var(--clean-surface, #ffffff);
+    border: 1px solid var(--clean-border, rgba(0, 0, 0, 0.08));
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    overflow: hidden;
+  }
+  [data-theme="dark"] .easyclick-header-slot {
+    background: #1a2230;
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+  .easyclick-slot-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--clean-tx-muted, #64748b);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    align-self: flex-start;
+  }
+  .sidebar-easyclick-card {
+    margin-top: 1rem;
+    padding: 0.85rem;
+    border-radius: 16px;
+    background: var(--clean-surface, #ffffff);
+    border: 1px solid var(--clean-border, rgba(0, 0, 0, 0.08));
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    overflow: hidden;
+  }
+  [data-theme="dark"] .sidebar-easyclick-card {
+    background: #1a2230;
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+  .easyclick-ad-card {
+    cursor: default !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0.6rem;
+    border-top: 3px solid #f59e0b;
+  }
+  .easyclick-ad-head {
+    margin-bottom: 0;
+    justify-content: flex-end;
+  }
+  .easyclick-ad-pill {
+    font-size: 0.7rem !important;
+    color: #d97706 !important;
+    background: rgba(245, 158, 11, 0.12) !important;
+  }
+  [data-theme="dark"] .easyclick-ad-pill {
+    color: #fbbf24 !important;
+  }
+  .easyclick-ad-slot {
+    width: 100%;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 10px;
+  }
+  .easyclick-ad-slot iframe,
+  .easyclick-ad-slot img,
+  .easyclick-header-slot iframe,
+  .easyclick-header-slot img,
+  .sidebar-easyclick-card iframe,
+  .sidebar-easyclick-card img {
+    max-width: 100% !important;
+  }
+
   </style>
 </head>
 <body>
@@ -1889,6 +1973,14 @@
         </div>
         <p>סוכן קוד חכם מבוסס AI חינמי לחלוטין לכתיבה, שיפור ובדיקת קוד — ללא תשלום, ללא אותיות קטנות וללא צורך בכרטיס אשראי!</p>
       </div>
+
+      <div class="footer-affiliate-item">
+        <div class="footer-affiliate-head">
+          <i class="fa-solid fa-bullhorn affiliate-ico" aria-hidden="true"></i>
+          <a target="_blank" rel="noopener noreferrer" href="https://easy-click.online/?aff=153" data-affiliate="easyclick" data-affiliate-name="איזיקליק (EasyClick)">איזיקליק (EasyClick) — 50 קרדיטים חינם</a>
+        </div>
+        <p>רוצים לפרסם את האתר או העסק שלכם? הירשמו דרך הקישור לאיזיקליק וקבלו 50 קרדיטים חינם בהרשמה עבור פרסום!</p>
+      </div>
     </div>
 
     
@@ -1959,6 +2051,6 @@
   </div>
 
   <!-- Main JavaScript Module -->
-  <script type="module" src="./src/js/clean.js?v=2.9.2"></script>
+  <script type="module" src="./src/js/clean.js?v=2.9.3"></script>
 </body>
 </html>

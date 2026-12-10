@@ -747,9 +747,15 @@ function renderCards(isUserFilter = false) {
 
   const doStagger = isUserFilter && !prefersReducedMotion();
 
-  root.innerHTML = list
-    .map(
-      (p) => `
+  const adPositions = new Map([
+    [3, 'story'],
+    [11, 'sidebar'],
+    [19, 'story']
+  ]);
+
+  const cardsHtml = [];
+  list.forEach((p, idx) => {
+    cardsHtml.push(`
     <article class="project-card accent-${p.colorClass || 'bl'} scroll-reveal ${doStagger ? 'is-entering' : ''}" data-id="${p.id}" tabindex="0" role="button" aria-haspopup="dialog">
       <div class="card-head">
         <div class="card-icon" aria-hidden="true"><i class="${p.icon}"></i></div>
@@ -772,9 +778,30 @@ function renderCards(isUserFilter = false) {
           </div>
         </div>
       </div>
-    </article>`
-    )
-    .join('');
+    </article>`);
+
+    if (adPositions.has(idx) && list.length > idx + 1) {
+      const slot = adPositions.get(idx);
+      cardsHtml.push(`
+    <article class="project-card easyclick-ad-card scroll-reveal ${doStagger ? 'is-entering' : ''}" aria-label="פרסומת ממומנת">
+      <div class="card-head easyclick-ad-head">
+        <span class="card-pill easyclick-ad-pill"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i> פרסום • EasyClick</span>
+      </div>
+      <div class="easyclick-ad-slot" data-ec-slot="${slot}"></div>
+    </article>`);
+    }
+  });
+
+  root.innerHTML = cardsHtml.join('');
+
+  // Execute EasyClick embed scripts inside dynamically inserted ad cards
+  $$('.easyclick-ad-slot[data-ec-slot]', root).forEach((slotEl) => {
+    const slotName = slotEl.dataset.ecSlot || 'story';
+    const s = document.createElement('script');
+    s.src = `https://easy-click.online/wp-content/plugins/easy-click/ads.js?ref=153&slot=${encodeURIComponent(slotName)}`;
+    s.async = true;
+    slotEl.appendChild(s);
+  });
 
   if (doStagger) {
     const cards = $$('.project-card.is-entering', root);
