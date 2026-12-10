@@ -1,4 +1,4 @@
-import { fetchPosts } from './supabase.js';
+import { fetchPosts } from './supabase.js?v=3.5.0';
 import {
   hydrate3dIcons,
   initThemeToggle,
@@ -7,7 +7,7 @@ import {
   initSpotlightCards,
   renderAliExpressWidget,
   formatHebrewDate
-} from './ui.js';
+} from './ui.js?v=3.5.0';
 
 let allPosts = [];
 let activeCategory = 'all';

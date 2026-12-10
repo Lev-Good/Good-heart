@@ -4,8 +4,8 @@ import {
   savePost,
   deletePost,
   uploadBlogImage
-} from './supabase.js';
-import { hydrate3dIcons, initThemeToggle, showToast, formatHebrewDate } from './ui.js';
+} from './supabase.js?v=3.5.0';
+import { hydrate3dIcons, initThemeToggle, showToast, formatHebrewDate } from './ui.js?v=3.5.0';
 
 let supabase = null;
 

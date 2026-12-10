@@ -1,4 +1,4 @@
-import { SITE_CONFIG, FALLBACK_POSTS } from './config.js';
+import { SITE_CONFIG, FALLBACK_POSTS } from './config.js?v=3.5.0';
 
 let supabaseClient = null;
 

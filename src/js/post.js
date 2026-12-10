@@ -1,11 +1,11 @@
-import { SITE_CONFIG } from './config.js';
+import { SITE_CONFIG } from './config.js?v=3.5.0';
 import {
   fetchPostBySlug,
   fetchReactions,
   toggleReaction,
   fetchComments,
   submitComment
-} from './supabase.js';
+} from './supabase.js?v=3.5.0';
 import {
   hydrate3dIcons,
   initThemeToggle,
@@ -13,7 +13,7 @@ import {
   initReadingProgress,
   showToast,
   formatHebrewDate
-} from './ui.js';
+} from './ui.js?v=3.5.0';
 
 let currentSlug = '';
 let isPrivateMode = false;

@@ -1,5 +1,5 @@
-import { subscribeToPushNotifications } from './supabase.js';
-import { icon3d } from './icons3d.js';
+import { subscribeToPushNotifications } from './supabase.js?v=3.5.0';
+import { icon3d } from './icons3d.js?v=3.5.0';
 
 export { icon3d };
 

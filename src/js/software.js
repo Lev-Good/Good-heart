@@ -6,7 +6,7 @@ import {
   initPushButtons,
   initScrollReveal,
   initSpotlightCards
-} from './ui.js';
+} from './ui.js?v=3.5.0';
 
 let activeCat = 'all';
 let searchQuery = '';
