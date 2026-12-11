@@ -2485,3 +2485,132 @@ img { max-width: 100%; display: block; }
   body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; }
   .article-wrap { border: none !important; box-shadow: none !important; max-width: 100% !important; padding: 0 !important; }
 }
+
+/* ============================================================
+   v5.2 — Surface Craft, Blueprint Dot Grid, App Tiles & Sheen
+   ============================================================ */
+
+/* Subtle Engineering Blueprint Dot Grid on Page Background */
+body {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+[data-theme="dark"] body {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.075) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Dark Glass Frame for Animated GIF Logo in Navy Navbar */
+.brand-logo-gif {
+  background: rgba(15, 23, 42, 0.55) !important;
+  border: 1px solid rgba(147, 197, 253, 0.32) !important;
+  padding: 3px !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.brand:hover .brand-logo-gif {
+  border-color: rgba(251, 191, 36, 0.65) !important;
+  box-shadow: 0 0 14px rgba(96, 165, 250, 0.38);
+  transform: scale(1.04);
+}
+
+/* Dark Mode Inner Top Rim Light for Cards (Surface Materiality) */
+[data-theme="dark"] .structural-card,
+[data-theme="dark"] .side-card,
+[data-theme="dark"] .article-wrap {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), var(--shadow-xs);
+}
+
+/* App Tile 3D Polish for 46 Software Icons */
+.proj-icon-box {
+  border-radius: 5px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 2px 6px rgba(15, 23, 42, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.software-card:hover .proj-icon-box {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 8px 18px rgba(15, 23, 42, 0.16);
+}
+
+/* Post Card Media Subtle Bottom Gradient Overlay & Dark Mode Brightness */
+.post-card-media,
+.hero-post-media {
+  position: relative;
+}
+
+.post-card-media::after,
+.hero-post-media::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 40%;
+  background: linear-gradient(to top, rgba(11, 19, 43, 0.35), transparent);
+  pointer-events: none;
+}
+
+[data-theme="dark"] .post-card-media img,
+[data-theme="dark"] .hero-post-media img,
+[data-theme="dark"] .article-cover {
+  filter: brightness(0.92) contrast(1.04);
+  transition: filter 0.25s ease, transform 0.35s ease;
+}
+
+[data-theme="dark"] .post-card:hover .post-card-media img,
+[data-theme="dark"] .hero-post-card:hover .hero-post-media img {
+  filter: brightness(1) contrast(1);
+}
+
+/* Tabular Numbers for Crisp Alignment */
+.dl-badge,
+.telemetry-val,
+.ali-price-new,
+.ali-price-old,
+.ali-img-counter {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Refined Motion: Sheen Sweep on Hero CTA Button */
+.hero-cta-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-cta-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+
+.hero-cta-btn:hover::before {
+  left: 140%;
+}
+
+/* Refined Motion: Subtle RTL Arrow Slide on Hover */
+.read-more-cta .fa-arrow-left,
+.hero-cta-btn .fa-arrow-left,
+.btn-secondary .fa-arrow-left {
+  transition: transform 0.18s ease;
+}
+
+a:hover .fa-arrow-left,
+button:hover .fa-arrow-left {
+  transform: translateX(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-cta-btn::before,
+  a:hover .fa-arrow-left,
+  button:hover .fa-arrow-left {
+    transition: none;
+    transform: none;
+  }
+}
