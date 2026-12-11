@@ -13,6 +13,7 @@ import {
   initGlobalSearch,
   initBackToTop,
   initMobileBottomBar,
+  initContactEdgeButton,
   initReadingProgress,
   showToast,
   formatHebrewDate
@@ -373,6 +374,7 @@ async function init() {
   initMobileBottomBar('blog');
   initGlobalSearch();
   initBackToTop();
+  initContactEdgeButton();
   initReadingProgress();
   const post = await renderPost();
   initPostTools(post);

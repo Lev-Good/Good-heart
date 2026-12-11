@@ -530,3 +530,86 @@ export async function renderFeaturedToolWidget(containerId) {
     // ignore
   }
 }
+
+/**
+ * כפתור "צור קשר" מרובע צמוד לקצה האתר + חלונית שליחת הודעה ישירה
+ */
+export function initContactEdgeButton() {
+  if (document.getElementById('lt-contact-edge-btn')) return;
+
+  const btn = document.createElement('button');
+  btn.id = 'lt-contact-edge-btn';
+  btn.type = 'button';
+  btn.className = 'contact-edge-btn';
+  btn.innerHTML = '<i class="fa-solid fa-envelope"></i><span>צור קשר</span>';
+  document.body.appendChild(btn);
+
+  const backdrop = document.createElement('div');
+  backdrop.id = 'lt-contact-backdrop';
+  backdrop.className = 'cmd-backdrop';
+  backdrop.innerHTML = `
+    <div class="contact-modal-box" role="dialog" aria-label="צור קשר עם לב טוב דיגיטל">
+      <div class="contact-modal-head">
+        <h3><i class="fa-solid fa-paper-plane" style="color:var(--accent); margin-left:0.45rem;"></i>כתוב לי ישירות</h3>
+        <button type="button" id="lt-contact-close" class="icon-btn" style="width:32px; height:32px;" aria-label="סגור">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <p style="margin:0 0 1rem; font-size:0.88rem; color:var(--text-muted);">
+        שאלה, הצעה, בקשה לכלי חדש או הצעת מחיר? כתוב כאן ואחזור אליך בהקדם.
+      </p>
+      <form id="lt-contact-form" style="display:flex; flex-direction:column; gap:0.75rem;">
+        <input id="lt-c-name" class="input-field" type="text" placeholder="השם שלך *" required />
+        <input id="lt-c-email" class="input-field" type="email" placeholder="המייל שלך (כדי שאוכל להשיב) *" required />
+        <textarea id="lt-c-msg" class="textarea-field" style="margin:0; min-height:105px;" placeholder="תוכן ההודעה..." required></textarea>
+        <div style="display:flex; gap:0.55rem; align-items:center; justify-content:space-between; flex-wrap:wrap;">
+          <button type="submit" id="lt-c-submit" class="btn-primary" style="flex:1;">
+            <i class="fa-solid fa-paper-plane"></i> שליחת הודעה
+          </button>
+          <a class="btn-secondary" href="mailto:mytovmail@gmail.com" title="פתיחת תוכנת המייל">
+            <i class="fa-regular fa-envelope"></i> מייל ישיר
+          </a>
+        </div>
+      </form>
+    </div>
+  `;
+  document.body.appendChild(backdrop);
+
+  const close = () => backdrop.classList.remove('open');
+  btn.addEventListener('click', () => {
+    backdrop.classList.add('open');
+    backdrop.querySelector('#lt-c-name')?.focus();
+  });
+  backdrop.querySelector('#lt-contact-close')?.addEventListener('click', close);
+  backdrop.addEventListener('click', (e) => {
+    if (e.target === backdrop) close();
+  });
+
+  backdrop.querySelector('#lt-contact-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const submitBtn = backdrop.querySelector('#lt-c-submit');
+    const authorName = backdrop.querySelector('#lt-c-name').value.trim();
+    const authorEmail = backdrop.querySelector('#lt-c-email').value.trim();
+    const content = backdrop.querySelector('#lt-c-msg').value.trim();
+    if (!authorName || !content) return;
+
+    submitBtn.disabled = true;
+    try {
+      const { submitComment } = await import('./supabase.js?v=5.1.0');
+      await submitComment({
+        postSlug: '__contact__',
+        authorName,
+        authorEmail,
+        content,
+        isPrivate: true
+      });
+      e.target.reset();
+      close();
+      showToast('ההודעה נשלחה אליי בהצלחה! אחזור אליך בהקדם.');
+    } catch (err) {
+      showToast('שגיאה בשליחה: ' + err.message);
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+}

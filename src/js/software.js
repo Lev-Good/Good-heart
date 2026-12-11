@@ -5,6 +5,7 @@ import {
   initGlobalSearch,
   initBackToTop,
   initMobileBottomBar,
+  initContactEdgeButton,
   getBookmarks,
   toggleBookmark,
   showToast
@@ -191,6 +192,7 @@ async function init() {
   initMobileBottomBar('software');
   initGlobalSearch();
   initBackToTop();
+  initContactEdgeButton();
 
   const btnGrid = document.getElementById('view-grid');
   const btnList = document.getElementById('view-list');

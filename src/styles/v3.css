@@ -2741,3 +2741,67 @@ button:hover .fa-arrow-left {
 @media (max-width: 900px) {
   .pricing-grid { grid-template-columns: 1fr; }
 }
+
+/* ============================================================
+   v5.2 — Fixed Edge-Attached Contact Button & Modal
+   ============================================================ */
+.contact-edge-btn {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 0;
+  z-index: 190;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem 0.65rem 1.15rem;
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  border-right: none;
+  background: var(--brand-navy, #0b1530);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: -4px 6px 20px rgba(11, 21, 48, 0.28);
+  transition: padding-left 0.2s ease, background 0.2s ease;
+}
+
+.contact-edge-btn i { color: #fbbf24; }
+.contact-edge-btn:hover {
+  background: var(--accent, #1d4ed8);
+  padding-left: 1.4rem;
+}
+
+.contact-modal-box {
+  width: 100%;
+  max-width: 480px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-top: 4px solid var(--accent-gold, #f59e0b);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 1.5rem;
+}
+
+.contact-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.contact-modal-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+@media (max-width: 720px) {
+  .contact-edge-btn { bottom: 4.5rem; padding: 0.55rem 0.85rem; font-size: 0.82rem; }
+}
+
+@media print {
+  .contact-edge-btn { display: none !important; }
+}

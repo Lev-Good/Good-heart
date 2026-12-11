@@ -5,6 +5,7 @@ import {
   initGlobalSearch,
   initBackToTop,
   initMobileBottomBar,
+  initContactEdgeButton,
   getBookmarks,
   toggleBookmark,
   showToast,
@@ -181,6 +182,7 @@ async function init() {
   initMobileBottomBar('blog');
   initGlobalSearch();
   initBackToTop();
+  initContactEdgeButton();
 
   document.getElementById('posts-grid')?.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-bm-post]');
