@@ -72,7 +72,7 @@
   </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NCWH7BZB"></script>
 
-  <link rel="stylesheet" href="./src/styles/v3.css?v=5.0.0" />
+  <link rel="stylesheet" href="./src/styles/v3.css?v=5.1.0" />
 </head>
 <body>
   <!-- Fixed Edge-to-Edge Square Navbar -->
@@ -93,8 +93,10 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="icon-btn" data-open-search title="חיפוש מהיר (Ctrl+K)" aria-label="חיפוש מהיר">
+        <button class="nav-search-trigger" data-open-search title="חיפוש מהיר (Ctrl+K)" aria-label="חיפוש מהיר">
           <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <span class="nav-search-text">חיפוש מהיר...</span>
+          <kbd class="nav-search-kbd">Ctrl K</kbd>
         </button>
         <button class="icon-btn" data-push-subscribe title="התראות דפדפן על תוכן חדש" aria-label="התראות דפדפן">
           <i class="fa-regular fa-bell" aria-hidden="true"></i>
@@ -127,6 +129,9 @@
           <i class="fa-solid fa-arrow-left"></i>
         </a>
       </section>
+
+      <!-- Live Telemetry Strip -->
+      <div id="telemetry-strip" class="telemetry-strip" aria-label="נתוני האתר"></div>
 
       <!-- Color-Coded Filter & Search Bar -->
       <div class="filter-bar">
@@ -178,6 +183,9 @@
               <span>הפעל התראות על פוסט חדש</span>
             </button>
           </div>
+
+          <!-- Cross-Promotion: Featured Tool of the Week -->
+          <div class="side-card lazy-section" id="featured-tool-card" aria-label="הכלי המומלץ השבוע"></div>
 
           <!-- Full Legacy AliExpress Deals Card (Restored!) -->
           <div class="side-card lazy-section" id="ali-deals-card" aria-label="מציאות מאליאקספרס">
@@ -249,6 +257,6 @@
     </div>
   </footer>
 
-  <script type="module" src="./src/js/blog.js?v=4.1.0"></script>
+  <script type="module" src="./src/js/blog.js?v=5.1.0"></script>
 </body>
 </html>

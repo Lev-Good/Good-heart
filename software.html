@@ -31,7 +31,7 @@
   </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NCWH7BZB"></script>
 
-  <link rel="stylesheet" href="./src/styles/v3.css?v=5.0.0" />
+  <link rel="stylesheet" href="./src/styles/v3.css?v=5.1.0" />
 </head>
 <body>
   <header class="site-nav">
@@ -51,8 +51,10 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="icon-btn" data-open-search title="חיפוש מהיר (Ctrl+K)" aria-label="חיפוש מהיר">
+        <button class="nav-search-trigger" data-open-search title="חיפוש מהיר (Ctrl+K)" aria-label="חיפוש מהיר">
           <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <span class="nav-search-text">חיפוש מהיר...</span>
+          <kbd class="nav-search-kbd">Ctrl K</kbd>
         </button>
         <button class="icon-btn" data-push-subscribe title="התראות דפדפן" aria-label="התראות דפדפן">
           <i class="fa-regular fa-bell" aria-hidden="true"></i>
@@ -90,6 +92,27 @@
         <div class="search-input-wrap">
           <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
           <input id="sw-search" type="search" class="search-input" placeholder="חיפוש תוכנה או תוסף..." aria-label="חיפוש תוכנה" />
+        </div>
+      </div>
+
+      <!-- Sort, View Toggle (Grid/List) & Live Counter -->
+      <div class="sw-controls-row">
+        <div style="display:flex; align-items:center; gap:0.6rem;">
+          <span id="sw-counter" style="font-weight:700;"></span>
+          <button type="button" id="sw-reset-btn" class="tool-btn" style="display:none;">
+            <i class="fa-solid fa-rotate-left"></i> איפוס סינון
+          </button>
+        </div>
+        <div class="sw-controls-actions">
+          <select id="sw-sort" class="sort-select" aria-label="מיון תוכנות">
+            <option value="default">מיון: מומלץ / חדש</option>
+            <option value="downloads">הכי מורדות</option>
+            <option value="alpha">לפי א-ב</option>
+          </select>
+          <div class="view-toggle" role="group" aria-label="תצוגת קטלוג">
+            <button type="button" id="view-grid" class="active" title="תצוגת כרטיסים"><i class="fa-solid fa-grip"></i></button>
+            <button type="button" id="view-list" title="תצוגת רשימה קומפקטית"><i class="fa-solid fa-list"></i></button>
+          </div>
         </div>
       </div>
 
@@ -146,6 +169,6 @@
     </div>
   </footer>
 
-  <script type="module" src="./src/js/software.js?v=4.1.0"></script>
+  <script type="module" src="./src/js/software.js?v=5.1.0"></script>
 </body>
 </html>

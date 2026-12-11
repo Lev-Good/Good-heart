@@ -1,11 +1,18 @@
-import { fetchPosts } from './supabase.js?v=4.1.0';
+import { fetchPosts } from './supabase.js?v=5.1.0';
 import {
   initThemeToggle,
   initPushButtons,
   initGlobalSearch,
+  initBackToTop,
+  initMobileBottomBar,
+  getBookmarks,
+  toggleBookmark,
+  showToast,
+  renderTelemetryStrip,
+  renderFeaturedToolWidget,
   renderAliExpressWidget,
   formatHebrewDate
-} from './ui.js?v=4.1.0';
+} from './ui.js?v=5.1.0';
 
 let allPosts = [];
 let filteredPosts = [];
@@ -20,12 +27,15 @@ function renderCategoryPills(posts) {
   if (!container) return;
 
   const categories = [...new Set(posts.map((p) => p.category).filter(Boolean))];
+  const savedCount = getBookmarks('posts').length;
+
   container.innerHTML = [
     `<button class="pill ${activeCategory === 'all' ? 'active' : ''}" data-cat="all"><i class="fa-solid fa-layer-group"></i> הכל</button>`,
     ...categories.map(
       (cat) =>
         `<button class="pill ${activeCategory === cat ? 'active' : ''}" data-cat="${cat}">${cat}</button>`
-    )
+    ),
+    `<button class="pill ${activeCategory === '__saved__' ? 'active' : ''}" data-cat="__saved__"><i class="fa-solid fa-bookmark"></i> שמורים (${savedCount})</button>`
   ].join('');
 
   container.querySelectorAll('.pill').forEach((btn) => {
@@ -38,24 +48,32 @@ function renderCategoryPills(posts) {
 }
 
 function buildPostCardHtml(post) {
+  const saved = getBookmarks('posts').includes(post.slug);
   return `
-    <a class="post-card structural-card" href="./post.html?slug=${encodeURIComponent(post.slug)}">
-      <div class="post-card-media">
+    <article class="post-card structural-card">
+      <a class="post-card-media" href="./post.html?slug=${encodeURIComponent(post.slug)}">
         <img src="${post.cover_image || './assets/blog/cover-ai.svg'}" alt="${post.title}" loading="lazy" decoding="async" />
-      </div>
+      </a>
       <div class="post-card-body">
-        <div class="post-meta-row">
-          <span class="category-badge">${post.category || 'בלוג'}</span>
-          <span><i class="fa-regular fa-calendar"></i> ${formatHebrewDate(post.created_at)}</span>
+        <div class="post-meta-row" style="justify-content:space-between;">
+          <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+            <span class="category-badge">${post.category || 'בלוג'}</span>
+            <span><i class="fa-regular fa-calendar"></i> ${formatHebrewDate(post.created_at)}</span>
+          </div>
+          <button type="button" class="bookmark-btn ${saved ? 'saved' : ''}" data-bm-post="${post.slug}" title="${saved ? 'הסר משמורים' : 'שמור לקריאה מאוחרת'}" aria-label="שמור פוסט">
+            <i class="${saved ? 'fa-solid' : 'fa-regular'} fa-bookmark"></i>
+          </button>
         </div>
-        <h3>${post.title}</h3>
-        <p>${post.excerpt || ''}</p>
+        <a href="./post.html?slug=${encodeURIComponent(post.slug)}">
+          <h3>${post.title}</h3>
+          <p>${post.excerpt || ''}</p>
+        </a>
         <div class="card-footer-meta" style="margin-top:auto;">
           <span><i class="fa-regular fa-clock"></i> ${post.reading_time || 3} דק׳ קריאה</span>
-          <span class="read-more-cta">קרא <i class="fa-solid fa-arrow-left"></i></span>
+          <a class="read-more-cta" href="./post.html?slug=${encodeURIComponent(post.slug)}">קרא <i class="fa-solid fa-arrow-left"></i></a>
         </div>
       </div>
-    </a>
+    </article>
   `;
 }
 
@@ -81,9 +99,12 @@ function renderFeed() {
   const emptyState = document.getElementById('empty-state');
   const sentinel = document.getElementById('posts-sentinel');
 
+  const savedSlugs = getBookmarks('posts');
   const q = searchQuery.trim().toLowerCase();
   filteredPosts = allPosts.filter((post) => {
-    const matchCat = activeCategory === 'all' || post.category === activeCategory;
+    const matchCat =
+      activeCategory === 'all' ||
+      (activeCategory === '__saved__' ? savedSlugs.includes(post.slug) : post.category === activeCategory);
     const matchSearch =
       !q ||
       (post.title || '').toLowerCase().includes(q) ||
@@ -110,7 +131,6 @@ function renderFeed() {
     restPosts = filteredPosts.filter((p) => p.slug !== heroPost.slug);
   }
 
-  // טעינה מיידית של החלק העליון (Above-the-fold)
   if (heroPost) {
     heroContainer.innerHTML = `
       <a class="hero-post-card structural-card" href="./post.html?slug=${encodeURIComponent(heroPost.slug)}">
@@ -137,7 +157,6 @@ function renderFeed() {
     heroContainer.innerHTML = '';
   }
 
-  // טעינה מדורגת לשאר הפוסטים
   gridContainer.innerHTML = '';
   renderedCount = 0;
   appendNextBatch(restPosts);
@@ -159,7 +178,19 @@ function renderFeed() {
 async function init() {
   initThemeToggle();
   initPushButtons();
+  initMobileBottomBar('blog');
   initGlobalSearch();
+  initBackToTop();
+
+  document.getElementById('posts-grid')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-bm-post]');
+    if (!btn) return;
+    e.preventDefault();
+    const saved = toggleBookmark('posts', btn.dataset.bmPost);
+    showToast(saved ? 'הפוסט נשמר למועדפים.' : 'הפוסט הוסר מהמועדפים.');
+    renderCategoryPills(allPosts);
+    renderFeed();
+  });
 
   const searchInput = document.getElementById('blog-search');
   if (searchInput) {
@@ -169,14 +200,16 @@ async function init() {
     });
   }
 
-  // טעינת הפוסטים קודם (חלק עליון בעדיפות ראשונה)
   allPosts = await fetchPosts();
   renderCategoryPills(allPosts);
   renderFeed();
+  renderTelemetryStrip('telemetry-strip', allPosts.length);
 
-  // טעינת באנר הדילים של אליאקספרס לאחר שהתוכן העליון כבר מרונדר
   const deferSidebar = window.requestIdleCallback || ((fn) => setTimeout(fn, 120));
-  deferSidebar(() => renderAliExpressWidget('ali-deals-card'));
+  deferSidebar(() => {
+    renderFeaturedToolWidget('featured-tool-card');
+    renderAliExpressWidget('ali-deals-card');
+  });
 }
 
 init();

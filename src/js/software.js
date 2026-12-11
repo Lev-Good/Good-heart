@@ -1,26 +1,52 @@
 import { projects, categories } from '../data/projects.js';
-import { initThemeToggle, initPushButtons, initGlobalSearch } from './ui.js?v=4.1.0';
+import {
+  initThemeToggle,
+  initPushButtons,
+  initGlobalSearch,
+  initBackToTop,
+  initMobileBottomBar,
+  getBookmarks,
+  toggleBookmark,
+  showToast
+} from './ui.js?v=5.1.0';
 
 let activeCat = 'all';
 let searchQuery = '';
+let sortBy = 'default';
+let viewMode = localStorage.getItem('lt_sw_view') || 'grid';
 let downloadsMap = {};
 let currentFiltered = [];
 let renderedCount = 0;
 const BATCH_SIZE = 12;
 let observer = null;
 
+const PLATFORM_MAP = {
+  desktop: { icon: 'fa-brands fa-windows', label: 'תוכנת מחשב' },
+  ext: { icon: 'fa-brands fa-chrome', label: 'תוסף דפדפן' },
+  channels: { icon: 'fa-brands fa-chrome', label: 'תוסף ערוצים' },
+  web: { icon: 'fa-solid fa-globe', label: 'כלי רשת' },
+  auto: { icon: 'fa-solid fa-terminal', label: 'אוטומציה' },
+  paid: { icon: 'fa-solid fa-gem', label: 'פרימיום' }
+};
+
 function renderCategories() {
   const wrap = document.getElementById('sw-category-pills');
-  wrap.innerHTML = categories
-    .map(
+  const savedCount = getBookmarks('software').length;
+
+  wrap.innerHTML = [
+    ...categories.map(
       (c) => `
     <button class="pill ${activeCat === c.id ? 'active' : ''}" data-cat="${c.id}">
       <i class="${c.icon || 'fa-solid fa-cube'}" aria-hidden="true"></i>
       <span>${c.label}</span>
     </button>
   `
-    )
-    .join('');
+    ),
+    `<button class="pill ${activeCat === '__saved__' ? 'active' : ''}" data-cat="__saved__">
+      <i class="fa-solid fa-bookmark" aria-hidden="true"></i>
+      <span>שמורים (${savedCount})</span>
+    </button>`
+  ].join('');
 
   wrap.querySelectorAll('.pill').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -36,25 +62,35 @@ function buildProjectCardHtml(p) {
   const colorClass = p.colorClass || 'bl';
   const dlCount = downloadsMap[p.id] || p.downloads || 0;
   const primaryLink = p.links?.[0]?.url || `./p/${p.id}.html`;
+  const plat = PLATFORM_MAP[p.category] || PLATFORM_MAP.web;
+  const saved = getBookmarks('software').includes(p.id);
 
   return `
     <div class="software-card structural-card">
-      <div>
+      <div class="sw-card-main">
         <div class="software-card-top">
           <div class="proj-icon-box ${colorClass}">
             <i class="${iconClass}" aria-hidden="true"></i>
           </div>
-          ${
-            dlCount > 0
-              ? `<span class="dl-badge"><i class="fa-solid fa-download"></i> ${dlCount.toLocaleString('he-IL')}</span>`
-              : ''
-          }
+          <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap; justify-content:flex-end;">
+            <span class="platform-badge"><i class="${plat.icon}"></i> ${plat.label}</span>
+            ${
+              dlCount > 0
+                ? `<span class="dl-badge"><i class="fa-solid fa-download"></i> ${dlCount.toLocaleString('he-IL')}</span>`
+                : ''
+            }
+            <button type="button" class="bookmark-btn ${saved ? 'saved' : ''}" data-bm-sw="${p.id}" title="${saved ? 'הסר משמורים' : 'שמור למועדפים'}" aria-label="שמור תוכנה">
+              <i class="${saved ? 'fa-solid' : 'fa-regular'} fa-bookmark"></i>
+            </button>
+          </div>
         </div>
-        <h3 style="margin:0.85rem 0 0.35rem; font-family:var(--font-display); font-size:1.1rem; font-weight:800;">${p.title}</h3>
-        <p style="margin:0; color:var(--text-muted); font-size:0.89rem; line-height:1.55;">${p.subtitle || ''}</p>
+        <div>
+          <h3 style="margin:0.85rem 0 0.35rem; font-family:var(--font-display); font-size:1.1rem; font-weight:800;">${p.title}</h3>
+          <p style="margin:0; color:var(--text-muted); font-size:0.89rem; line-height:1.55;">${p.subtitle || ''}</p>
+        </div>
       </div>
 
-      <div style="display:flex; gap:0.5rem; margin-top:0.4rem;">
+      <div class="sw-card-actions" style="display:flex; gap:0.5rem; margin-top:0.4rem;">
         <a class="btn-primary" style="flex:1; font-size:0.85rem; padding:0.5rem 0.8rem;" href="./p/${p.id}.html">
           <i class="fa-solid fa-circle-info"></i> פרטים ומדריך
         </a>
@@ -86,12 +122,15 @@ function renderGrid() {
   const grid = document.getElementById('software-grid');
   const empty = document.getElementById('sw-empty');
   const sentinel = document.getElementById('sw-sentinel');
+  const counterEl = document.getElementById('sw-counter');
+  const resetBtn = document.getElementById('sw-reset-btn');
   const q = searchQuery.trim().toLowerCase();
+  const savedIds = getBookmarks('software');
 
   currentFiltered = projects.filter((p) => {
     const matchCat =
       activeCat === 'all' ||
-      p.category === activeCat ||
+      (activeCat === '__saved__' ? savedIds.includes(p.id) : p.category === activeCat) ||
       (activeCat === 'paid' && p.isPaid) ||
       (activeCat === 'channels' && p.isChannelExt);
     const matchQ =
@@ -101,6 +140,23 @@ function renderGrid() {
       (p.description || '').toLowerCase().includes(q);
     return matchCat && matchQ;
   });
+
+  if (sortBy === 'downloads') {
+    currentFiltered.sort(
+      (a, b) => (downloadsMap[b.id] || b.downloads || 0) - (downloadsMap[a.id] || a.downloads || 0)
+    );
+  } else if (sortBy === 'alpha') {
+    currentFiltered.sort((a, b) => (a.title || '').localeCompare(b.title || '', 'he'));
+  }
+
+  if (counterEl) {
+    counterEl.textContent = `מציג ${currentFiltered.length} מתוך ${projects.length} כלים`;
+  }
+  if (resetBtn) {
+    resetBtn.style.display = activeCat !== 'all' || q || sortBy !== 'default' ? 'inline-flex' : 'none';
+  }
+
+  grid.classList.toggle('list-view', viewMode === 'list');
 
   if (!currentFiltered.length) {
     grid.innerHTML = '';
@@ -113,10 +169,8 @@ function renderGrid() {
   grid.innerHTML = '';
   renderedCount = 0;
 
-  // רינדור מיידי של 12 הפרויקטים העליונים בלבד (מהירות שיא)
   appendNextBatch();
 
-  // טעינת שאר הפרויקטים בגלילה
   if (observer) observer.disconnect();
   if (sentinel && 'IntersectionObserver' in window) {
     observer = new IntersectionObserver(
@@ -134,14 +188,62 @@ function renderGrid() {
 async function init() {
   initThemeToggle();
   initPushButtons();
+  initMobileBottomBar('software');
   initGlobalSearch();
+  initBackToTop();
 
-  // רינדור ראשוני מיידי עוד לפני fetch ההורדות
+  const btnGrid = document.getElementById('view-grid');
+  const btnList = document.getElementById('view-list');
+  const applyViewButtons = () => {
+    btnGrid?.classList.toggle('active', viewMode === 'grid');
+    btnList?.classList.toggle('active', viewMode === 'list');
+  };
+  applyViewButtons();
+
+  btnGrid?.addEventListener('click', () => {
+    viewMode = 'grid';
+    localStorage.setItem('lt_sw_view', 'grid');
+    applyViewButtons();
+    renderGrid();
+  });
+  btnList?.addEventListener('click', () => {
+    viewMode = 'list';
+    localStorage.setItem('lt_sw_view', 'list');
+    applyViewButtons();
+    renderGrid();
+  });
+
+  document.getElementById('sw-sort')?.addEventListener('change', (e) => {
+    sortBy = e.target.value;
+    renderGrid();
+  });
+
+  document.getElementById('sw-reset-btn')?.addEventListener('click', () => {
+    activeCat = 'all';
+    searchQuery = '';
+    sortBy = 'default';
+    const searchInput = document.getElementById('sw-search');
+    const sortSelect = document.getElementById('sw-sort');
+    if (searchInput) searchInput.value = '';
+    if (sortSelect) sortSelect.value = 'default';
+    renderCategories();
+    renderGrid();
+  });
+
   renderCategories();
   renderGrid();
 
-  // מעקב הורדות ב-GA4 באמצעות event delegation
   document.getElementById('software-grid')?.addEventListener('click', (e) => {
+    const bm = e.target.closest('[data-bm-sw]');
+    if (bm) {
+      e.preventDefault();
+      const saved = toggleBookmark('software', bm.dataset.bmSw);
+      showToast(saved ? 'התוכנה נשמרה למועדפים.' : 'התוכנה הוסרה מהמועדפים.');
+      renderCategories();
+      renderGrid();
+      return;
+    }
+
     const a = e.target.closest('[data-dl-project]');
     if (a && window.gtag) {
       window.gtag('event', 'software_download', {

@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from './config.js?v=4.1.0';
+import { SITE_CONFIG } from './config.js?v=5.1.0';
 import {
   fetchPosts,
   fetchPostBySlug,
@@ -6,15 +6,17 @@ import {
   toggleReaction,
   fetchComments,
   submitComment
-} from './supabase.js?v=4.1.0';
+} from './supabase.js?v=5.1.0';
 import {
   initThemeToggle,
   initPushButtons,
   initGlobalSearch,
+  initBackToTop,
+  initMobileBottomBar,
   initReadingProgress,
   showToast,
   formatHebrewDate
-} from './ui.js?v=4.1.0';
+} from './ui.js?v=5.1.0';
 
 let currentSlug = '';
 let isPrivateMode = false;
@@ -306,12 +308,74 @@ function initCommentForm() {
   });
 }
 
+function initPostTools(post) {
+  const body = document.getElementById('post-body');
+  let fontSize = Number(localStorage.getItem('lt_post_font_size') || 18);
+  const applyFont = () => {
+    if (body) body.style.fontSize = `${fontSize}px`;
+    localStorage.setItem('lt_post_font_size', String(fontSize));
+  };
+  applyFont();
+
+  document.getElementById('font-inc')?.addEventListener('click', () => {
+    fontSize = Math.min(24, fontSize + 1);
+    applyFont();
+  });
+  document.getElementById('font-dec')?.addEventListener('click', () => {
+    fontSize = Math.max(14, fontSize - 1);
+    applyFont();
+  });
+  document.getElementById('btn-print-post')?.addEventListener('click', () => window.print());
+
+  const url = window.location.href;
+  const title = post?.title || document.title;
+  document.getElementById('share-wa')?.setAttribute('href', `https://wa.me/?text=${encodeURIComponent(title + ' ' + url)}`);
+  document.getElementById('share-tg')?.setAttribute('href', `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`);
+  document.getElementById('share-mail')?.setAttribute('href', `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(url)}`);
+
+  document.getElementById('share-copy')?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast('הקישור הועתק ללוח.');
+    } catch {
+      showToast('לא ניתן להעתיק קישור בדפדפן זה.');
+    }
+  });
+
+  // הוספת כפתור העתקת קוד לכל בלוק <pre> במאמר
+  body?.querySelectorAll('pre').forEach((pre) => {
+    if (pre.parentElement?.classList.contains('code-block-wrap')) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'code-block-wrap';
+    pre.parentNode.insertBefore(wrap, pre);
+    wrap.appendChild(pre);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'code-copy-btn';
+    btn.innerHTML = '<i class="fa-regular fa-copy"></i> העתק';
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.innerText);
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> הועתק';
+        setTimeout(() => (btn.innerHTML = '<i class="fa-regular fa-copy"></i> העתק'), 1800);
+      } catch {
+        // ignore
+      }
+    });
+    wrap.appendChild(btn);
+  });
+}
+
 async function init() {
   initThemeToggle();
   initPushButtons();
+  initMobileBottomBar('blog');
   initGlobalSearch();
+  initBackToTop();
   initReadingProgress();
   const post = await renderPost();
+  initPostTools(post);
   await Promise.all([
     renderReactions(),
     renderComments(),

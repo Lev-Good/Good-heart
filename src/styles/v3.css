@@ -2068,3 +2068,420 @@ img { max-width: 100%; display: block; }
   .article-wrap { padding: 1.25rem; }
   .comment-card.reply { margin-right: 1rem; }
 }
+
+/* ============================================================
+   v5.1 — Power UX, Telemetry, Color-Coded Cards, List View & Print
+   ============================================================ */
+
+/* Accessibility: Sharp keyboard focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent-bright, #2563eb);
+  outline-offset: 2px;
+}
+
+/* Expanded Desktop Search Trigger (Ctrl+K) in Navbar */
+.nav-search-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  height: 38px;
+  padding: 0 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  background: rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.nav-search-trigger:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(96, 165, 250, 0.65);
+  color: #ffffff;
+}
+
+.nav-search-kbd {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.1rem 0.4rem;
+  border-radius: 2px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  color: #93c5fd;
+  direction: ltr;
+}
+
+/* Telemetry Strip (Live Stats Bar attached below Hero) */
+.telemetry-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  margin: -1.5rem 0 1.5rem;
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+}
+
+.telemetry-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 1rem;
+  background: var(--surface);
+}
+
+.telemetry-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.telemetry-val {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.02rem;
+  line-height: 1.15;
+}
+
+.telemetry-lbl {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+/* Auto Color-Coded Software Card Top Accent & Hover via :has() */
+.software-card { border-top: 3px solid var(--border-strong); }
+.software-card:has(.proj-icon-box.bl) { border-top-color: #2563eb; }
+.software-card:has(.proj-icon-box.in) { border-top-color: #4f46e5; }
+.software-card:has(.proj-icon-box.pu) { border-top-color: #9333ea; }
+.software-card:has(.proj-icon-box.rd) { border-top-color: #dc2626; }
+.software-card:has(.proj-icon-box.or) { border-top-color: #ea580c; }
+.software-card:has(.proj-icon-box.am) { border-top-color: #d97706; }
+.software-card:has(.proj-icon-box.ye) { border-top-color: #ca8a04; }
+.software-card:has(.proj-icon-box.gn) { border-top-color: #16a34a; }
+.software-card:has(.proj-icon-box.li) { border-top-color: #65a30d; }
+.software-card:has(.proj-icon-box.te) { border-top-color: #0d9488; }
+.software-card:has(.proj-icon-box.cy) { border-top-color: #0891b2; }
+
+/* Platform Badges */
+.platform-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.18rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+/* Software Toolbar (Sort, Grid/List Toggle, Counter) */
+.sw-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.sw-controls-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.sort-select {
+  padding: 0.4rem 0.7rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.view-toggle {
+  display: inline-flex;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.view-toggle button {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 0.42rem 0.65rem;
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+
+.view-toggle button.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* Compact List View for Software */
+.software-grid.list-view {
+  grid-template-columns: 1fr !important;
+  gap: 0.65rem;
+}
+
+.software-grid.list-view .software-card {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.1rem;
+  gap: 1rem;
+}
+
+.software-grid.list-view .sw-card-main {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.software-grid.list-view .sw-card-actions {
+  margin-top: 0 !important;
+  flex-shrink: 0;
+}
+
+/* Subtle Bookmark Button */
+.bookmark-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-subtle);
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.82rem;
+  transition: all 0.15s ease;
+}
+
+.bookmark-btn:hover {
+  border-color: var(--accent-gold, #f59e0b);
+  color: var(--accent-gold, #f59e0b);
+}
+
+.bookmark-btn.saved {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: var(--accent-gold, #f59e0b);
+  color: var(--accent-gold, #f59e0b);
+}
+
+/* Post Reading Tools (Font Size A-/A+ & Share Bar) */
+.post-tools-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.65rem 0.9rem;
+  margin-bottom: 1.5rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.tool-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tool-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Technical Magazine Callouts & Code Copy */
+.callout {
+  margin: 1.4rem 0;
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  border-right-width: 4px;
+  background: var(--surface-2);
+}
+.callout-tip { border-right-color: var(--success); }
+.callout-note { border-right-color: var(--accent); }
+.callout-warn { border-right-color: var(--accent-gold, #f59e0b); }
+
+.code-block-wrap {
+  position: relative;
+  margin: 1.4rem 0;
+}
+
+.code-copy-btn {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  padding: 0.28rem 0.6rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(15, 23, 42, 0.85);
+  color: #e2e8f0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.code-copy-btn:hover { background: var(--accent); color: #fff; }
+
+/* Square Back-to-Top Button with Scroll Progress Fill */
+.back-to-top {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  z-index: 180;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--accent);
+  background: var(--surface);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  overflow: hidden;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 0%;
+  background: var(--accent-soft);
+  z-index: 0;
+}
+
+.back-to-top i { position: relative; z-index: 1; }
+
+/* Mobile Bottom Action Bar (< 720px) */
+.mobile-bottom-bar {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .telemetry-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  .nav-search-trigger .nav-search-text,
+  .nav-search-trigger .nav-search-kbd { display: none; }
+  .nav-search-trigger { width: 38px; padding: 0; justify-content: center; }
+  body { padding-bottom: 62px; }
+  .back-to-top { bottom: 4.5rem; }
+  .software-grid.list-view .software-card { flex-direction: column; align-items: stretch; }
+
+  .mobile-bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 250;
+    height: 58px;
+    background: var(--brand-navy, #0b1530);
+    border-top: 1px solid rgba(96, 165, 250, 0.25);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .mobile-bottom-bar a,
+  .mobile-bottom-bar button {
+    border: none;
+    background: transparent;
+    color: #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .mobile-bottom-bar .active {
+    color: #fbbf24;
+  }
+}
+
+/* Clean Print / PDF Mode */
+@media print {
+  .site-nav,
+  .site-footer,
+  .mobile-bottom-bar,
+  .back-to-top,
+  .post-top-bar,
+  .post-tools-bar,
+  .reactions-box,
+  .forum-section,
+  .easyclick-inline-wrap,
+  #post-nav-wrap,
+  #related-posts-wrap,
+  .reading-progress {
+    display: none !important;
+  }
+  body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; }
+  .article-wrap { border: none !important; box-shadow: none !important; max-width: 100% !important; padding: 0 !important; }
+}

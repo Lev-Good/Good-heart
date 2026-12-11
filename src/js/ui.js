@@ -357,13 +357,176 @@ export function initGlobalSearch() {
   });
 
   document.addEventListener('keydown', (e) => {
+    const tag = (e.target?.tagName || '').toLowerCase();
+    const inInput = tag === 'input' || tag === 'textarea' || tag === 'select' || e.target?.isContentEditable;
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       backdrop.classList.contains('open') ? closeModal() : openModal();
+    } else if (e.key === '/' && !inInput && !backdrop.classList.contains('open')) {
+      e.preventDefault();
+      openModal();
     } else if (e.key === 'Escape' && backdrop.classList.contains('open')) {
       closeModal();
     }
   });
 
   input.addEventListener('input', (e) => renderResults(e.target.value));
+}
+
+/**
+ * שמירת מועדפים (Bookmarks) ב-localStorage ללא הרשמה
+ */
+export function getBookmarks(type) {
+  try {
+    return JSON.parse(localStorage.getItem(`lt_bookmarks_${type}`) || '[]');
+  } catch {
+    return [];
+  }
+}
+
+export function toggleBookmark(type, id) {
+  const list = getBookmarks(type);
+  const idx = list.indexOf(id);
+  let saved = false;
+  if (idx >= 0) {
+    list.splice(idx, 1);
+  } else {
+    list.push(id);
+    saved = true;
+  }
+  localStorage.setItem(`lt_bookmarks_${type}`, JSON.stringify(list));
+  return saved;
+}
+
+/**
+ * כפתור "חזרה לראש העמוד" מרובע עם אינדיקטור גלילה
+ */
+export function initBackToTop() {
+  if (document.getElementById('lt-back-to-top')) return;
+  const btn = document.createElement('button');
+  btn.id = 'lt-back-to-top';
+  btn.className = 'back-to-top';
+  btn.title = 'חזרה לראש העמוד';
+  btn.setAttribute('aria-label', 'חזרה לראש העמוד');
+  btn.innerHTML = '<span class="back-to-top-fill"></span><i class="fa-solid fa-arrow-up"></i>';
+  document.body.appendChild(btn);
+
+  const fill = btn.querySelector('.back-to-top-fill');
+  window.addEventListener(
+    'scroll',
+    () => {
+      const y = window.scrollY;
+      btn.classList.toggle('show', y > 400);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? Math.min(100, (y / max) * 100) : 0;
+      fill.style.height = `${pct}%`;
+    },
+    { passive: true }
+  );
+
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
+
+/**
+ * סרגל ניווט תחתון למובייל (< 720px)
+ */
+export function initMobileBottomBar(activePage = 'blog') {
+  if (document.getElementById('lt-mobile-bar')) return;
+  const nav = document.createElement('nav');
+  nav.id = 'lt-mobile-bar';
+  nav.className = 'mobile-bottom-bar';
+  nav.setAttribute('aria-label', 'ניווט מהיר במובייל');
+  nav.innerHTML = `
+    <a href="./index.html" class="${activePage === 'blog' ? 'active' : ''}">
+      <i class="fa-solid fa-pen-nib"></i><span>בלוג</span>
+    </a>
+    <a href="./software.html" class="${activePage === 'software' ? 'active' : ''}">
+      <i class="fa-solid fa-cubes"></i><span>תוכנות</span>
+    </a>
+    <button type="button" data-open-search>
+      <i class="fa-solid fa-magnifying-glass"></i><span>חיפוש</span>
+    </button>
+    <a href="./about.html" class="${activePage === 'about' ? 'active' : ''}">
+      <i class="fa-solid fa-user"></i><span>אודות</span>
+    </a>
+  `;
+  document.body.appendChild(nav);
+}
+
+/**
+ * רצועת נתונים חיה (Telemetry Strip) צמודה ל-Hero
+ */
+export async function renderTelemetryStrip(containerId, postsCount = 0) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  let totalDownloads = 0;
+  let totalProjects = 46;
+
+  try {
+    const [{ projects }, dlRes] = await Promise.all([
+      import('../data/projects.js'),
+      fetch('./src/data/github_downloads.json').catch(() => null)
+    ]);
+    totalProjects = projects.length;
+    if (dlRes && dlRes.ok) {
+      const map = await dlRes.json();
+      totalDownloads = Object.values(map).reduce((s, v) => s + (Number(v) || 0), 0);
+    }
+  } catch {
+    // ignore
+  }
+
+  const today = new Intl.DateTimeFormat('he-IL', { month: 'short', year: 'numeric' }).format(new Date());
+  el.innerHTML = `
+    <div class="telemetry-item">
+      <span class="telemetry-icon"><i class="fa-solid fa-cubes"></i></span>
+      <div><div class="telemetry-val">${totalProjects}</div><div class="telemetry-lbl">תוכנות וכלים</div></div>
+    </div>
+    <div class="telemetry-item">
+      <span class="telemetry-icon" style="color:var(--success); background:rgba(5,150,105,0.1);"><i class="fa-solid fa-download"></i></span>
+      <div><div class="telemetry-val">${totalDownloads > 0 ? totalDownloads.toLocaleString('he-IL') + '+' : 'אלפי'}</div><div class="telemetry-lbl">הורדות מצטברות</div></div>
+    </div>
+    <div class="telemetry-item">
+      <span class="telemetry-icon" style="color:var(--accent-violet); background:rgba(109,40,217,0.1);"><i class="fa-solid fa-pen-nib"></i></span>
+      <div><div class="telemetry-val">${postsCount || 3}</div><div class="telemetry-lbl">פוסטים בבלוג</div></div>
+    </div>
+    <div class="telemetry-item">
+      <span class="telemetry-icon" style="color:var(--accent-gold); background:rgba(245,158,11,0.12);"><i class="fa-regular fa-clock"></i></span>
+      <div><div class="telemetry-val">${today}</div><div class="telemetry-lbl">עדכון אחרון</div></div>
+    </div>
+  `;
+}
+
+/**
+ * כרטיס "הכלי המומלץ השבוע" בסיידבר של הבלוג (Cross-Promotion)
+ */
+export async function renderFeaturedToolWidget(containerId) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  try {
+    const { projects } = await import('../data/projects.js');
+    if (!projects.length) return;
+    const weekNum = Math.floor(Date.now() / (7 * 24 * 60 * 60 * 1000));
+    const tool = projects[weekNum % projects.length];
+    el.innerHTML = `
+      <div class="side-card-head">
+        <div class="side-card-title-wrap">
+          <span class="side-icon-badge" style="background:rgba(5,150,105,0.12); color:var(--success);"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+          <h3>הכלי המומלץ השבוע</h3>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem;">
+        <div class="proj-icon-box ${tool.colorClass || 'bl'}"><i class="${tool.icon || 'fa-solid fa-cube'}"></i></div>
+        <div>
+          <div style="font-family:var(--font-display); font-weight:800; font-size:0.98rem;">${tool.title}</div>
+          <div style="font-size:0.82rem; color:var(--text-muted);">${tool.subtitle || ''}</div>
+        </div>
+      </div>
+      <a class="btn-secondary w-full" href="./p/${tool.id}.html">
+        <i class="fa-solid fa-arrow-left"></i> לצפייה והורדת הכלי
+      </a>
+    `;
+  } catch {
+    // ignore
+  }
 }
