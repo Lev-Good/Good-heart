@@ -19,8 +19,8 @@ const emailTo = process.env.REPORT_EMAIL_TO || 'mytovmail@gmail.com';
 const resendApiKey = process.env.RESEND_API_KEY;
 
 if (!propertyId || !serviceAccountJson) {
-  console.error('חסרים GA4_PROPERTY_ID או GA4_SERVICE_ACCOUNT_JSON במשתני הסביבה.');
-  process.exit(1);
+  console.log('דילוג: GA4_PROPERTY_ID או GA4_SERVICE_ACCOUNT_JSON עדיין לא הוגדרו ב-GitHub Secrets.');
+  process.exit(0);
 }
 
 const dateRangesMap = {
