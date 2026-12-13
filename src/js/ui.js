@@ -470,7 +470,9 @@ export async function renderTelemetryStrip(containerId, postsCount = 0) {
     totalProjects = projects.length;
     if (dlRes && dlRes.ok) {
       const map = await dlRes.json();
-      totalDownloads = Object.values(map).reduce((s, v) => s + (Number(v) || 0), 0);
+      totalDownloads =
+        Number(map.totalDownloads) ||
+        Object.values(map.projects || map).reduce((s, v) => s + (Number(v) || 0), 0);
     }
   } catch {
     // ignore
@@ -615,16 +617,22 @@ export function initContactEdgeButton() {
 }
 
 /**
- * הסתרה אוטומטית של תיבות פרסומת ריקות (אם סלוט לא נטען או נחסם)
+ * הסתרה אוטומטית של תיבות פרסומת ריקות או חסומות (כולל נטפרי)
  */
 export function initAutoHideEmptyAds() {
   const check = () => {
     document.querySelectorAll('.ad-card, .easyclick-inline-wrap').forEach((box) => {
-      const hasMedia = box.querySelector('img, iframe, a');
-      if (!hasMedia) {
+      const imgs = [...box.querySelectorAll('img')];
+      const iframes = [...box.querySelectorAll('iframe')];
+      const hasLoadedImg = imgs.some((img) => img.complete && img.naturalWidth > 10 && img.naturalHeight > 10);
+      const hasIframe = iframes.length > 0;
+      if (!hasLoadedImg && !hasIframe) {
         box.style.display = 'none';
+      } else {
+        box.style.display = '';
       }
     });
   };
-  setTimeout(check, 3500);
+  setTimeout(check, 2800);
+  setTimeout(check, 6000);
 }

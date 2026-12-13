@@ -10,7 +10,7 @@ import {
   getBookmarks,
   toggleBookmark,
   showToast
-} from './ui.js?v=5.2.5';
+} from './ui.js?v=5.3.0';
 
 let activeCat = 'all';
 let searchQuery = '';
@@ -171,20 +171,21 @@ function renderGrid() {
   grid.innerHTML = '';
   renderedCount = 0;
 
-  appendNextBatch();
+  // רינדור מיידי של 16 ראשונים, ושאר הפרויקטים מיד בפריים הבא כדי שלא ייעלמו בקפיצה מהירה למטה
+  const firstBatch = currentFiltered.slice(0, 16);
+  grid.innerHTML = firstBatch.map(buildProjectCardHtml).join('');
+  renderedCount = firstBatch.length;
 
-  if (observer) observer.disconnect();
-  if (sentinel && 'IntersectionObserver' in window) {
-    observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting && renderedCount < currentFiltered.length) {
-          appendNextBatch();
-        }
-      },
-      { rootMargin: '300px' }
-    );
-    observer.observe(sentinel);
+  if (renderedCount < currentFiltered.length) {
+    const remaining = currentFiltered.slice(renderedCount);
+    requestAnimationFrame(() => {
+      if (renderedCount < currentFiltered.length) {
+        grid.insertAdjacentHTML('beforeend', remaining.map(buildProjectCardHtml).join(''));
+        renderedCount = currentFiltered.length;
+      }
+    });
   }
+  if (sentinel) sentinel.style.display = 'none';
 }
 
 async function init() {
@@ -264,7 +265,8 @@ async function init() {
   try {
     const res = await fetch('./src/data/github_downloads.json');
     if (res.ok) {
-      downloadsMap = await res.json();
+      const json = await res.json();
+      downloadsMap = json.projects || json || {};
       renderGrid();
     }
   } catch {
