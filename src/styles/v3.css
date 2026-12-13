@@ -2805,3 +2805,27 @@ button:hover .fa-arrow-left {
 @media print {
   .contact-edge-btn { display: none !important; }
 }
+
+/* ============================================================
+   v5.2.4 — Fix EasyClick Ad Box Overflow & Empty Ad Alignment
+   ============================================================ */
+.ad-card,
+.easyclick-inline-wrap {
+  max-width: 100%;
+  overflow: hidden;
+  align-self: start;
+}
+
+.ad-card img,
+.ad-card iframe,
+.easyclick-inline-wrap img,
+.easyclick-inline-wrap iframe {
+  max-width: 100% !important;
+  max-height: 420px;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.site-footer {
+  overflow-x: clip;
+}

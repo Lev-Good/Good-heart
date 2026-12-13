@@ -6,6 +6,7 @@ import {
   initBackToTop,
   initMobileBottomBar,
   initContactEdgeButton,
+  initAutoHideEmptyAds,
   getBookmarks,
   toggleBookmark,
   showToast,
@@ -183,6 +184,7 @@ async function init() {
   initGlobalSearch();
   initBackToTop();
   initContactEdgeButton();
+  initAutoHideEmptyAds();
 
   document.getElementById('posts-grid')?.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-bm-post]');

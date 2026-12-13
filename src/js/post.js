@@ -14,6 +14,7 @@ import {
   initBackToTop,
   initMobileBottomBar,
   initContactEdgeButton,
+  initAutoHideEmptyAds,
   initReadingProgress,
   showToast,
   formatHebrewDate
@@ -375,6 +376,7 @@ async function init() {
   initGlobalSearch();
   initBackToTop();
   initContactEdgeButton();
+  initAutoHideEmptyAds();
   initReadingProgress();
   const post = await renderPost();
   initPostTools(post);

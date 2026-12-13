@@ -613,3 +613,18 @@ export function initContactEdgeButton() {
     }
   });
 }
+
+/**
+ * הסתרה אוטומטית של תיבות פרסומת ריקות (אם סלוט לא נטען או נחסם)
+ */
+export function initAutoHideEmptyAds() {
+  const check = () => {
+    document.querySelectorAll('.ad-card, .easyclick-inline-wrap').forEach((box) => {
+      const hasMedia = box.querySelector('img, iframe, a');
+      if (!hasMedia) {
+        box.style.display = 'none';
+      }
+    });
+  };
+  setTimeout(check, 3500);
+}

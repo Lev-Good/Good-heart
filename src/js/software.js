@@ -6,6 +6,7 @@ import {
   initBackToTop,
   initMobileBottomBar,
   initContactEdgeButton,
+  initAutoHideEmptyAds,
   getBookmarks,
   toggleBookmark,
   showToast
@@ -193,6 +194,7 @@ async function init() {
   initGlobalSearch();
   initBackToTop();
   initContactEdgeButton();
+  initAutoHideEmptyAds();
 
   const btnGrid = document.getElementById('view-grid');
   const btnList = document.getElementById('view-list');
