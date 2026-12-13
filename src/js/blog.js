@@ -14,7 +14,7 @@ import {
   renderFeaturedToolWidget,
   renderAliExpressWidget,
   formatHebrewDate
-} from './ui.js?v=5.2.3';
+} from './ui.js?v=5.2.5';
 
 let allPosts = [];
 let filteredPosts = [];

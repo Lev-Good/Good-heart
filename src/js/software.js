@@ -10,7 +10,7 @@ import {
   getBookmarks,
   toggleBookmark,
   showToast
-} from './ui.js?v=5.2.3';
+} from './ui.js?v=5.2.5';
 
 let activeCat = 'all';
 let searchQuery = '';

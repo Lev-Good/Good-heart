@@ -18,7 +18,7 @@ import {
   initReadingProgress,
   showToast,
   formatHebrewDate
-} from './ui.js?v=5.2.3';
+} from './ui.js?v=5.2.5';
 
 let currentSlug = '';
 let isPrivateMode = false;
