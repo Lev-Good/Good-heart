@@ -1,6 +1,79 @@
 /** Project catalog for לב טוב דיגיטל — migrated from source PROJECT_DATA */
 export const projects = [
   {
+    "id": "birthday-coupon",
+    "title": "מתנת יום הולדת",
+    "subtitle": "שיתוף קופוני והטבות יום הולדת במועדוני לקוחות בין חברים + תוסף כרום חכם",
+    "category": "web",
+    "icon": "fa-solid fa-gift",
+    "colorClass": "rd",
+    "description": "חברים במועדון לקוחות ולא מממשים אף פעם את קופון יום ההולדת? אתר 'מתנת יום הולדת' מאפשר לשתף קופונים בין חברים — לתת ולקבל כדי שאף הטבה לא תלך לפח. נרשמים עם תאריך לידה וחנויות המועדון, מקבלים התראה אוטומטית כשמגיע תאריך ההטבה, וכשמחפשים קופון לפני קניה — מוצאים חבר שיש לו הטבה ושולחים בקשה בצ'אט אנונימי. כולל תוסף כרום רשמי שמקפיץ התראה עדינה אוטומטית כשנכנסים לאתר חנות שיש בה קופון זמין.",
+    "guide": "<ul><li><strong>שלב 1 — הרשמה:</strong> נכנסים לאתר, מזינים תאריך לידה ומסמנים באילו חנויות יש לכם מועדון לקוחות.</li><li><strong>שלב 2 — התראות אוטומטיות:</strong> המערכת מתריעה אוטומטית בתאריכים שבהם יש לכם הטבת יום הולדת פעילה.</li><li><strong>שלב 3 — קבלת קופון:</strong> לפני קניה בוחרים את החנות באתר, רואים אילו קופונים זמינים ושולחים בקשה בצ'אט אנונימי.</li><li><strong>שלב 4 — תוסף כרום:</strong> מתקינים את התוסף מחנות כרום ומקבלים חיווי אוטומטי בגלישה בחנות שיש בה קופון של חבר.</li></ul>",
+    "links": [
+      {
+        "text": "כניסה לאתר מתנת יום הולדת <i class=\"fa-solid fa-gift\"></i>",
+        "url": "https://birthday-coupon.github.io/Birthday-Coupon/",
+        "className": "btn-primary"
+      },
+      {
+        "text": "התקנת תוסף הכרום <i class=\"fa-brands fa-chrome\"></i>",
+        "url": "https://birthday-coupon.github.io/Birthday-Coupon/extension/",
+        "className": "btn-secondary"
+      },
+      {
+        "text": "לפוסט בפורום פרוג <i class=\"fa-solid fa-up-right-from-square\"></i>",
+        "url": "https://www.prog.co.il/threads/%D7%9B%D7%93%D7%99-%D7%A9%D7%94%D7%98%D7%91%D7%95%D7%AA-%D7%99%D7%95%D7%9D-%D7%94%D7%94%D7%95%D7%9C%D7%93%D7%AA-%D7%A9%D7%9C%D7%A0%D7%95-%D7%91%D7%9E%D7%95%D7%A2%D7%93%D7%95%D7%A0%D7%99-%D7%94%D7%9C%D7%A7%D7%95%D7%97%D7%95%D7%AA-%D7%9C%D7%90-%D7%99%D7%9C%D7%9B%D7%95-%D7%9C%D7%A4%D7%97.1181917/?aff=11EKK",
+        "className": "btn-secondary"
+      }
+    ]
+  },
+  {
+    "id": "otzaria-sugya-map",
+    "title": "מבנה הסוגיא (תוסף לאוצריא)",
+    "subtitle": "תוסף אוצריא לבניית תרשים זרימה ויזואלי וברור ללימוד סוגיה בחברותא",
+    "category": "ext",
+    "icon": "fa-solid fa-diagram-project",
+    "colorClass": "pu",
+    "githubRepos": ["Lev-Good/otzaria-sugya-map"],
+    "description": "מבנה הסוגיא הוא תוסף ייעודי לתוכנת אוצריא המאפשר לבנות תרשים זרימה ויזואלי ומסודר של שקלא וטריא, קושיות, תירוצים, תנאים ואמוראים תוך כדי לימוד סוגיה בגמרא ובחברותא. מסייע להבין את מהלך הסוגיא במבט-על, לסכם ולחזור על הדברים במהירות.",
+    "guide": "<ul><li><strong>התקנה מחנות התוספים של אוצריא:</strong> נכנסים לקישור בחנות התוספים של אוצריא או מתקינים ישירות מתוך מנהל התוספים בתוכנה.</li><li><strong>שימוש בלימוד:</strong> פותחים את התוסף לצד הסוגיא ובונים תרשים זרימה מסודר של המהלך.</li></ul>",
+    "links": [
+      {
+        "text": "לחנות התוספים של אוצריא <i class=\"fa-solid fa-book-open\"></i>",
+        "url": "https://otzaria.org/plugins/6affa59e478593343c5c9529",
+        "className": "btn-primary"
+      },
+      {
+        "text": "מאגר הפרויקט ב-GitHub <i class=\"fa-brands fa-github\"></i>",
+        "url": "https://github.com/Lev-Good/otzaria-sugya-map",
+        "className": "btn-secondary"
+      }
+    ]
+  },
+  {
+    "id": "otzaria-study-bookmark",
+    "title": "סימניה ללימוד (תוסף לאוצריא)",
+    "subtitle": "תוסף לאוצריא עם מצב מצביע וכרטיס לבן הממקד את המבט בשורת הלימוד",
+    "category": "ext",
+    "icon": "fa-solid fa-bookmark",
+    "colorClass": "te",
+    "githubRepos": ["Lev-Good/otzaria-study-bookmark"],
+    "description": "תוסף סימניה ללימוד לתוכנת אוצריא — מוסיף מצב מצביע נקי עם כרטיס לבן הממקד את המבט בדיוק בשורת הלימוד הנוכחית ומונע איבוד מקום בטקסטים צפופים וארוכים. אידיאלי ללימוד ממושך, ריכוז ונוחות קריאה גבוהה.",
+    "guide": "<ul><li><strong>התקנה מחנות התוספים של אוצריא:</strong> נכנסים לקישור בחנות התוספים של אוצריא ומתקינים בלחיצה.</li><li><strong>הפעלה:</strong> מפעילים את מצב הסימניה/מצביע בזמן הקריאה בספרים בתוך אוצריא.</li></ul>",
+    "links": [
+      {
+        "text": "לחנות התוספים של אוצריא <i class=\"fa-solid fa-book-open\"></i>",
+        "url": "https://otzaria.org/plugins/6b153c1b749f0a2a342b0ef5",
+        "className": "btn-primary"
+      },
+      {
+        "text": "מאגר הפרויקט ב-GitHub <i class=\"fa-brands fa-github\"></i>",
+        "url": "https://github.com/Lev-Good/otzaria-study-bookmark",
+        "className": "btn-secondary"
+      }
+    ]
+  },
+  {
     "id": "framefit",
     "title": "FrameFit",
     "subtitle": "תוכנה ל-Windows להתאמת שולחן העבודה לשטח המסך הגלוי בפועל",

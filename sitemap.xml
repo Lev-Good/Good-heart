@@ -46,6 +46,21 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://digital.levtov.uk/p/birthday-coupon.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://digital.levtov.uk/p/otzaria-sugya-map.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://digital.levtov.uk/p/otzaria-study-bookmark.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://digital.levtov.uk/p/framefit.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
