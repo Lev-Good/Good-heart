@@ -261,12 +261,25 @@ export function initGlobalSearch() {
 
   const ensureData = async () => {
     if (!cachedPosts) {
-      const { fetchPosts } = await import('./supabase.js?v=4.1.0');
-      cachedPosts = await fetchPosts();
+      try {
+        const { fetchPosts } = await import('./supabase.js?v=4.1.0');
+        cachedPosts = await fetchPosts();
+      } catch {
+        cachedPosts = [];
+      }
     }
     if (!cachedProjects) {
-      const { projects } = await import('../data/projects.js');
-      cachedProjects = projects;
+      try {
+        const { projects } = await import('../data/projects.js');
+        cachedProjects = projects;
+      } catch {
+        // נטפרי חסם את projects.js — נשתמש בכרטיסים שכבר קיימים בדף (אם יש)
+        cachedProjects = Array.from(document.querySelectorAll('.software-card[data-id]')).map((c) => ({
+          id: c.dataset.id,
+          title: c.dataset.title,
+          subtitle: c.querySelector('p')?.textContent || ''
+        }));
+      }
     }
   };
 
