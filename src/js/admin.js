@@ -4,8 +4,8 @@ import {
   savePost,
   deletePost,
   uploadBlogImage
-} from './supabase.js?v=4.0.0';
-import { initThemeToggle, showToast, formatHebrewDate } from './ui.js?v=4.0.0';
+} from './supabase.js?v=5.5.0';
+import { initThemeToggle, showToast, formatHebrewDate } from './ui.js?v=5.5.0';
 
 let supabase = null;
 

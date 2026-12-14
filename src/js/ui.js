@@ -1,4 +1,4 @@
-import { subscribeToPushNotifications } from './supabase.js?v=4.0.0';
+import { subscribeToPushNotifications } from './supabase.js?v=5.5.0';
 
 export function initThemeToggle() {
   const btn = document.getElementById('theme-toggle');
@@ -262,7 +262,7 @@ export function initGlobalSearch() {
   const ensureData = async () => {
     if (!cachedPosts) {
       try {
-        const { fetchPosts } = await import('./supabase.js?v=4.1.0');
+        const { fetchPosts } = await import('./supabase.js?v=5.5.0');
         cachedPosts = await fetchPosts();
       } catch {
         cachedPosts = [];
@@ -610,7 +610,7 @@ export function initContactEdgeButton() {
 
     submitBtn.disabled = true;
     try {
-      const { submitComment } = await import('./supabase.js?v=5.1.0');
+      const { submitComment } = await import('./supabase.js?v=5.5.0');
       await submitComment({
         postSlug: '__contact__',
         authorName,

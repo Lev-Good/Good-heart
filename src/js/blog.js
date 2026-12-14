@@ -1,4 +1,4 @@
-import { fetchPosts } from './supabase.js?v=5.1.0';
+import { fetchPosts } from './supabase.js?v=5.5.0';
 import {
   initThemeToggle,
   initPushButtons,
@@ -14,7 +14,7 @@ import {
   renderFeaturedToolWidget,
   renderAliExpressWidget,
   formatHebrewDate
-} from './ui.js?v=5.3.0';
+} from './ui.js?v=5.5.0';
 
 let allPosts = [];
 let filteredPosts = [];

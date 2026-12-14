@@ -177,7 +177,7 @@ function bindControls() {
 
 async function loadUiExtras() {
   try {
-    uiApi = await import('./ui.js?v=5.4.0');
+    uiApi = await import('./ui.js?v=5.5.0');
     const run = (fn, ...args) => {
       try {
         uiApi[fn]?.(...args);
