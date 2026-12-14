@@ -30,14 +30,15 @@ jobs:
       - name: Regenerate SEO pages and sitemap
         run: |
           node scripts/generate_seo_pages.js
-          node scripts/generate_sitemap.js
           node scripts/prerender_software.mjs
+          node scripts/prerender_blog.mjs
+          node scripts/generate_sitemap.js
 
       - name: Commit and push changes if updated
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add src/data/projects.js src/data/github_downloads.json software.html p/ sitemap.xml
+          git add src/data/projects.js src/data/github_downloads.json index.html software.html blog/ p/ sitemap.xml
           if git diff --cached --quiet; then
             echo "No changes in releases, download counts or static pages."
           else
