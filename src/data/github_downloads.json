@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-12-17T08:59:07.679Z",
-  "totalDownloads": 3146,
+  "updatedAt": "2026-12-18T08:57:18.263Z",
+  "totalDownloads": 3187,
   "projects": {
-    "personal-kiosk": 83,
-    "shitufa": 102,
+    "personal-kiosk": 84,
+    "shitufa": 103,
     "daily-tasks": 183,
-    "torah-ai": 245,
-    "purification-board": 89,
-    "authenticator": 42,
+    "torah-ai": 247,
+    "purification-board": 104,
+    "authenticator": 43,
     "goodmusic": 22,
-    "between-times": 276,
-    "work-clock": 2020,
+    "between-times": 277,
+    "work-clock": 2037,
     "backtrack": 2,
-    "channel-center-desktop": 82
+    "channel-center-desktop": 85
   },
   "latestReleases": {
     "personal-kiosk": {
@@ -52,13 +52,13 @@
       "htmlUrl": "https://github.com/Lev-Good/torahai-releases/releases/tag/v1.1.0"
     },
     "purification-board": {
-      "tag": "v3.5.4",
-      "version": "3.5.4-win",
-      "name": "לוח טהרה אוטומטי 3.5.4",
-      "publishedAt": "2026-10-16T11:14:06Z",
-      "exeUrl": "https://github.com/Lev-Good/Purification-board-releases/releases/download/v3.5.4/Taharah-Setup-3.5.4-win-x64.exe",
-      "zipUrl": null,
-      "htmlUrl": "https://github.com/Lev-Good/Purification-board-releases/releases/tag/v3.5.4"
+      "tag": "v3.5.5",
+      "version": "3.5.5-win",
+      "name": "לוח טהרה אוטומטי 3.5.5",
+      "publishedAt": "2026-12-18T07:58:44Z",
+      "exeUrl": "https://github.com/Lev-Good/Purification-board-releases/releases/download/v3.5.5/Taharah-Setup-3.5.5-win-x64.exe",
+      "zipUrl": "https://github.com/Lev-Good/Purification-board-releases/releases/download/v3.5.5/Taharah-Portable-3.5.5-win-x64.zip",
+      "htmlUrl": "https://github.com/Lev-Good/Purification-board-releases/releases/tag/v3.5.5"
     },
     "authenticator": {
       "tag": "v1.3.0",
