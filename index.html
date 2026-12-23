@@ -1,373 +1,135 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl" data-theme="light">
+<html lang="he" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <script>
-    (function() {
-      try {
-        var t = localStorage.getItem('theme') || 'light';
-        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
-      } catch (e) {}
-    })();
-  </script>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>לב טוב דיגיטל — פיתוח אתרים, תוכנות, תוספי כרום ואוטומציות לציבור החרדי | בלוג אישי</title>
-
-  <!-- SEO & Open Graph -->
-  <meta name="description" content="לב טוב דיגיטל: פיתוח אתרים, תוכנות למחשב, תוספי כרום ואוטומציות חכמות לציבור החרדי והדתי — לצד הבלוג האישי וקטלוג של 49 כלים ופרויקטים חינמיים." />
-  <meta name="author" content="לב טוב דיגיטל" />
-  <link rel="canonical" href="https://digital.levtov.uk/" />
-  <link rel="alternate" type="application/rss+xml" title="לב טוב דיגיטל — RSS" href="https://digital.levtov.uk/rss.xml" />
-  <link rel="icon" type="image/png" href="./favicon.png" />
-
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="he_IL" />
-  <meta property="og:url" content="https://digital.levtov.uk/" />
-  <meta property="og:title" content="לב טוב דיגיטל — בלוג אישי, טכנולוגיה ותוכנות עם נשמה" />
-  <meta property="og:description" content="פוסטים אישיים, מדריכים, פיתוח כלים ותוכנות נקיות לציבור הירא לדבר ה'." />
-  <meta property="og:site_name" content="לב טוב דיגיטל" />
-  <meta property="og:image" content="https://digital.levtov.uk/favicon.png" />
-
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="לב טוב דיגיטל — בלוג אישי וטכנולוגיה" />
-  <meta name="twitter:description" content="פוסטים אישיים, מדריכים, פיתוח כלים ותוכנות נקיות." />
-  <meta name="twitter:image" content="https://digital.levtov.uk/favicon.png" />
-
-  <!-- JSON-LD Schema -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Blog",
-    "name": "לב טוב דיגיטל",
-    "url": "https://digital.levtov.uk/",
-    "description": "הבלוג האישי וקטלוג התוכנות של לב טוב דיגיטל — מערכות טכנולוגיות עם נשמה.",
-    "publisher": {
-      "@type": "Organization",
-      "name": "לב טוב דיגיטל",
-      "logo": "https://digital.levtov.uk/assets/logo.png",
-      "email": "mytovmail@gmail.com",
-      "sameAs": [
-        "https://mitmachim.top/user/%D7%9C%D7%91-%D7%98%D7%95%D7%91",
-        "https://www.prog.co.il/members/%D7%9C%D7%91-%D7%98%D7%95%D7%91-%D7%93%D7%99%D7%92%D7%99%D7%98%D7%9C.163749/",
-        "https://tora-forum.co.il/members/%D7%9C%D7%91-%D7%98%D7%95%D7%91-%D7%93%D7%99%D7%92%D7%99%D7%98%D7%9C.22183/",
-        "https://github.com/Lev-Good"
-      ]
-    }
-  }
-  </script>
-
-  <!-- Fonts & FontAwesome Icons -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Heebo:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-  <!-- Google Analytics 4 & Tag Manager -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EPXMHXC2SW"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-EPXMHXC2SW');
-  </script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NCWH7BZB"></script>
-
-  <link rel="stylesheet" href="./src/styles/v3.css?v=5.3.0" />
-  <script type="module" src="./src/js/blog.js?v=5.5.0"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בניית אתרים, תוכנות ואוטומציות | לב טוב דיגיטל</title>
+<meta name="description" content="בניית אתרים, תוכנות למחשב, אוטומציות ותוספי כרום לציבור החרדי, במחיר נוח ובהתאמה לסינון. בנוסף, קטלוג של 49 כלים, רובם בחינם.">
+<link rel="canonical" href="https://digital.levtov.uk/">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="לב טוב דיגיטל">
+<meta property="og:url" content="https://digital.levtov.uk/">
+<meta property="og:title" content="בניית אתרים, תוכנות ואוטומציות | לב טוב דיגיטל">
+<meta property="og:description" content="בניית אתרים, תוכנות למחשב, אוטומציות ותוספי כרום לציבור החרדי, במחיר נוח ובהתאמה לסינון. בנוסף, קטלוג של 49 כלים, רובם בחינם.">
+<meta property="og:image" content="https://digital.levtov.uk/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"לב טוב דיגיטל","url":"https://digital.levtov.uk/","inLanguage":"he"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"לב טוב דיגיטל","url":"https://digital.levtov.uk/","email":"mytovmail@gmail.com","logo":"https://digital.levtov.uk/favicon.png","image":"https://digital.levtov.uk/assets/og.png","description":"בניית אתרים, תוכנות, אוטומציות ותוספי כרום"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/styles/site.css?v=2">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EPXMHXC2SW"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-EPXMHXC2SW');</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NCWH7BZB"></script>
 </head>
 <body>
-  <!-- Fixed Edge-to-Edge Square Navbar -->
-  <header class="site-nav">
-    <div class="nav-inner">
-      <a class="brand" href="./index.html">
-        <img src="./assets/logo-animated.gif" alt="לוגו לב טוב דיגיטל" class="brand-logo-gif" />
-        <span class="brand-text-wrap">
-          <span>לב טוב דיגיטל</span>
-          <span class="brand-sub">בלוג אישי • פיתוח ותוכנות</span>
-        </span>
-      </a>
-
-      <nav class="nav-links" aria-label="ניווט ראשי">
-        <a class="nav-link active" href="./index.html"><i class="fa-solid fa-pen-nib"></i> בלוג</a>
-        <a class="nav-link" href="./software.html"><i class="fa-solid fa-cubes"></i> תוכנות ופרויקטים</a>
-        <a class="nav-link" href="./about.html"><i class="fa-solid fa-user"></i> אודות</a>
-      </nav>
-
-      <div class="nav-actions">
-        <button class="nav-search-trigger" data-open-search title="חיפוש מהיר (Ctrl+K)" aria-label="חיפוש מהיר">
-          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-          <span class="nav-search-text">חיפוש מהיר...</span>
-          <kbd class="nav-search-kbd">Ctrl K</kbd>
-        </button>
-        <button class="icon-btn" data-push-subscribe title="התראות דפדפן על תוכן חדש" aria-label="התראות דפדפן">
-          <i class="fa-regular fa-bell" aria-hidden="true"></i>
-        </button>
-        <button id="theme-toggle" class="icon-btn" aria-label="החלפת מצב תצוגה"></button>
-      </div>
-    </div>
-  </header>
-
-  <main class="page-main">
-    <div class="container">
-      <!-- High-Presence Executive Editorial Header -->
-      <section class="editorial-hero">
-        <div>
-          <div class="hero-eyebrow">
-            <i class="fa-solid fa-terminal"></i>
-            <span>בלוג אישי • פיתוח • טכנולוגיה עם נשמה</span>
-          </div>
-          <h1>הבלוג של לב טוב דיגיטל</h1>
-          <p>פוסטים, מדריכים, תובנות מפיתוח תוכנות ואוטומציות חכמות — תוכן נקי, חד וממוקד.</p>
-          <div class="hero-highlights">
-            <span class="hero-chip"><i class="fa-solid fa-microchip"></i> AI ואוטומציות</span>
-            <span class="hero-chip"><i class="fa-solid fa-code"></i> מדריכי פיתוח מעשיים</span>
-            <span class="hero-chip"><i class="fa-solid fa-shield-halved"></i> כלים נקיים וחינמיים</span>
-          </div>
-        </div>
-        <a class="hero-cta-btn" href="./software.html">
-          <i class="fa-solid fa-laptop-code"></i>
-          <span>לכל 49 התוכנות והכלים</span>
-          <i class="fa-solid fa-arrow-left"></i>
-        </a>
-      </section>
-
-      <!-- Live Telemetry Strip -->
-      <div id="telemetry-strip" class="telemetry-strip" aria-label="נתוני האתר"></div>
-
-      <!-- Color-Coded Filter & Search Bar -->
-      <div class="filter-bar">
-        <div id="category-pills" class="pills">
-          <button class="pill active" data-cat="all"><i class="fa-solid fa-layer-group"></i> הכל</button>
-        </div>
-        <div class="search-input-wrap">
-          <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
-          <input id="blog-search" type="search" class="search-input" placeholder="חיפוש בפוסטים..." aria-label="חיפוש בפוסטים" />
-        </div>
-      </div>
-
-      <!-- Main Full-Width Layout -->
-      <div class="blog-layout">
-        <div>
-          <div id="hero-post-container">
-      <a class="hero-post-card structural-card" href="./blog/welcome-to-the-new-blog.html">
-        <div class="hero-post-media">
-          <span class="featured-ribbon"><i class="fa-solid fa-thumbtack"></i> פוסט מובלט</span>
-          <img src="./assets/blog/cover-welcome.svg" alt="ברוכים הבאים לבית החדש של &quot;לב טוב דיגיטל&quot; — בלוג, מחשבות וטכנולוגיה" fetchpriority="high" />
-        </div>
-        <div class="hero-post-body">
-          <div class="post-meta-row">
-            <span class="category-badge">עדכונים</span>
-            <span><i class="fa-regular fa-calendar"></i> 10 בדצמבר 2026</span>
-            <span><i class="fa-regular fa-clock"></i> 2 דק׳ קריאה</span>
-          </div>
-          <h2>ברוכים הבאים לבית החדש של &quot;לב טוב דיגיטל&quot; — בלוג, מחשבות וטכנולוגיה</h2>
-          <p>אחרי עשרות תוכנות, תוספים וכלים שבניתי בשנים האחרונות, החלטתי להפוך את האתר לבית אישי שבו אשתף בתהליכי הפיתוח, תובנות, מדריכים ועדכונים שוטפים.</p>
-          <div class="card-footer-meta">
-            <span><i class="fa-regular fa-comments"></i> תגובות ודיון</span>
-            <span class="read-more-cta">לקריאת הפוסט המלא <i class="fa-solid fa-arrow-left"></i></span>
-          </div>
-        </div>
-      </a>
-          </div>
-          <div id="posts-grid" class="posts-grid">
-      <article class="post-card structural-card">
-        <a class="post-card-media" href="./blog/building-clean-ai-tools.html">
-          <img src="./assets/blog/cover-ai.svg" alt="איך בונים כלי AI מדויקים ונקיים לציבור התורני?" loading="lazy" decoding="async" />
-        </a>
-        <div class="post-card-body">
-          <div class="post-meta-row">
-            <span class="category-badge">טכנולוגיה ו-AI</span>
-            <span><i class="fa-regular fa-calendar"></i> 8 בדצמבר 2026</span>
-          </div>
-          <a href="./blog/building-clean-ai-tools.html">
-            <h3>איך בונים כלי AI מדויקים ונקיים לציבור התורני?</h3>
-            <p>מחשבות ותובנות מהפיתוח של מגיה תורני AI והחברותא — איך משלבים בינה מלאכותית מודרנית בלי לאבד דיוק, אחריות ויראת שמיים.</p>
-          </a>
-          <div class="card-footer-meta" style="margin-top:auto;">
-            <span><i class="fa-regular fa-clock"></i> 3 דק׳ קריאה</span>
-            <a class="read-more-cta" href="./blog/building-clean-ai-tools.html">קרא <i class="fa-solid fa-arrow-left"></i></a>
-          </div>
-        </div>
-      </article>
-
-      <article class="post-card structural-card">
-        <a class="post-card-media" href="./blog/smart-automations-that-save-hours.html">
-          <img src="./assets/blog/cover-automation.svg" alt="5 אוטומציות קטנות שחוסכות לי שעות בכל שבוע" loading="lazy" decoding="async" />
-        </a>
-        <div class="post-card-body">
-          <div class="post-meta-row">
-            <span class="category-badge">אוטומציה</span>
-            <span><i class="fa-regular fa-calendar"></i> 5 בדצמבר 2026</span>
-          </div>
-          <a href="./blog/smart-automations-that-save-hours.html">
-            <h3>5 אוטומציות קטנות שחוסכות לי שעות בכל שבוע</h3>
-            <p>מסנכרון קבצים אוטומטי בג'ימייל ודרייב ועד ניטור פרויקטים בגיטהאב — כך הופכים משימות חוזרות לפעולות שקורות לבד.</p>
-          </a>
-          <div class="card-footer-meta" style="margin-top:auto;">
-            <span><i class="fa-regular fa-clock"></i> 4 דק׳ קריאה</span>
-            <a class="read-more-cta" href="./blog/smart-automations-that-save-hours.html">קרא <i class="fa-solid fa-arrow-left"></i></a>
-          </div>
-        </div>
-      </article>
-          </div>
-          <div id="posts-sentinel" style="height:2px; display:none;"></div>
-          <div id="empty-state" class="empty-state-box" style="display:none;">
-            <i class="fa-solid fa-folder-open" style="font-size:1.5rem; margin-bottom:0.5rem; display:block; color:var(--accent);"></i>
-            לא נמצאו פוסטים התואמים לחיפוש.
-          </div>
-
-          <!-- EasyClick Header Slot (Deferred below-the-fold) -->
-          <div class="easyclick-inline-wrap lazy-section" aria-label="פרסומת EasyClick">
-            <span class="ad-label"><i class="fa-solid fa-bullhorn"></i> פרסום • EasyClick</span>
-            <script src="https://easy-click.online/wp-content/plugins/easy-click/ads.js?ref=153&slot=header"></script>
-          </div>
-        </div>
-
-        <aside class="sidebar">
-          <!-- Browser Push Notification Card (Auto-hidden for subscribed users!) -->
-          <div id="push-sidebar-card" class="side-card accent-card">
-            <div class="side-card-head">
-              <div class="side-card-title-wrap">
-                <span class="side-icon-badge"><i class="fa-solid fa-bell"></i></span>
-                <h3>התראות דפדפן</h3>
-              </div>
-            </div>
-            <p>קבל עדכון עדין ישירות לדפדפן בכל פעם שעולה פוסט חדש בבלוג.</p>
-            <button class="btn-primary w-full" data-push-subscribe>
-              <i class="fa-solid fa-bell-concierge"></i>
-              <span>הפעל התראות על פוסט חדש</span>
-            </button>
-          </div>
-
-          <!-- Cross-Promotion: Featured Tool of the Week -->
-          <div class="side-card lazy-section" id="featured-tool-card" aria-label="הכלי המומלץ השבוע"></div>
-
-          <!-- Full Legacy AliExpress Deals Card (Restored!) -->
-          <div class="side-card lazy-section" id="ali-deals-card" aria-label="מציאות מאליאקספרס">
-            <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">
-              <i class="fa-solid fa-spinner fa-spin"></i> טוען מציאות מאליאקספרס...
-            </p>
-          </div>
-
-          <!-- EasyClick Sidebar Slot -->
-          <div class="side-card ad-card lazy-section" aria-label="פרסומת EasyClick">
-            <span class="ad-label"><i class="fa-solid fa-bullhorn"></i> פרסום • EasyClick</span>
-            <script src="https://easy-click.online/wp-content/plugins/easy-click/ads.js?ref=153&slot=sidebar"></script>
-          </div>
-
-          <!-- EasyClick Story Slot -->
-          <div class="side-card ad-card lazy-section" aria-label="פרסומת EasyClick">
-            <span class="ad-label"><i class="fa-solid fa-bullhorn"></i> פרסום • EasyClick</span>
-            <script src="https://easy-click.online/wp-content/plugins/easy-click/ads.js?ref=153&slot=story"></script>
-          </div>
-        </aside>
-      </div>
-
-      <!-- Executive Pricing Section -->
-      <section class="pricing-section lazy-section" id="pricing" aria-label="מחירון והצעות">
-        <div class="pricing-header">
-          <div>
-            <span class="category-badge"><i class="fa-solid fa-tags"></i> השקעה משתלמת</span>
-            <h2>מחירון והצעות פיתוח</h2>
-            <p>כלים טכנולוגיים ברמה גבוהה, בהתאמה אישית ובמחירים מיוחדים ונוחים לציבור.</p>
-          </div>
-        </div>
-
-        <div class="pricing-grid">
-          <article class="pricing-card">
-            <div>
-              <h3><i class="fa-solid fa-bolt" style="color:var(--accent-orange); margin-left:0.4rem;"></i>אוטומציות וסקריפטים</h3>
-              <p>ייעול תהליכים, בוטים במייל, סקריפטים ל-Google Apps ומערכות דיגיטליות חכמות.</p>
-            </div>
-            <div class="pricing-amount">
-              <span class="from">החל מ-</span>
-              <span class="currency">₪</span>
-              <strong>150</strong>
-            </div>
-            <a class="btn-secondary w-full" href="mailto:mytovmail@gmail.com?subject=התעניינות באוטומציה">
-              <i class="fa-regular fa-envelope"></i> פנו להצעת מחיר
-            </a>
-          </article>
-
-          <article class="pricing-card featured">
-            <div>
-              <span class="pricing-badge"><i class="fa-solid fa-star"></i> מומלץ ופופולרי</span>
-              <h3><i class="fa-solid fa-globe" style="color:var(--accent); margin-left:0.4rem;"></i>בניית אתר אישי / תדמית</h3>
-              <p>אתר אינטרנט מלא, מעוצב, מהיר ומותאם לכל המכשירים. פתרון מושלם להצגת הפרויקט שלך.</p>
-            </div>
-            <div class="pricing-amount">
-              <span class="from">רק</span>
-              <span class="currency">₪</span>
-              <strong>300</strong>
-              <span class="from">בלבד!</span>
-            </div>
-            <a class="btn-primary w-full" href="mailto:mytovmail@gmail.com?subject=בניית אתר">
-              <i class="fa-solid fa-paper-plane"></i> להזמנה ויצירת קשר
-            </a>
-          </article>
-
-          <article class="pricing-card">
-            <div>
-              <h3><i class="fa-brands fa-chrome" style="color:var(--accent-cyan); margin-left:0.4rem;"></i>תוספי כרום ייעודיים</h3>
-              <p>פיתוח הרחבות לדפדפן Chrome שחוסכות זמן, פותרות תקלות ומשפרות את חוויית הגלישה.</p>
-            </div>
-            <div class="pricing-amount">
-              <span class="from">החל מ-</span>
-              <span class="currency">₪</span>
-              <strong>250</strong>
-            </div>
-            <a class="btn-secondary w-full" href="mailto:mytovmail@gmail.com?subject=התעניינות בתוסף כרום">
-              <i class="fa-regular fa-envelope"></i> פנו להצעת מחיר
-            </a>
-          </article>
-        </div>
-      </section>
-    </div>
-  </main>
-
-  <footer class="site-footer lazy-section">
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-brand-block">
-          <div class="footer-brand-title">
-            <span class="footer-brand-icon"><i class="fa-solid fa-code"></i></span>
-            <span>לב טוב דיגיטל</span>
-          </div>
-          <p class="footer-brand-desc">
-            בלוג אישי, מדריכי טכנולוגיה וקטלוג של 49 תוכנות, תוספים וכלים חכמים — מערכות טכנולוגיות עם נשמה לציבור הירא לדבר ה'.
-          </p>
-        </div>
-
-        <div>
-          <h4 class="footer-col-title"><i class="fa-solid fa-compass"></i> ניווט מהיר</h4>
-          <div class="footer-col-links">
-            <a href="./index.html"><i class="fa-solid fa-pen-nib"></i> בלוג אישי</a>
-            <a href="./software.html"><i class="fa-solid fa-cubes"></i> תוכנות ופרויקטים</a>
-            <a href="./about.html"><i class="fa-solid fa-user"></i> אודות</a>
-          </div>
-        </div>
-
-        <div>
-          <h4 class="footer-col-title"><i class="fa-solid fa-link"></i> שירותים וקישורים</h4>
-          <div class="footer-col-links">
-            <a href="./rss.xml"><i class="fa-solid fa-rss"></i> פיד RSS לעדכונים</a>
-            <a href="./privacy.html"><i class="fa-solid fa-shield-halved"></i> מדיניות פרטיות</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <div class="container footer-inner">
-        <div>© 2026 לב טוב דיגיטל — מערכות טכנולוגיות עם נשמה</div>
-        <div class="footer-links">
-          <a href="./software.html">תוכנות ופרויקטים</a>
-          <a href="./about.html">אודות</a>
-          <a href="./privacy.html">מדיניות פרטיות</a>
-          <a href="./rss.xml"><i class="fa-solid fa-rss"></i> RSS</a>
-        </div>
-      </div>
-    </div>
-  </footer>
+<header class="top"><div class="w"><a class="br" href="index.html"><img alt="" width="58" height="46" src="assets/logo.png">לב טוב דיגיטל</a><nav aria-label="ניווט ראשי"><a href="index.html#services">שירותים</a><a href="software.html">קטלוג</a><a href="index.html#tips">מדריכים והמלצות</a><a href="#contact">יצירת קשר</a></nav></div></header>
+<main>
+<div class="hero"><div class="w"><div class="tx"><h1>צריך אתר, תוכנה או אוטומציה? אני בונה לך.</h1><p>אני אברך שמפתח כלים לציבור שלנו: פשוטים, נקיים, מתאימים לסינון ובמחיר נוח.</p><div class="cta"><a class="btn" href="#contact">ספר לי מה אתה צריך</a><a class="btn gh" href="#catalog">לקטלוג הכלים</a></div></div>
+<svg viewBox="0 0 640 480" role="img" aria-label="מחשב נייד עם הלב של לב טוב דיגיטל, וסביבו אתר, תוכנה ואוטומציה">
+<defs>
+<linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e3edfd"/></linearGradient>
+<linearGradient id="hb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2f8bff"/><stop offset="1" stop-color="#0a47ab"/></linearGradient>
+<linearGradient id="ho" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#ff9a4d"/><stop offset="1" stop-color="#f2590c"/></linearGradient>
+<linearGradient id="dk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4f7fc"/><stop offset=".45" stop-color="#cfd9e9"/><stop offset="1" stop-color="#93a4c0"/></linearGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#04204f" flood-opacity=".32"/></filter>
+<clipPath id="cl"><path d="M150 70h170v310H150z"/></clipPath><clipPath id="cr"><path d="M320 70h170v310H320z"/></clipPath>
+</defs>
+<ellipse cx="320" cy="446" rx="285" ry="13" fill="#063a8c" opacity=".55"/>
+<rect x="104" y="56" width="432" height="354" rx="20" fill="#0d1b36"/>
+<rect x="118" y="70" width="404" height="326" rx="8" fill="url(#scr)"/>
+<circle cx="320" cy="63" r="2.5" fill="#4b5f85"/>
+<g fill="none" stroke-width="25" stroke-linejoin="round"><path clip-path="url(#cl)" d="M320 162C300 112 215 104 206 176C200 232 262 280 320 330C378 280 440 232 434 176C425 104 340 112 320 162Z" stroke="url(#hb)"/><path clip-path="url(#cr)" d="M320 162C300 112 215 104 206 176C200 232 262 280 320 330C378 280 440 232 434 176C425 104 340 112 320 162Z" stroke="url(#ho)"/></g>
+<g fill="none" stroke="#10213f" stroke-width="8" stroke-linecap="round"><path d="M264 207q13-17 26 0M350 207q13-17 26 0M288 236q32 30 64 0"/></g>
+<path d="M36 408h568v10c0 14-12 24-28 24H64c-16 0-28-10-28-24z" fill="url(#dk)"/>
+<path d="M268 408h104c0 8-6 12-14 12h-76c-8 0-14-4-14-12z" fill="#8396b5"/>
+<g filter="url(#sh)"><rect x="8" y="104" width="160" height="122" rx="10" fill="#fff"/></g>
+<path d="M8 126v-12a10 10 0 0 1 10-10h140a10 10 0 0 1 10 10v12z" fill="#dfe8f6"/><g fill="#93a4c0"><circle cx="152" cy="115" r="3.500"/><circle cx="141" cy="115" r="3.500"/><circle cx="130" cy="115" r="3.500"/></g>
+<rect x="20" y="138" width="58" height="50" rx="5" fill="#ffd9bf"/><path d="M20 183l18-20 14 13 9-8 17 15a5 5 0 0 1-5 5H25a5 5 0 0 1-5-5z" fill="#ff7a2b"/><circle cx="64" cy="152" r="6" fill="#fff"/>
+<rect x="90" y="140" width="66" height="9" rx="4.500" fill="#10213f"/><rect x="104" y="156" width="52" height="6" rx="3" fill="#b9c7de"/><rect x="96" y="168" width="60" height="6" rx="3" fill="#b9c7de"/><rect x="112" y="184" width="44" height="17" rx="5" fill="#0b57c9"/>
+<g filter="url(#sh)"><rect x="476" y="70" width="156" height="118" rx="10" fill="#fff"/></g>
+<circle cx="606" cy="96" r="12" fill="none" stroke="#0b57c9" stroke-width="4"/><path d="M606 89v7l5 3" fill="none" stroke="#0b57c9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="518" y="87" width="66" height="8" rx="4" fill="#10213f"/><rect x="540" y="101" width="44" height="6" rx="3" fill="#b9c7de"/>
+<g fill="#a9c9fb"><rect x="492" y="148" width="16" height="26" rx="3"/><rect x="516" y="136" width="16" height="38" rx="3"/><rect x="564" y="142" width="16" height="32" rx="3"/><rect x="588" y="128" width="16" height="46" rx="3"/></g><rect x="540" y="122" width="16" height="52" rx="3" fill="#ff7a2b"/>
+<g filter="url(#sh)"><rect x="432" y="268" width="196" height="84" rx="10" fill="#fff"/></g>
+<path d="M486 310h26M548 310h26" stroke="#93a4c0" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>
+<rect x="576" y="290" width="40" height="40" rx="9" fill="#0b57c9"/><path d="M585 302h22v16h-22zl11 9 11-9" fill="none" stroke="#fff" stroke-width="2.500" stroke-linejoin="round"/>
+<rect x="510" y="290" width="40" height="40" rx="9" fill="#ff7a2b"/><path d="M533 297l-10 15h8l-3 11 10-15h-8z" fill="#fff"/>
+<rect x="444" y="290" width="40" height="40" rx="9" fill="#10213f"/><path d="M455 311l7 7 12-14" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div></div>
+<section class="w" id="services"><h2>מה אני בונה</h2><div class="sv"><a href="mailto:mytovmail@gmail.com?subject=%D7%91%D7%A0%D7%99%D7%99%D7%AA%20%D7%90%D7%AA%D7%A8"><h3>אתר לעסק</h3><p>אתר תדמית מעוצב שעובד טוב גם בנייד. משלמים רק כשהאתר מוכן.</p><strong>300 ₪</strong><u>לבקשת הצעה</u></a><a href="mailto:mytovmail@gmail.com?subject=%D7%91%D7%A0%D7%99%D7%99%D7%AA%20%D7%AA%D7%95%D7%9B%D7%A0%D7%94"><h3>תוכנה למחשב</h3><p>תוכנה לווינדוס שנבנית בדיוק לצורך שלך, עם ממשק בעברית.</p><strong>לפי הפרויקט</strong><u>לבקשת הצעה</u></a><a href="mailto:mytovmail@gmail.com?subject=%D7%90%D7%95%D7%98%D7%95%D7%9E%D7%A6%D7%99%D7%94"><h3>אוטומציה</h3><p>מיילים, גיליונות וקבצים שמסתדרים לבד, בלי עבודה ידנית.</p><strong>מ־150 ₪</strong><u>לבקשת הצעה</u></a><a href="mailto:mytovmail@gmail.com?subject=%D7%AA%D7%95%D7%A1%D7%A3%20%D7%9B%D7%A8%D7%95%D7%9D"><h3>תוסף לכרום</h3><p>תוסף שמוסיף לדפדפן או לאתר קיים את מה שחסר לך.</p><strong>מ־250 ₪</strong><u>לבקשת הצעה</u></a></div></section>
+<div class="pr"><div class="w"><div><h2>כבר הורידו ממני 3,340 פעמים</h2><p>אלה ארבע התוכנות שהורידו הכי הרבה.</p></div><div class="bars"><a href="p/work-clock.html"><span>זמן עבודה ונוכחות</span><em style="--w:100.0%"></em><b>2,142</b></a><a href="p/between-times.html"><span>בין הזמנים</span><em style="--w:13.3%"></em><b>285</b></a><a href="p/torah-ai.html"><span>מגיה תורני AI</span><em style="--w:11.9%"></em><b>254</b></a><a href="p/daily-tasks.html"><span>משימות יומיות</span><em style="--w:8.6%"></em><b>185</b></a></div></div></div>
+<div class="ad" aria-label="פרסומת"><span>פרסום</span><script defer src="https://easy-click.online/wp-content/plugins/easy-click/ads.js?ref=153&slot=header"></script></div>
+<section class="w" id="catalog"><h2>קטלוג הכלים</h2><p class="sub">49 תוכנות, תוספים וכלים. רובם בחינם.</p><div class="fl"><input id="q" type="search" placeholder="חיפוש בקטלוג" aria-label="חיפוש בקטלוג"><button type="button" aria-pressed="true" data-f="all">הכול</button><button type="button" aria-pressed="false" data-f="desktop">תוכנות למחשב</button><button type="button" aria-pressed="false" data-f="ext">תוספים</button><button type="button" aria-pressed="false" data-f="web">אתרים וכלים</button><button type="button" aria-pressed="false" data-f="auto">אוטומציות</button><button type="button" aria-pressed="false" data-f="channels">ערוצים</button><button type="button" aria-pressed="false" data-f="paid">בתשלום</button></div>
+<div class="ct"><a class="it" data-c="desktop" href="p/work-clock.html"><b>זמן עבודה ונוכחות</b><span>ניהול שעות עבודה ונוכחות למחשב (Windows)</span><i>חינם</i></a>
+<a class="it" data-c="desktop" href="p/between-times.html"><b>בין הזמנים</b><span>תוכנה לחסימת המחשב בשעות מוגדרות</span><i>חינם</i></a>
+<a class="it" data-c="ext" href="p/torah-ai.html"><b>מגיה תורני AI - החברותא</b><span>החברותא הדיגיטלית שלכם ב-Word</span><i>חינם</i></a>
+<a class="it" data-c="desktop" href="p/daily-tasks.html"><b>משימות יומיות</b><span>תוכנה ל-Windows לתזכורות משימות יומיות עם התראות קופצות</span><i>חינם</i></a>
+<a class="it" data-c="desktop" href="p/shitufa.html"><b>שיתופא</b><span>מרחב שיתופי מקומי ללא אינטרנט — במיוחד לכוללים ובתי מדרש</span><i>חינם</i></a>
+<a class="it" data-c="ext" href="p/mishnat-yosef.html"><b>מוסיף למשנת</b><span>תוסף כרום להוספת פונקציות מיוחדות לאתר משנת יוסף</span><i>חינם</i></a>
+<a class="it" data-c="desktop" href="p/goodmusic.html"><b>GoodMusic Desktop</b><span>נגן מוזיקה מקצועי וקל משקל למחשב</span><i>חינם</i></a>
+<a class="it" data-c="web" href="p/transcriber.html"><b>מתמלל AI</b><span>תמלול קבצי שמע והקלטות</span><i>חינם</i></a>
+<a class="it" data-c="ext" href="p/email-designer.html"><b>עיצובימייל - Sigura</b><span>תוסף פשוט לעיצוב הודעות מייל בקלות</span><i>חינם</i></a>
+<a class="it" data-c="paid" href="p/drive.html"><b>מעתיק דרייב — תוסף מתקדם</b><span>העתקת תיקיות שלמות בגוגל דרייב כולל תתי-תיקיות ומבנה מלא</span><i class="pay">40 ₪</i></a>
+<a class="it" data-c="paid" href="p/auto-watermark.html"><b>מוסיף סימן מים אוטומטי למדיה</b><span>תוכנה למחשב להטמעת חותמת מים על תמונות וסרטונים בלחיצת כפתור</span><i class="pay">100 ₪</i></a>
+<a class="it" data-c="desktop" href="p/personal-kiosk.html"><b>קיוסק אישי (Personal Kiosk)</b><span>תוכנת קיוסק והגבלת שימוש מקומית ל-Windows עם ממשק בעברית ותזמון סדרים</span><i>חינם</i></a>
+<a class="it" data-c="web" href="p/birthday-coupon.html"><b>מתנת יום הולדת</b><span>שיתוף קופוני והטבות יום הולדת במועדוני לקוחות בין חברים + תוסף כרום חכם</span><i>חינם</i></a>
+<a class="it" data-c="ext" href="p/otzaria-sugya-map.html"><b>מבנה הסוגיא (תוסף לאוצריא)</b><span>תוסף אוצריא לבניית תרשים זרימה ויזואלי וברור ללימוד סוגיה בחברותא</span><i>חינם</i></a>
+<a class="it" data-c="ext" href="p/otzaria-study-bookmark.html"><b>סימניה ללימוד (תוסף לאוצריא)</b><span>תוסף לאוצריא עם מצב מצביע וכרטיס לבן הממקד את המבט בשורת הלימוד</span><i>חינם</i></a>
+<a class="it" data-c="desktop" href="p/framefit.html"><b>FrameFit</b><span>תוכנה ל-Windows להתאמת שולחן העבודה לשטח המסך הגלוי בפועל</span><i>חינם</i></a>
+<a class="it" data-c="ext" href="p/youtube-extension.html"><b>תוסף יוטיוב מסונן</b><span>שמירת סרטונים למסד אישי</span><i>חינם</i></a>
+<a class="it" data-c="ext" href="p/daily-strengthening.html"><b>התחזקות יומית</b><span>תכנים תורניים בדפדפן</span><i>חינם</i></a>
+<a class="it" data-c="ext" href="p/notes-extension.html"><b>תוסף פתקים</b><span>ניהול משימות בדפדפן</span><i>חינם</i></a>
+<a class="it" data-c="web" href="p/habit-tracking.html"><b>מעקב הרגלים אישי</b><span>ניהול סדר היום</span><i>חינם</i></a>
+<a class="it" data-c="web" href="p/purification-board.html"><b>לוח טהרה</b><span>כלי עזר לבית היהודי</span><i>חינם</i></a>
+<a class="it" data-c="web" href="p/you-tob.html"><b>יו-טוב</b><span>חיפוש מסונן ביוטיוב</span><i>חינם</i></a>
+<a class="it" data-c="web" href="p/word-rain.html"><b>גשם של מילים</b><span>אימון הקלדה עיוורת</span><i>חינם</i></a>
+<a class="it" data-c="web" href="p/torah-code.html"><b>צפונות התורה - AI</b><span>גילוי קודים ודילוגי אותיות</span><i>חינם</i></a>
+<a class="it" data-c="web" href="p/working-time.html"><b>זמן עבודה</b><span>מעקב שעות עבודה חכם</span><i>חינם</i></a>
+<a class="it" data-c="web" href="p/tips-economics.html"><b>טיפים לכלכלה נכונה</b><span>צרכנות חכמה וניהול תקציב</span><i>חינם</i></a>
+<a class="it" data-c="web" href="p/torah-quiz.html"><b>חידון התורה</b><span>משחק טריוויה תורני — תנ&quot;ך, משנה ותלמוד</span><i>חינם</i></a>
+<a class="it" data-c="auto" href="p/email-survey.html"><b>מדריך לסקרים במייל</b><span>פתרון חכם למשתמשי סינון</span><i>חינם</i></a>
+<a class="it" data-c="auto" href="p/file-extractor.html"><b>מחלץ קבצים מהמייל</b><span>שמירה אוטומטית לדרייב</span><i>חינם</i></a>
+<a class="it" data-c="auto" href="p/gmail-drive-sync.html"><b>סנכרון ג’ימייל לדרייב</b><span>העתקה אוטומטית של המייל לדרייב</span><i>חינם</i></a>
+<a class="it" data-c="desktop" href="p/theme-toggler.html"><b>Theme Toggler</b><span>מעבר מהיר בין מצבי עיצוב ב-Windows</span><i>חינם</i></a>
+<a class="it" data-c="desktop" href="p/authenticator.html"><b>Master Authenticator</b><span>ניהול מחוללי קודי אימות (2FA) ומענה טלפוני</span><i>חינם</i></a>
+<a class="it" data-c="desktop" href="p/backtrack.html"><b>BackTrack 2.0</b><span>כלי קליל לשחזור חלונות ותיקיות שנסגרו</span><i>חינם</i></a>
+<a class="it" data-c="desktop" href="p/pc-monitor.html"><b>PC Monitor</b><span>מעקב, אבטחה וסנכרון דו-כיווני מול Google Sheets &amp; Drive</span><i>חינם</i></a>
+<a class="it" data-c="web" href="p/editor-forum.html"><b>פורום העורך התורני</b><span>הבית הדיגיטלי והקהילה המקצועית לעורכים תורניים</span><i>חינם</i></a>
+<a class="it" data-c="web" href="p/shomer.html"><b>מערכת שומר</b><span>חיזוק אישי ותיעוד הצלחות בהתמודדויות היומיום</span><i>חינם</i></a>
+<a class="it" data-c="web" href="p/fv.html"><b>פול ווליום</b><span>ערוץ מוזיקה חסידית אינטראקטיבי</span><i>חינם</i></a>
+<a class="it" data-c="paid" href="p/gmail-extractor.html"><b>מחלץ כתובות ג'ימייל</b><span>תוסף לכרום לסריקה וייצוא חכם של אנשי קשר</span><i class="pay">בתשלום סמלי</i></a>
+<a class="it" data-c="channels" href="p/channel-center.html"><b>מרכז הערוצים (תוסף)</b><span>כל ערוצי ChatFree בסרגל הצד של Gmail ובאתר</span><i>חינם</i></a>
+<a class="it" data-c="channels" href="p/mesudarim-extension.html"><b>כלכלה נכונה — תוסף עדכונים</b><span>התוסף הרשמי לערוץ טיפים לכלכלה נכונה: צפייה בהודעות, טיפים והתראות בזמן אמת</span><i>חינם</i></a>
+<a class="it" data-c="channels" href="p/haluach-extension.html"><b>ערוץ הלוח — תוסף עדכונים</b><span>הלוח של הציבור החרדי: עדכונים בזמן אמת, סינון תגיות, מבזקים והתראות</span><i>חינם</i></a>
+<a class="it" data-c="desktop" href="p/channel-center-desktop.html"><b>מרכז הערוצים למחשב</b><span>תוכנת שולחן עבודה ל-Windows המרכזת את כל הערוצים המובילים</span><i>חינם</i></a>
+<a class="it" data-c="channels" href="p/telegram-news.html"><b>חדשות מטלגרם</b><span>חדשות בזמן אמת מערוצי טלגרם — באתר ובתוסף</span><i>חינם</i></a>
+<a class="it" data-c="auto" href="p/birthday-reminders.html"><b>תזכורות לאירועים במייל</b><span>מערכת שליחת תזכורות אוטומטית מותאמת לתאריכים עבריים</span><i>חינם</i></a>
+<a class="it" data-c="channels" href="p/musica-express-extension.html"><b>מוזיקה אקספרס — תוסף עדכונים</b><span>התוסף הרשמי לערוץ מוזיקה אקספרס: סינגלים חדשים, אלבומים ועדכוני מוזיקה יהודית</span><i>חינם</i></a>
+<a class="it" data-c="channels" href="p/yadid-nefesh-extension.html"><b>ערוץ ידיד נפש — תוסף עדכונים</b><span>התוסף הרשמי לערוץ ידיד נפש: חיזוקים, פנינים, שיעורים ומסרים יומיים</span><i>חינם</i></a>
+<a class="it" data-c="paid" href="p/video-button-downloader.html"><b>מחלץ ומוריד וידאו מאתרים</b><span>תוסף דפדפן להורדת סרטונים ישירות גם כשהקישור המקורי מוסתר</span><i class="pay">30 ₪</i></a>
+<a class="it" data-c="paid" href="p/yt-channel-auto-download.html"><b>הורדה אוטומטית מיוטיוב במעקב ערוצים</b><span>סקריפט חכם למחשב מקומי המוריד סרטונים חדשים ברגע שהם עולים</span><i class="pay">200 ₪</i></a>
+<a class="it" data-c="paid" href="p/yt-cloud-drive-sync.html"><b>שירות ענן: מיוטיוב ישירות לדרייב</b><span>הורדה אוטומטית מערוצים באמצעות שרת חיצוני ישירות ל-Google Drive שלכם</span><i class="pay">50 ₪ לחודש</i></a></div>
+<p id="none" hidden>לא נמצא כלי כזה. אפשר לנסות מילה אחרת, או לבקש ממני לבנות אותו.</p>
+<button class="btn" id="more" type="button" hidden></button>
+<script>{const its=[...document.querySelectorAll('.ct .it')],q=document.getElementById('q'),more=document.getElementById('more'),none=document.getElementById('none'),bs=[...document.querySelectorAll('[data-f]')];let f='all',lim=12;
+const draw=()=>{const s=q.value.trim().toLowerCase(),m=its.filter(a=>(f==='all'||a.dataset.c===f)&&a.textContent.toLowerCase().includes(s)),n=s||f!=='all'?999:lim;its.forEach(a=>a.hidden=true);m.slice(0,n).forEach(a=>a.hidden=false);more.hidden=m.length<=n;more.textContent='להצגת כל '+m.length+' הכלים';none.hidden=m.length>0};
+bs.forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));q.addEventListener('input',draw);more.addEventListener('click',()=>{lim=999;draw()});const so=document.getElementById('so'),base=[...its],ct=document.querySelector('.ct');so?.addEventListener('change',()=>{const v=so.value;its.splice(0,its.length,...base);if(v==='d')its.sort((a,b)=>(b.dataset.d||0)-(a.dataset.d||0));if(v==='a')its.sort((a,b)=>a.firstChild.textContent.localeCompare(b.firstChild.textContent,'he'));ct.append(...its);draw()});draw()}</script></section>
+<div class="ad" aria-label="פרסומת"><span>פרסום</span><script defer src="https://easy-click.online/wp-content/plugins/easy-click/ads.js?ref=153&slot=sidebar"></script></div>
+<div class="tips"><section class="w" id="tips"><h2>מדריכים והמלצות</h2><p class="sub">דברים קצרים ששווה להכיר.</p><div class="tp"><a href="https://lev-good.github.io/Email-Survey-Guide/"><small>מדריך</small><h3>איך עושים סקר במייל</h3><p>פתרון למי שגולש בסינון: הנמענים עונים מתוך המייל.</p></a><a href="https://lev-good.github.io/A-guide-to-a-script-for-extracting-files-from-email/"><small>מדריך</small><h3>איך שומרים קבצים מהמייל ישר לדרייב</h3><p>סקריפט אחד שמחלץ את הקבצים המצורפים בשבילך.</p></a><a href="blog/smart-automations-that-save-hours.html"><small>טיפ</small><h3>5 אוטומציות קטנות שחוסכות שעות</h3><p>מסנכרון קבצים ועד משימות שקורות לבד.</p></a><a href="blog/building-clean-ai-tools.html"><small>הסבר</small><h3>איך בונים כלי AI לציבור התורני</h3><p>על דיוק ואחריות בכלים כמו מגיה תורני.</p></a></div></section></div>
+<div class="ad" aria-label="פרסומת"><span>פרסום</span><script defer src="https://easy-click.online/wp-content/plugins/easy-click/ads.js?ref=153&slot=story"></script></div>
+</main>
+<footer id="contact"><div class="w"><h2>ספר לי מה אתה צריך</h2><p>מספיקות שתי שורות. אחזור אליך עם הצעת מחיר.</p><div class="ctc"><form id="cf"><label for="cn">השם שלך</label><input id="cn" autocomplete="name" required><label for="ce">מייל לתשובה</label><input id="ce" type="email" dir="ltr" autocomplete="email" required><label for="cm">מה אתה צריך?</label><textarea id="cm" rows="4" required></textarea><button class="btn" type="submit">שליחת ההודעה</button><p id="cs" role="status"></p></form>
+<div><p>מעדיף מייל רגיל?</p><a class="ml" href="mailto:mytovmail@gmail.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8">mytovmail@gmail.com</a><button class="btn gh" id="cp" type="button">העתקת הכתובת</button></div></div>
+<div class="end"><span>לב טוב דיגיטל, 2026</span><a href="about.html">אודות</a><a href="privacy.html">מדיניות פרטיות</a><a href="https://mitmachim.top/user/%D7%9C%D7%91-%D7%98%D7%95%D7%91" rel="noopener">מתמחים טופ</a><a href="https://www.prog.co.il/members/%D7%9C%D7%91-%D7%98%D7%95%D7%91-%D7%93%D7%99%D7%92%D7%99%D7%98%D7%9C.163749/" rel="noopener">פרוג</a><a href="https://tora-forum.co.il/members/%D7%9C%D7%91-%D7%98%D7%95%D7%91-%D7%93%D7%99%D7%92%D7%99%D7%98%D7%9C.22183/" rel="noopener">פורום לתורה</a></div></div></footer>
+<script>addEventListener('load',()=>setTimeout(()=>document.querySelectorAll('.ad').forEach(a=>{if(!a.querySelector('img,iframe,video'))a.hidden=true}),6000))</script>
+<script>{const $=i=>document.getElementById(i),cp=$('cp'),cs=$('cs'),cf=$('cf');cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('mytovmail@gmail.com');cp.textContent='הכתובת הועתקה'}catch{cp.textContent='לא הועתק, אפשר לסמן ידנית'}});
+const key='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpvaGh0ZGlub21zbnBqb2x4bW13Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MDA1MDcsImV4cCI6MjExMjQ3NjUwN30.BdUuewZOa16BAXTQCumgvPN-5XUeSD3b4eCmX0koKco',send=(p,b,h)=>fetch('https://johhtdinomsnpjolxmmw.supabase.co/'+p,{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json',...h},body:JSON.stringify(b)});
+cf.addEventListener('submit',async e=>{e.preventDefault();const b=cf.querySelector('button'),n=$('cn').value.trim(),m=$('ce').value.trim(),c=$('cm').value.trim();b.disabled=true;cs.textContent='שולח...';
+const r=await Promise.allSettled([send('rest/v1/comments',{post_slug:'__contact__',author_name:n,author_email:m,content:c,is_private:true,is_author_reply:false,approved:true},{Prefer:'return=minimal'}).then(x=>x.ok),send('functions/v1/notify-private-comment',{postSlug:'__contact__',authorName:n,authorEmail:m,content:c}).then(async x=>x.ok&&(await x.json()).sent===true)]);
+b.disabled=false;if(r.some(x=>x.value===true)){cf.reset();cs.textContent='ההודעה נשלחה. אחזור אליך במייל.'}else cs.textContent='ההודעה לא נשלחה. אפשר לשלוח אותה במייל ל־mytovmail@gmail.com'})}</script>
 </body>
 </html>

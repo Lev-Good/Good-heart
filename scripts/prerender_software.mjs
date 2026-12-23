@@ -1,110 +1,45 @@
-/**
- * מזריק את כל כרטיסי התוכנות וכפתורי הקטגוריות כ-HTML סטטי ישירות לתוך software.html,
- * כולל כל נתוני הסינון/חיפוש/מיון כ-data-attributes על הכרטיסים,
- * כך שהדף עובד במלואו גם אם projects.js נחסם (למשל בנטפרי), וגם ל-SEO.
- */
+/** בונה את דף הבית (index.html) ואת דף הקטלוג המלא (software.html) */
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { projects, categories } from '../src/data/projects.js';
+import { projects } from '../src/data/projects.js';
+import { tips } from '../src/data/tips.js';
+import { heroSvg } from './hero.mjs';
+import { SITE, EMAIL, esc, mail, page, catalog, crumbs, ad } from './layout.mjs';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const rootDir = path.join(__dirname, '..');
-const swHtmlPath = path.join(rootDir, 'software.html');
-const dlPath = path.join(rootDir, 'src', 'data', 'github_downloads.json');
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const dl = JSON.parse(fs.readFileSync(path.join(root, 'src/data/github_downloads.json'), 'utf8'));
+const num = (n) => Number(n).toLocaleString('he-IL');
 
-let downloadsMap = {};
-try {
-  const raw = JSON.parse(fs.readFileSync(dlPath, 'utf8'));
-  downloadsMap = raw.projects || raw || {};
-} catch {
-  // ignore
-}
+const services = [
+  ['אתר לעסק', 'אתר תדמית מעוצב שעובד טוב גם בנייד. משלמים רק כשהאתר מוכן.', '300 ₪', 'בניית אתר'],
+  ['תוכנה למחשב', 'תוכנה לווינדוס שנבנית בדיוק לצורך שלך, עם ממשק בעברית.', 'לפי הפרויקט', 'בניית תוכנה'],
+  ['אוטומציה', 'מיילים, גיליונות וקבצים שמסתדרים לבד, בלי עבודה ידנית.', 'מ־150 ₪', 'אוטומציה'],
+  ['תוסף לכרום', 'תוסף שמוסיף לדפדפן או לאתר קיים את מה שחסר לך.', 'מ־250 ₪', 'תוסף כרום']
+];
+const best = projects.filter((p) => dl.projects[p.id] > 0).sort((a, b) => dl.projects[b.id] - dl.projects[a.id]).slice(0, 4);
+const max = dl.projects[best[0].id];
 
-const esc = (s) =>
-  String(s ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/"/g, '&quot;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
+const home = `<div class="hero"><div class="w"><div class="tx"><h1>צריך אתר, תוכנה או אוטומציה? אני בונה לך.</h1><p>אני אברך שמפתח כלים לציבור שלנו: פשוטים, נקיים, מתאימים לסינון ובמחיר נוח.</p><div class="cta"><a class="btn" href="#contact">ספר לי מה אתה צריך</a><a class="btn gh" href="#catalog">לקטלוג הכלים</a></div></div>
+${heroSvg}</div></div>
+<section class="w" id="services"><h2>מה אני בונה</h2><div class="sv">${services.map(([t, d, pr, m]) => `<a href="${mail(m)}"><h3>${t}</h3><p>${d}</p><strong>${pr}</strong><u>לבקשת הצעה</u></a>`).join('')}</div></section>
+<div class="pr"><div class="w"><div><h2>כבר הורידו ממני ${num(dl.totalDownloads)} פעמים</h2><p>אלה ארבע התוכנות שהורידו הכי הרבה.</p></div><div class="bars">${best.map((p) => `<a href="p/${p.id}.html"><span>${esc(p.title.replace(' - החברותא', ''))}</span><em style="--w:${(dl.projects[p.id] / max * 100).toFixed(1)}%"></em><b>${num(dl.projects[p.id])}</b></a>`).join('')}</div></div></div>
+${ad('header')}
+<section class="w" id="catalog"><h2>קטלוג הכלים</h2><p class="sub">${projects.length} תוכנות, תוספים וכלים. רובם בחינם.</p>${catalog(projects, 12)}</section>
+${ad('sidebar')}
+<div class="tips"><section class="w" id="tips"><h2>מדריכים והמלצות</h2><p class="sub">דברים קצרים ששווה להכיר.</p><div class="tp">${tips.map((t) => `<a href="${esc(t.url)}"><small>${esc(t.kind)}</small><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p></a>`).join('')}</div></section></div>
+${ad('story')}`;
+fs.writeFileSync(path.join(root, 'index.html'), page({
+  title: 'בניית אתרים, תוכנות ואוטומציות | לב טוב דיגיטל',
+  desc: `בניית אתרים, תוכנות למחשב, אוטומציות ותוספי כרום לציבור החרדי, במחיר נוח ובהתאמה לסינון. בנוסף, קטלוג של ${projects.length} כלים, רובם בחינם.`,
+  path: '', body: home,
+  schema: [{ '@type': 'WebSite', name: 'לב טוב דיגיטל', url: SITE, inLanguage: 'he' }, { '@type': 'ProfessionalService', name: 'לב טוב דיגיטל', url: SITE, email: EMAIL, logo: SITE + 'favicon.png', image: SITE + 'assets/og.png', description: 'בניית אתרים, תוכנות, אוטומציות ותוספי כרום' }]
+}), 'utf8');
 
-const stripTags = (s) => String(s ?? '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-
-const PLATFORM_MAP = {
-  desktop: { icon: 'fa-brands fa-windows', label: 'תוכנת מחשב' },
-  ext: { icon: 'fa-brands fa-chrome', label: 'תוסף דפדפן' },
-  channels: { icon: 'fa-brands fa-chrome', label: 'תוסף ערוצים' },
-  web: { icon: 'fa-solid fa-globe', label: 'כלי רשת' },
-  auto: { icon: 'fa-solid fa-terminal', label: 'אוטומציה' },
-  paid: { icon: 'fa-solid fa-gem', label: 'פרימיום' }
-};
-
-const pillsHtml =
-  categories
-    .map(
-      (c, idx) =>
-        `<button class="pill ${idx === 0 ? 'active' : ''}" data-cat="${esc(c.id)}"><i class="${esc(c.icon || 'fa-solid fa-cube')}" aria-hidden="true"></i><span>${esc(c.label)}</span></button>`
-    )
-    .join('') +
-  `<button class="pill" data-cat="__saved__"><i class="fa-solid fa-bookmark" aria-hidden="true"></i><span>שמורים (<span id="sw-saved-count">0</span>)</span></button>`;
-
-const cardsHtml = projects
-  .map((p, idx) => {
-    const iconClass = p.icon || 'fa-solid fa-cube';
-    const colorClass = p.colorClass || 'bl';
-    const dlCount = downloadsMap[p.id] || p.downloads || 0;
-    const primaryLink = p.links?.[0]?.url || `./p/${p.id}.html`;
-    const plat = PLATFORM_MAP[p.category] || PLATFORM_MAP.web;
-    const cats = [p.category, p.isPaid ? 'paid' : '', p.isChannelExt ? 'channels' : '']
-      .filter(Boolean)
-      .join(' ');
-    const searchText = stripTags(`${p.title} ${p.subtitle} ${p.description}`).toLowerCase().slice(0, 700);
-
-    return `
-    <div class="software-card structural-card" data-id="${esc(p.id)}" data-cats="${esc(cats)}" data-title="${esc(p.title)}" data-dl="${Number(dlCount) || 0}" data-order="${idx}" data-search="${esc(searchText)}">
-      <div class="sw-card-main">
-        <div class="software-card-top">
-          <div class="proj-icon-box ${esc(colorClass)}">
-            <i class="${esc(iconClass)}" aria-hidden="true"></i>
-          </div>
-          <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap; justify-content:flex-end;">
-            <span class="platform-badge"><i class="${plat.icon}"></i> ${plat.label}</span>
-            ${dlCount > 0 ? `<span class="dl-badge"><i class="fa-solid fa-download"></i> ${dlCount.toLocaleString('he-IL')}</span>` : ''}
-            <button type="button" class="bookmark-btn" data-bm-sw="${esc(p.id)}" title="שמור למועדפים" aria-label="שמור תוכנה">
-              <i class="fa-regular fa-bookmark"></i>
-            </button>
-          </div>
-        </div>
-        <div>
-          <h3 style="margin:0.85rem 0 0.35rem; font-family:var(--font-display); font-size:1.1rem; font-weight:800;">${esc(p.title)}</h3>
-          <p style="margin:0; color:var(--text-muted); font-size:0.89rem; line-height:1.55;">${esc(p.subtitle || '')}</p>
-        </div>
-      </div>
-      <div class="sw-card-actions" style="display:flex; gap:0.5rem; margin-top:0.4rem;">
-        <a class="btn-primary" style="flex:1; font-size:0.85rem; padding:0.5rem 0.8rem;" href="./p/${esc(p.id)}.html">
-          <i class="fa-solid fa-circle-info"></i> פרטים ומדריך
-        </a>
-        <a class="btn-secondary" style="font-size:0.85rem; padding:0.5rem 0.8rem;" href="${esc(primaryLink)}" target="_blank" rel="noopener" data-dl-project="${esc(p.id)}">
-          <i class="fa-solid fa-download"></i> הורדה
-        </a>
-      </div>
-    </div>`;
-  })
-  .join('\n');
-
-let html = fs.readFileSync(swHtmlPath, 'utf8');
-
-html = html.replace(
-  /<div id="sw-category-pills" class="pills">[\s\S]*?<\/div>/,
-  () => `<div id="sw-category-pills" class="pills">${pillsHtml}</div>`
-);
-
-html = html.replace(
-  /<div id="software-grid" class="software-grid">[\s\S]*?<\/div>\s*(?=<div id="sw-sentinel")/,
-  () => `<div id="software-grid" class="software-grid">\n${cardsHtml}\n      </div>\n      `
-);
-
-html = html.replace(/קטלוג מלא • \d+ פרויקטים/, `קטלוג מלא • ${projects.length} פרויקטים`);
-
-fs.writeFileSync(swHtmlPath, html, 'utf8');
-console.log(`Pre-rendered ${projects.length} software cards (with data-attributes) into software.html`);
+fs.writeFileSync(path.join(root, 'software.html'), page({
+  title: 'קטלוג תוכנות, תוספים וכלים | לב טוב דיגיטל',
+  desc: `${projects.length} תוכנות למחשב, תוספים לדפדפן, אתרים ואוטומציות שפיתח לב טוב דיגיטל. רובם בחינם, עם הסבר והורדה לכל כלי.`,
+  path: 'software.html', schema: [crumbs([['דף הבית', SITE], ['קטלוג', SITE + 'software.html']])],
+  body: `<div class="band"><div class="w"><nav class="cr" aria-label="מיקום באתר"><a href="index.html">דף הבית</a><span>›</span><span aria-current="page">קטלוג</span></nav><div><h1>קטלוג הכלים</h1><p>${projects.length} תוכנות, תוספים וכלים שבניתי. רובם בחינם.</p></div></div></div><section class="w" style="padding-top:28px">${ad('header')}${catalog(projects, 0, dl.projects)}</section>${ad('sidebar')}${ad('story')}`
+}), 'utf8');
+console.log('נבנו index.html ו-software.html');

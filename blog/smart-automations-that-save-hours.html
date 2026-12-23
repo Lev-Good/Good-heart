@@ -1,155 +1,46 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl" data-theme="light">
+<html lang="he" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <script>
-    (function() {
-      try {
-        var t = localStorage.getItem('theme') || 'light';
-        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
-      } catch (e) {}
-    })();
-  </script>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>5 אוטומציות קטנות שחוסכות לי שעות בכל שבוע — לב טוב דיגיטל</title>
-  <meta name="description" content="מסנכרון קבצים אוטומטי בג'ימייל ודרייב ועד ניטור פרויקטים בגיטהאב — כך הופכים משימות חוזרות לפעולות שקורות לבד." />
-  <meta name="author" content="לב טוב דיגיטל" />
-  <link rel="canonical" href="https://digital.levtov.uk/blog/smart-automations-that-save-hours.html" />
-  <link rel="icon" type="image/png" href="../favicon.png" />
-
-  <meta property="og:type" content="article" />
-  <meta property="og:locale" content="he_IL" />
-  <meta property="og:url" content="https://digital.levtov.uk/blog/smart-automations-that-save-hours.html" />
-  <meta property="og:title" content="5 אוטומציות קטנות שחוסכות לי שעות בכל שבוע" />
-  <meta property="og:description" content="מסנכרון קבצים אוטומטי בג'ימייל ודרייב ועד ניטור פרויקטים בגיטהאב — כך הופכים משימות חוזרות לפעולות שקורות לבד." />
-  <meta property="og:site_name" content="לב טוב דיגיטל" />
-  <meta property="og:image" content="https://digital.levtov.uk/assets/blog/cover-automation.svg" />
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "headline": "5 אוטומציות קטנות שחוסכות לי שעות בכל שבוע",
-    "description": "מסנכרון קבצים אוטומטי בג'ימייל ודרייב ועד ניטור פרויקטים בגיטהאב — כך הופכים משימות חוזרות לפעולות שקורות לבד.",
-    "image": "https://digital.levtov.uk/assets/blog/cover-automation.svg",
-    "datePublished": "2026-12-05T09:15:00Z",
-    "dateModified": "2026-12-05T09:15:00Z",
-    "author": { "@type": "Organization", "name": "לב טוב דיגיטל", "url": "https://digital.levtov.uk/" },
-    "publisher": { "@type": "Organization", "name": "לב טוב דיגיטל", "logo": { "@type": "ImageObject", "url": "https://digital.levtov.uk/assets/logo.png" } },
-    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://digital.levtov.uk/blog/smart-automations-that-save-hours.html" }
-  }
-  </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Heebo:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EPXMHXC2SW"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-EPXMHXC2SW');
-  </script>
-
-  <link rel="stylesheet" href="../src/styles/v3.css?v=5.5.0" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 אוטומציות קטנות שחוסכות לי שעות בכל שבוע | לב טוב דיגיטל</title>
+<meta name="description" content="מסנכרון קבצים אוטומטי בג'ימייל ודרייב ועד ניטור פרויקטים בגיטהאב — כך הופכים משימות חוזרות לפעולות שקורות לבד.">
+<link rel="canonical" href="https://digital.levtov.uk/blog/smart-automations-that-save-hours.html">
+<link rel="icon" type="image/png" href="../favicon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="לב טוב דיגיטל">
+<meta property="og:url" content="https://digital.levtov.uk/blog/smart-automations-that-save-hours.html">
+<meta property="og:title" content="5 אוטומציות קטנות שחוסכות לי שעות בכל שבוע | לב טוב דיגיטל">
+<meta property="og:description" content="מסנכרון קבצים אוטומטי בג'ימייל ודרייב ועד ניטור פרויקטים בגיטהאב — כך הופכים משימות חוזרות לפעולות שקורות לבד.">
+<meta property="og:image" content="https://digital.levtov.uk/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"5 אוטומציות קטנות שחוסכות לי שעות בכל שבוע","description":"מסנכרון קבצים אוטומטי בג'ימייל ודרייב ועד ניטור פרויקטים בגיטהאב — כך הופכים משימות חוזרות לפעולות שקורות לבד.","datePublished":"2026-12-05T09:15:00Z","dateModified":"2026-12-05T09:15:00Z","author":{"@type":"Organization","name":"לב טוב דיגיטל","url":"https://digital.levtov.uk/"},"mainEntityOfPage":"https://digital.levtov.uk/blog/smart-automations-that-save-hours.html"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../src/styles/site.css?v=2">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EPXMHXC2SW"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-EPXMHXC2SW');</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NCWH7BZB"></script>
 </head>
 <body>
-  <header class="site-nav">
-    <div class="nav-inner">
-      <a class="brand" href="../index.html">
-        <img src="../assets/logo-animated.gif" alt="לוגו לב טוב דיגיטל" class="brand-logo-gif" />
-        <span class="brand-text-wrap">
-          <span>לב טוב דיגיטל</span>
-          <span class="brand-sub">בלוג אישי • פיתוח ותוכנות</span>
-        </span>
-      </a>
-      <nav class="nav-links" aria-label="ניווט ראשי">
-        <a class="nav-link active" href="../index.html"><i class="fa-solid fa-pen-nib"></i> בלוג</a>
-        <a class="nav-link" href="../software.html"><i class="fa-solid fa-cubes"></i> תוכנות ופרויקטים</a>
-        <a class="nav-link" href="../about.html"><i class="fa-solid fa-user"></i> אודות</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="page-main">
-    <div class="container">
-      <article class="article-wrap">
-        <div class="post-top-bar">
-          <a href="../index.html" class="btn-secondary"><i class="fa-solid fa-arrow-right"></i> חזרה לכל הפוסטים</a>
-          <div class="post-breadcrumb">
-            <a href="../index.html"><i class="fa-solid fa-house"></i> ראשי</a>
-            <i class="fa-solid fa-angle-left"></i>
-            <span>אוטומציה</span>
-          </div>
-        </div>
-
-        <header class="article-header">
-          <div class="post-meta-row">
-            <span class="category-badge">אוטומציה</span>
-            <span><i class="fa-regular fa-calendar"></i> 5 בדצמבר 2026</span>
-            <span><i class="fa-regular fa-clock"></i> 4 דק׳ קריאה</span>
-          </div>
-          <h1>5 אוטומציות קטנות שחוסכות לי שעות בכל שבוע</h1>
-          <p style="color:var(--text-muted); font-size:1.08rem; margin:0;">מסנכרון קבצים אוטומטי בג'ימייל ודרייב ועד ניטור פרויקטים בגיטהאב — כך הופכים משימות חוזרות לפעולות שקורות לבד.</p>
-        </header>
-
-        <img class="article-cover" src="../assets/blog/cover-automation.svg" alt="5 אוטומציות קטנות שחוסכות לי שעות בכל שבוע" />
-
-        <div class="article-content">
-          
+<header class="top"><div class="w"><a class="br" href="../index.html"><img alt="" width="58" height="46" src="../assets/logo.png">לב טוב דיגיטל</a><nav aria-label="ניווט ראשי"><a href="../index.html#services">שירותים</a><a href="../software.html">קטלוג</a><a href="../index.html#tips">מדריכים והמלצות</a><a href="#contact">יצירת קשר</a></nav></div></header>
+<main>
+<div class="band"><div class="w"><nav class="cr" aria-label="מיקום באתר"><a href="../index.html">דף הבית</a><span>›</span><a href="../index.html#tips">מדריכים והמלצות</a></nav><div><h1>5 אוטומציות קטנות שחוסכות לי שעות בכל שבוע</h1><p>5 בדצמבר 2026</p></div></div></div><section class="w"><article class="art">
       <p>אחת הסיבות שאני אוהב לבנות סקריפטים ותוספי כרום היא התחושה שמשימה מעצבנת שלקחה 10 דקות ביום — פתאום קורה לבד בשנייה אחת.</p>
       <p>את רוב הכלים האלו שיתפתי בחינם בעמוד <a href="../software.html">התוכנות והפרויקטים</a>, כולל סנכרון ג'ימייל לדרייב, מחלץ קבצים חכם, וסקריפטים לניהול יומיומי.</p>
       <p>בפוסטים הבאים אעלה מדריכים מצולמים איך להגדיר כל אחד מהם צעד אחר צעד.</p>
-    
-        </div>
-
-        <div style="margin:2rem 0; padding:1rem; background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius-sm); display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
-          <span>רוצה להשאיר תגובה ציבורית, הודעה פרטית או לייק לפוסט?</span>
-          <a class="btn-primary" href="../post.html?slug=smart-automations-that-save-hours"><i class="fa-solid fa-comments"></i> פתיחת אזור התגובות</a>
-        </div>
-
-        <div style="margin-top:2rem;">
-                <h3 style="margin:0 0 0.75rem; font-family:var(--font-display); font-size:1.15rem;"><i class="fa-solid fa-bookmark" style="color:var(--accent);"></i> פוסטים נוספים</h3>
-                <div class="related-posts-grid">
-      <a class="post-card structural-card" href="./welcome-to-the-new-blog.html">
-        <div class="post-card-body">
-          <div class="post-meta-row">
-            <span class="category-badge">עדכונים</span>
-            <span>10 בדצמבר 2026</span>
-          </div>
-          <h3>ברוכים הבאים לבית החדש של &quot;לב טוב דיגיטל&quot; — בלוג, מחשבות וטכנולוגיה</h3>
-          <p>אחרי עשרות תוכנות, תוספים וכלים שבניתי בשנים האחרונות, החלטתי להפוך את האתר לבית אישי שבו אשתף בתהליכי הפיתוח, תובנות, מדריכים ועדכונים שוטפים.</p>
-        </div>
-      </a>
-      <a class="post-card structural-card" href="./building-clean-ai-tools.html">
-        <div class="post-card-body">
-          <div class="post-meta-row">
-            <span class="category-badge">טכנולוגיה ו-AI</span>
-            <span>8 בדצמבר 2026</span>
-          </div>
-          <h3>איך בונים כלי AI מדויקים ונקיים לציבור התורני?</h3>
-          <p>מחשבות ותובנות מהפיתוח של מגיה תורני AI והחברותא — איך משלבים בינה מלאכותית מודרנית בלי לאבד דיוק, אחריות ויראת שמיים.</p>
-        </div>
-      </a></div>
-              </div>
-      </article>
-    </div>
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-bottom">
-      <div class="container footer-inner">
-        <div>© 2026 לב טוב דיגיטל — מערכות טכנולוגיות עם נשמה</div>
-        <div class="footer-links">
-          <a href="../index.html">בלוג</a>
-          <a href="../software.html">תוכנות ופרויקטים</a>
-          <a href="../about.html">אודות</a>
-          <a href="../privacy.html">מדיניות פרטיות</a>
-        </div>
-      </div>
-    </div>
-  </footer>
+    </article></section>
+</main>
+<footer id="contact"><div class="w"><h2>ספר לי מה אתה צריך</h2><p>מספיקות שתי שורות. אחזור אליך עם הצעת מחיר.</p><div class="ctc"><form id="cf"><label for="cn">השם שלך</label><input id="cn" autocomplete="name" required><label for="ce">מייל לתשובה</label><input id="ce" type="email" dir="ltr" autocomplete="email" required><label for="cm">מה אתה צריך?</label><textarea id="cm" rows="4" required></textarea><button class="btn" type="submit">שליחת ההודעה</button><p id="cs" role="status"></p></form>
+<div><p>מעדיף מייל רגיל?</p><a class="ml" href="mailto:mytovmail@gmail.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8">mytovmail@gmail.com</a><button class="btn gh" id="cp" type="button">העתקת הכתובת</button></div></div>
+<div class="end"><span>לב טוב דיגיטל, 2026</span><a href="../about.html">אודות</a><a href="../privacy.html">מדיניות פרטיות</a><a href="https://mitmachim.top/user/%D7%9C%D7%91-%D7%98%D7%95%D7%91" rel="noopener">מתמחים טופ</a><a href="https://www.prog.co.il/members/%D7%9C%D7%91-%D7%98%D7%95%D7%91-%D7%93%D7%99%D7%92%D7%99%D7%98%D7%9C.163749/" rel="noopener">פרוג</a><a href="https://tora-forum.co.il/members/%D7%9C%D7%91-%D7%98%D7%95%D7%91-%D7%93%D7%99%D7%92%D7%99%D7%98%D7%9C.22183/" rel="noopener">פורום לתורה</a></div></div></footer>
+<script>addEventListener('load',()=>setTimeout(()=>document.querySelectorAll('.ad').forEach(a=>{if(!a.querySelector('img,iframe,video'))a.hidden=true}),6000))</script>
+<script>{const $=i=>document.getElementById(i),cp=$('cp'),cs=$('cs'),cf=$('cf');cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('mytovmail@gmail.com');cp.textContent='הכתובת הועתקה'}catch{cp.textContent='לא הועתק, אפשר לסמן ידנית'}});
+const key='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpvaGh0ZGlub21zbnBqb2x4bW13Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MDA1MDcsImV4cCI6MjExMjQ3NjUwN30.BdUuewZOa16BAXTQCumgvPN-5XUeSD3b4eCmX0koKco',send=(p,b,h)=>fetch('https://johhtdinomsnpjolxmmw.supabase.co/'+p,{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json',...h},body:JSON.stringify(b)});
+cf.addEventListener('submit',async e=>{e.preventDefault();const b=cf.querySelector('button'),n=$('cn').value.trim(),m=$('ce').value.trim(),c=$('cm').value.trim();b.disabled=true;cs.textContent='שולח...';
+const r=await Promise.allSettled([send('rest/v1/comments',{post_slug:'__contact__',author_name:n,author_email:m,content:c,is_private:true,is_author_reply:false,approved:true},{Prefer:'return=minimal'}).then(x=>x.ok),send('functions/v1/notify-private-comment',{postSlug:'__contact__',authorName:n,authorEmail:m,content:c}).then(async x=>x.ok&&(await x.json()).sent===true)]);
+b.disabled=false;if(r.some(x=>x.value===true)){cf.reset();cs.textContent='ההודעה נשלחה. אחזור אליך במייל.'}else cs.textContent='ההודעה לא נשלחה. אפשר לשלוח אותה במייל ל־mytovmail@gmail.com'})}</script>
 </body>
 </html>

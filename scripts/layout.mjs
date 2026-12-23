@@ -1,0 +1,75 @@
+/** מעטפת אחת לכל דפי האתר: ראש הדף, תפריט ותחתית. */
+import { SITE_CONFIG } from '../src/js/supabase.js';
+export const SITE = 'https://digital.levtov.uk/';
+export const EMAIL = 'mytovmail@gmail.com';
+export const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const mail = (subject) => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`;
+export const KIND = { desktop: 'תוכנות למחשב', ext: 'תוספים', web: 'אתרים וכלים', auto: 'אוטומציות', channels: 'ערוצים', paid: 'בתשלום' };
+export const priceOf = (p) => p.price || (p.category === 'paid' ? 'בתשלום' : 'חינם');
+/** פרסומת EasyClick. slot: header / sidebar / story */
+export const ad = (slot) => `<div class="ad" aria-label="פרסומת"><span>פרסום</span><script defer src="https://easy-click.online/wp-content/plugins/easy-click/ads.js?ref=153&slot=${slot}"></script></div>`;
+/** תיאור קצר לגוגל, נחתך בסוף מילה */
+export const short = (s, n = 155) => { s = String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); return s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, '') + '…'; };
+
+export function page({ title, desc, path, base = '', canonical, schema = [], icons = false, type = 'website', body }) {
+  const url = canonical || SITE + path;
+  return `<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${url}">
+<link rel="icon" type="image/png" href="${base}favicon.png">
+<meta property="og:type" content="${type}">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="לב טוב דיגיטל">
+<meta property="og:url" content="${url}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:image" content="${SITE}assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+${schema.map((s) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...s }).replace(/</g, '\\u003c')}</script>`).join('\n')}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+${icons ? '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">\n' : ''}<link rel="stylesheet" href="${base}src/styles/site.css?v=2">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EPXMHXC2SW"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-EPXMHXC2SW');</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NCWH7BZB"></script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="br" href="${base}index.html"><img alt="" width="58" height="46" src="${base}assets/logo.png">לב טוב דיגיטל</a><nav aria-label="ניווט ראשי"><a href="${base}index.html#services">שירותים</a><a href="${base}software.html">קטלוג</a><a href="${base}index.html#tips">מדריכים והמלצות</a><a href="#contact">יצירת קשר</a></nav></div></header>
+<main>
+${body}
+</main>
+<footer id="contact"><div class="w"><h2>ספר לי מה אתה צריך</h2><p>מספיקות שתי שורות. אחזור אליך עם הצעת מחיר.</p><div class="ctc"><form id="cf"><label for="cn">השם שלך</label><input id="cn" autocomplete="name" required><label for="ce">מייל לתשובה</label><input id="ce" type="email" dir="ltr" autocomplete="email" required><label for="cm">מה אתה צריך?</label><textarea id="cm" rows="4" required></textarea><button class="btn" type="submit">שליחת ההודעה</button><p id="cs" role="status"></p></form>
+<div><p>מעדיף מייל רגיל?</p><a class="ml" href="${mail('פנייה מהאתר')}">${EMAIL}</a><button class="btn gh" id="cp" type="button">העתקת הכתובת</button></div></div>
+<div class="end"><span>לב טוב דיגיטל, 2026</span><a href="${base}about.html">אודות</a><a href="${base}privacy.html">מדיניות פרטיות</a><a href="https://mitmachim.top/user/%D7%9C%D7%91-%D7%98%D7%95%D7%91" rel="noopener">מתמחים טופ</a><a href="https://www.prog.co.il/members/%D7%9C%D7%91-%D7%98%D7%95%D7%91-%D7%93%D7%99%D7%92%D7%99%D7%98%D7%9C.163749/" rel="noopener">פרוג</a><a href="https://tora-forum.co.il/members/%D7%9C%D7%91-%D7%98%D7%95%D7%91-%D7%93%D7%99%D7%92%D7%99%D7%98%D7%9C.22183/" rel="noopener">פורום לתורה</a></div></div></footer>
+<script>addEventListener('load',()=>setTimeout(()=>document.querySelectorAll('.ad').forEach(a=>{if(!a.querySelector('img,iframe,video'))a.hidden=true}),6000))</script>
+<script>{const $=i=>document.getElementById(i),cp=$('cp'),cs=$('cs'),cf=$('cf');cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('${EMAIL}');cp.textContent='הכתובת הועתקה'}catch{cp.textContent='לא הועתק, אפשר לסמן ידנית'}});
+const key='${SITE_CONFIG.supabaseAnonKey}',send=(p,b,h)=>fetch('${SITE_CONFIG.supabaseUrl}/'+p,{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json',...h},body:JSON.stringify(b)});
+cf.addEventListener('submit',async e=>{e.preventDefault();const b=cf.querySelector('button'),n=$('cn').value.trim(),m=$('ce').value.trim(),c=$('cm').value.trim();b.disabled=true;cs.textContent='שולח...';
+const r=await Promise.allSettled([send('rest/v1/comments',{post_slug:'__contact__',author_name:n,author_email:m,content:c,is_private:true,is_author_reply:false,approved:true},{Prefer:'return=minimal'}).then(x=>x.ok),send('functions/v1/notify-private-comment',{postSlug:'__contact__',authorName:n,authorEmail:m,content:c}).then(async x=>x.ok&&(await x.json()).sent===true)]);
+b.disabled=false;if(r.some(x=>x.value===true)){cf.reset();cs.textContent='ההודעה נשלחה. אחזור אליך במייל.'}else cs.textContent='ההודעה לא נשלחה. אפשר לשלוח אותה במייל ל־${EMAIL}'})}</script>
+</body>
+</html>
+`;
+}
+
+const TOP = ['work-clock', 'between-times', 'torah-ai', 'daily-tasks', 'shitufa', 'mishnat-yosef', 'goodmusic', 'transcriber', 'email-designer', 'drive', 'auto-watermark', 'personal-kiosk'];
+const rank = (p) => (TOP.indexOf(p.id) + 1 || 99);
+/** רשימת הכלים עם חיפוש וסינון. limit = כמה להציג בהתחלה */
+export function catalog(projects, limit, downloads) {
+  const list = [...projects].sort((a, b) => rank(a) - rank(b));
+  return `<div class="fl"><input id="q" type="search" placeholder="חיפוש בקטלוג" aria-label="חיפוש בקטלוג"><button type="button" aria-pressed="true" data-f="all">הכול</button>${Object.entries(KIND).map(([k, v]) => `<button type="button" aria-pressed="false" data-f="${k}">${v}</button>`).join('')}${downloads ? '<select id="so" aria-label="מיון"><option value="">מיון: מומלצים</option><option value="d">הכי מורדים</option><option value="a">לפי א־ב</option></select>' : ''}</div>
+<div class="ct">${list.map((p) => item(p, 'p/', downloads?.[p.id])).join('\n')}</div>
+<p id="none" hidden>לא נמצא כלי כזה. אפשר לנסות מילה אחרת, או לבקש ממני לבנות אותו.</p>
+<button class="btn" id="more" type="button" hidden></button>
+<script>{const its=[...document.querySelectorAll('.ct .it')],q=document.getElementById('q'),more=document.getElementById('more'),none=document.getElementById('none'),bs=[...document.querySelectorAll('[data-f]')];let f='all',lim=${limit || 999};
+const draw=()=>{const s=q.value.trim().toLowerCase(),m=its.filter(a=>(f==='all'||a.dataset.c===f)&&a.textContent.toLowerCase().includes(s)),n=s||f!=='all'?999:lim;its.forEach(a=>a.hidden=true);m.slice(0,n).forEach(a=>a.hidden=false);more.hidden=m.length<=n;more.textContent='להצגת כל '+m.length+' הכלים';none.hidden=m.length>0};
+bs.forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));q.addEventListener('input',draw);more.addEventListener('click',()=>{lim=999;draw()});const so=document.getElementById('so'),base=[...its],ct=document.querySelector('.ct');so?.addEventListener('change',()=>{const v=so.value;its.splice(0,its.length,...base);if(v==='d')its.sort((a,b)=>(b.dataset.d||0)-(a.dataset.d||0));if(v==='a')its.sort((a,b)=>a.firstChild.textContent.localeCompare(b.firstChild.textContent,'he'));ct.append(...its);draw()});draw()}</script>`;
+}
+export const item = (p, dir = 'p/', n = 0) => `<a class="it"${n ? ` data-d="${n}"` : ''} data-c="${p.category}" href="${dir}${p.id}.html"><b>${esc(p.title)}</b><span>${esc(p.subtitle)}${n ? `, ${Number(n).toLocaleString('he-IL')} הורדות` : ''}</span><i${priceOf(p) === 'חינם' ? '' : ' class="pay"'}>${esc(priceOf(p))}</i></a>`;
+export const crumbs = (list) => ({ '@type': 'BreadcrumbList', itemListElement: list.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url })) });

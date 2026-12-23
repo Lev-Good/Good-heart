@@ -1,107 +1,48 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>מדיניות פרטיות — לב טוב דיגיטל</title>
-  <meta name="description" content="מדיניות הפרטיות של לב טוב דיגיטל — איזה מידע האתר שומר, למה, ומה הזכויות שלכם." />
-  <link rel="icon" type="image/png" href="favicon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=Heebo:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="./src/styles/main.css?v=2.4.0" />
-  <script>
-    const t = localStorage.getItem('theme');
-    if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
-  </script>
-  <!-- Google tag (gtag.js) / Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EPXMHXC2SW"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-EPXMHXC2SW');
-  </script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NCWH7BZB"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מדיניות פרטיות | לב טוב דיגיטל</title>
+<meta name="description" content="מדיניות הפרטיות של אתר לב טוב דיגיטל.">
+<link rel="canonical" href="https://digital.levtov.uk/privacy.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="לב טוב דיגיטל">
+<meta property="og:url" content="https://digital.levtov.uk/privacy.html">
+<meta property="og:title" content="מדיניות פרטיות | לב טוב דיגיטל">
+<meta property="og:description" content="מדיניות הפרטיות של אתר לב טוב דיגיטל.">
+<meta property="og:image" content="https://digital.levtov.uk/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"דף הבית","item":"https://digital.levtov.uk/"},{"@type":"ListItem","position":2,"name":"מדיניות פרטיות","item":"https://digital.levtov.uk/privacy.html"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/styles/site.css?v=2">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EPXMHXC2SW"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-EPXMHXC2SW');</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NCWH7BZB"></script>
 </head>
-<body class="privacy-page">
-  <div class="ambient" aria-hidden="true">
-    <div class="glow glow-indigo"></div>
-    <div class="glow glow-gold"></div>
-  </div>
-  <div class="privacy-wrap">
-    <div class="privacy-nav">
-      <a class="logo" href="index.html">
-        <img src="assets/logo.png" alt="" class="logo-img" aria-hidden="true" />
-        <span>לב טוב דיגיטל</span>
-      </a>
-      <a href="index.html">← חזרה לאתר</a>
-    </div>
-
-    <div class="privacy-card">
-      <h1>מדיניות פרטיות</h1>
-      <p class="updated">עודכן לאחרונה: ספטמבר 2026</p>
-
-      <p>
-        ברוכים הבאים לאתר "לב טוב דיגיטל" (<code>digital.levtov.uk</code>).
-        האתר הוא פורטפוליו אישי המציג פרויקטים טכנולוגיים, וכולל ספירת לייקים ("אהבתי")
-        וצפיות לכל פרויקט. במדיניות זו נסביר בכנות ובשקיפות איזה מידע נשמר, למה, ואיך תוכלו לשלוט בו.
-      </p>
-
-      <h2>1. אין עוגיות (Cookies) — מה נשמר על המכשיר שלכם</h2>
-      <p>
-        האתר אינו משתמש בעוגיות פרסום או בעוקבים של צד שלישי. כדי שהספירות וההעדפות יעבדו,
-        הדפדפן שלכם שומר על המכשיר שלכם (ב-<code>localStorage</code> ו-<code>sessionStorage</code>):
-      </p>
-      <ul>
-        <li><code>levtov_visitor_id</code> — מזהה מבקר אקראי וחסר שם, שנוצר אוטומטית ונועד לספור כל מבקר פעם אחת בלבד.</li>
-        <li><code>levtov_liked_projects</code> — רשימת הפרויקטים שלחצתם עליהם "אהבתי".</li>
-        <li><code>levtov_viewed_session</code> — פרויקטים שנצפו בסשן הגלישה הנוכחי (מונע ספירת צפיות כפולה).</li>
-        <li><code>theme</code> — העדפת מצב התצוגה (כהה/בהיר).</li>
-        <li><code>levtov_consent</code> — בחירתכם לגבי הודעה זו (הסכמה / השבתה).</li>
-      </ul>
-      <p>כל הנתונים הללו נשמרים במכשיר שלכם וניתנים למחיקה בכל עת דרך ניקוי נתוני האתר בהגדרות הדפדפן.</p>
-
-      <h2>2. מה נשמר בשרת?</h2>
-      <p>
-        נתוני הספירה (לייקים וצפיות) נשמרים <strong>בשרת</strong> — בגיליון Google Sheets
-        שבבעלות בעל האתר, דרך שירות Google Apps Script. כשאתם לוחצים "אהבתי" או צופים בפרויקט,
-        נשלח לשרת מזהה המבקר האקראי + מזהה הפרויקט + התאריך, והם נשמרים בגיליון.
-        הנתונים משמשים אך ורק להצגת ספירת לייקים וצפיות באתר, אינם מזוהים בשמכם,
-        אינם משויכים לחשבון הגוגל שלכם, ואינם משותפים עם אף גורם מסחרי.
-      </p>
-
-      <h2>3. טופס יצירת הקשר</h2>
-      <p>
-        בעת שליחת טופס הקשר, השם, כתובת המייל ותוכן ההודעה מועברים לשירות
-        <code>Formspree</code> (מעבד טפסים חיצוני) ומגיעים לתיבת המייל של בעל האתר.
-        הנתונים משמשים אך ורק לטיפול בפנייתכם ואינם נמכרים או משותפים למטרות שיווק.
-      </p>
-
-      <h2>4. בסיס משפטי</h2>
-      <p>
-        העיבוד מתבצע בהתאם ל<a href="https://www.gov.il/he/departments/legalInfo/privacy_protection_law" target="_blank" rel="noopener">חוק הגנת הפרטיות, תשמ"א-1981</a>
-        ולתקנות אבטחת המידע (תשע"ז-2017), על בסיס אינטרס לגיטימי של הפעלת האתר והסכמתכם.
-        למבקרים הנמצאים באיחוד האירופי, העיבוד מתבצע גם בהתאם לתקנת הגנת המידע הכללית (GDPR).
-      </p>
-
-      <h2>5. הזכויות שלכם</h2>
-      <ul>
-        <li>מחיקת כל הנתונים המקומיים — ע"י ניקוי נתוני האתר (localStorage) בדפדפן.</li>
-        <li>השבתת הספירה לחלוטין — ע"י בחירה ב"לא, השבת ספירה" בהודעת הפרטיות.</li>
-        <li>בקשה לעיון, תיקון או מחיקה של מידע שנשמר אצל בעל האתר — בפנייה במייל (ראו מטה).</li>
-      </ul>
-
-      <h2>6. יצירת קשר</h2>
-      <p>
-        לשאלות, בקשות או כל עניין הקשור לפרטיות: <a href="mailto:mytovmail@gmail.com">mytovmail@gmail.com</a>.
-      </p>
-    </div>
-  </div>
-
-  <footer class="site-footer">
-    <p>לב טוב דיגיטל — יוצרים פתרונות מהלב &nbsp;|&nbsp; <span>תשפ"ו</span></p>
-  </footer>
+<body>
+<header class="top"><div class="w"><a class="br" href="index.html"><img alt="" width="58" height="46" src="assets/logo.png">לב טוב דיגיטל</a><nav aria-label="ניווט ראשי"><a href="index.html#services">שירותים</a><a href="software.html">קטלוג</a><a href="index.html#tips">מדריכים והמלצות</a><a href="#contact">יצירת קשר</a></nav></div></header>
+<main>
+<div class="band"><div class="w"><nav class="cr" aria-label="מיקום באתר"><a href="index.html">דף הבית</a><span>›</span><span aria-current="page">מדיניות פרטיות</span></nav><div><h1>מדיניות פרטיות</h1></div></div></div><section class="w"><div class="art"><p>עודכן לאחרונה: דצמבר 2026</p>
+<p>כאן כתוב איזה מידע נאסף באתר digital.levtov.uk, למה, ומה אפשר לעשות לגביו.</p>
+<h2>סטטיסטיקה</h2><p>האתר משתמש ב־Google Analytics וב־Google Tag Manager, שירותים של גוגל שמשתמשים בעוגיות (Cookies). הם אוספים נתונים כמו הדפים שנצפו, סוג הדפדפן והמכשיר ואזור משוער. הנתונים עוזרים להבין במה משתמשים באתר.</p>
+<h2>פרסומות</h2><p>בחלק מהדפים מוצגות פרסומות של EasyClick. כשהפרסומת נטענת, הדפדפן פונה לשרתים של EasyClick, והם יכולים לקבל פרטים טכניים כמו כתובת IP ולספור צפיות והקלקות.</p>
+<h2>טופס יצירת קשר</h2><p>השם, כתובת המייל ותוכן ההודעה נשמרים בשירות Supabase, ועשויים להישלח אליי גם במייל דרך שירות Resend. הם משמשים רק לטיפול בפנייה, ואינם נמכרים.</p>
+<h2>שירותים נוספים</h2><p>הגופנים נטענים מ־Google Fonts והסמלים מ־cdnjs, ולכן הדפדפן פונה גם לשרתים שלהם. לכלים ולאתרים שמקושרים מכאן יש כללי פרטיות משלהם.</p>
+<h2>מה אפשר לעשות</h2><ul><li>למחוק או לחסום עוגיות בהגדרות הדפדפן.</li><li>לבקש לראות, לתקן או למחוק פנייה ששלחתם, במייל <a href="mailto:mytovmail@gmail.com">mytovmail@gmail.com</a>.</li></ul></div></section>
+</main>
+<footer id="contact"><div class="w"><h2>ספר לי מה אתה צריך</h2><p>מספיקות שתי שורות. אחזור אליך עם הצעת מחיר.</p><div class="ctc"><form id="cf"><label for="cn">השם שלך</label><input id="cn" autocomplete="name" required><label for="ce">מייל לתשובה</label><input id="ce" type="email" dir="ltr" autocomplete="email" required><label for="cm">מה אתה צריך?</label><textarea id="cm" rows="4" required></textarea><button class="btn" type="submit">שליחת ההודעה</button><p id="cs" role="status"></p></form>
+<div><p>מעדיף מייל רגיל?</p><a class="ml" href="mailto:mytovmail@gmail.com?subject=%D7%A4%D7%A0%D7%99%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8">mytovmail@gmail.com</a><button class="btn gh" id="cp" type="button">העתקת הכתובת</button></div></div>
+<div class="end"><span>לב טוב דיגיטל, 2026</span><a href="about.html">אודות</a><a href="privacy.html">מדיניות פרטיות</a><a href="https://mitmachim.top/user/%D7%9C%D7%91-%D7%98%D7%95%D7%91" rel="noopener">מתמחים טופ</a><a href="https://www.prog.co.il/members/%D7%9C%D7%91-%D7%98%D7%95%D7%91-%D7%93%D7%99%D7%92%D7%99%D7%98%D7%9C.163749/" rel="noopener">פרוג</a><a href="https://tora-forum.co.il/members/%D7%9C%D7%91-%D7%98%D7%95%D7%91-%D7%93%D7%99%D7%92%D7%99%D7%98%D7%9C.22183/" rel="noopener">פורום לתורה</a></div></div></footer>
+<script>addEventListener('load',()=>setTimeout(()=>document.querySelectorAll('.ad').forEach(a=>{if(!a.querySelector('img,iframe,video'))a.hidden=true}),6000))</script>
+<script>{const $=i=>document.getElementById(i),cp=$('cp'),cs=$('cs'),cf=$('cf');cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('mytovmail@gmail.com');cp.textContent='הכתובת הועתקה'}catch{cp.textContent='לא הועתק, אפשר לסמן ידנית'}});
+const key='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpvaGh0ZGlub21zbnBqb2x4bW13Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MDA1MDcsImV4cCI6MjExMjQ3NjUwN30.BdUuewZOa16BAXTQCumgvPN-5XUeSD3b4eCmX0koKco',send=(p,b,h)=>fetch('https://johhtdinomsnpjolxmmw.supabase.co/'+p,{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json',...h},body:JSON.stringify(b)});
+cf.addEventListener('submit',async e=>{e.preventDefault();const b=cf.querySelector('button'),n=$('cn').value.trim(),m=$('ce').value.trim(),c=$('cm').value.trim();b.disabled=true;cs.textContent='שולח...';
+const r=await Promise.allSettled([send('rest/v1/comments',{post_slug:'__contact__',author_name:n,author_email:m,content:c,is_private:true,is_author_reply:false,approved:true},{Prefer:'return=minimal'}).then(x=>x.ok),send('functions/v1/notify-private-comment',{postSlug:'__contact__',authorName:n,authorEmail:m,content:c}).then(async x=>x.ok&&(await x.json()).sent===true)]);
+b.disabled=false;if(r.some(x=>x.value===true)){cf.reset();cs.textContent='ההודעה נשלחה. אחזור אליך במייל.'}else cs.textContent='ההודעה לא נשלחה. אפשר לשלוח אותה במייל ל־mytovmail@gmail.com'})}</script>
 </body>
 </html>
