@@ -1,5 +1,6 @@
 /** מעטפת אחת לכל דפי האתר: ראש הדף, תפריט ותחתית. */
 import { SITE_CONFIG } from '../src/js/supabase.js';
+import { installs } from '../src/data/installs.js';
 export const SITE = 'https://digital.levtov.uk/';
 export const EMAIL = 'mytovmail@gmail.com';
 export const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -34,7 +35,7 @@ ${schema.map((s) => `<script type="application/ld+json">${JSON.stringify({ '@con
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
-${icons ? '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">\n' : ''}<link rel="stylesheet" href="${base}src/styles/site.css?v=4">
+${icons ? '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">\n' : ''}<link rel="stylesheet" href="${base}src/styles/site.css?v=5">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EPXMHXC2SW"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-EPXMHXC2SW');</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NCWH7BZB"></script>
@@ -64,7 +65,7 @@ const rank = (p) => (TOP.indexOf(p.id) + 1 || 99);
 /** רשימת הכלים עם חיפוש וסינון. limit = כמה להציג בהתחלה */
 export function catalog(projects, limit, downloads) {
   const list = [...projects].sort((a, b) => rank(a) - rank(b));
-  return `<div class="fl"><input id="q" type="search" placeholder="חיפוש בקטלוג" aria-label="חיפוש בקטלוג"><button type="button" aria-pressed="true" data-f="all">הכול</button>${Object.entries(KIND).map(([k, v]) => `<button type="button" aria-pressed="false" data-f="${k}">${v}</button>`).join('')}${downloads ? '<select id="so" aria-label="מיון"><option value="">מיון: מומלצים</option><option value="d">הכי מורדים</option><option value="a">לפי א־ב</option></select>' : ''}</div>
+  return `<div class="fl"><input id="q" type="search" placeholder="חיפוש בקטלוג" aria-label="חיפוש בקטלוג"><button type="button" aria-pressed="true" data-f="all">הכול</button>${Object.entries(KIND).map(([k, v]) => `<button type="button" aria-pressed="false" data-f="${k}">${v}</button>`).join('')}${downloads ? '<select id="so" aria-label="מיון"><option value="">מיון: מומלצים</option><option value="d">הכי פופולריים</option><option value="a">לפי א־ב</option></select>' : ''}</div>
 <div class="ct">${list.map((p) => item(p, 'p/', downloads?.[p.id])).join('\n')}</div>
 <p id="none" hidden>לא נמצא כלי כזה. אפשר לנסות מילה אחרת, או לבקש ממני לבנות אותו.</p>
 <button class="btn" id="more" type="button" hidden></button>
@@ -72,5 +73,5 @@ export function catalog(projects, limit, downloads) {
 const draw=()=>{const s=q.value.trim().toLowerCase(),m=its.filter(a=>(f==='all'||a.dataset.c===f)&&a.textContent.toLowerCase().includes(s)),n=s||f!=='all'?999:lim;its.forEach(a=>a.hidden=true);m.slice(0,n).forEach(a=>a.hidden=false);more.hidden=m.length<=n;more.textContent='להצגת כל '+m.length+' הכלים';none.hidden=m.length>0};
 bs.forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));q.addEventListener('input',draw);more.addEventListener('click',()=>{lim=999;draw()});const so=document.getElementById('so'),base=[...its],ct=document.querySelector('.ct');so?.addEventListener('change',()=>{const v=so.value;its.splice(0,its.length,...base);if(v==='d')its.sort((a,b)=>(b.dataset.d||0)-(a.dataset.d||0));if(v==='a')its.sort((a,b)=>a.firstChild.textContent.localeCompare(b.firstChild.textContent,'he'));ct.append(...its);draw()});draw()}</script>`;
 }
-export const item = (p, dir = 'p/', n = 0) => `<a class="it"${n ? ` data-d="${n}"` : ''} data-c="${p.category}" href="${dir}${p.id}.html"><b>${esc(p.title)}</b><span>${esc(p.subtitle)}${n ? `, ${Number(n).toLocaleString('he-IL')} הורדות` : ''}</span><i${priceOf(p) === 'חינם' ? '' : ' class="pay"'}>${esc(priceOf(p))}</i></a>`;
+export const item = (p, dir = 'p/', n = 0) => `<a class="it"${installs[p.id] || n ? ` data-d="${installs[p.id] || n}"` : ''} data-c="${p.category}" href="${dir}${p.id}.html"><b>${esc(p.title)}</b><span>${esc(p.subtitle)}${installs[p.id] ? `, ${installs[p.id].toLocaleString('he-IL')} התקנות` : n ? `, ${Number(n).toLocaleString('he-IL')} הורדות` : ''}</span><i${priceOf(p) === 'חינם' ? '' : ' class="pay"'}>${esc(priceOf(p))}</i></a>`;
 export const crumbs = (list) => ({ '@type': 'BreadcrumbList', itemListElement: list.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url })) });

@@ -3,6 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { projects } from '../src/data/projects.js';
+import { installs } from '../src/data/installs.js';
 import { SITE, KIND, esc, mail, priceOf, short, page, item, crumbs, ad } from './layout.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -37,7 +38,7 @@ for (const p of projects) {
   const amount = price === 'חינם' ? '0' : (price.match(/\d+/) || [])[0];
   const same = projects.filter((o) => o.id !== p.id && o.category === p.category), at = projects.filter((o) => o.category === p.category).indexOf(p);
   const related = [...same.slice(at), ...same.slice(0, at), ...projects.filter((o) => o.category !== p.category)].slice(0, 3);
-  const facts = [['מחיר', price], p.category !== 'paid' && ['סוג', kind], PLATFORM[p.category] && ['עובד על', PLATFORM[p.category]], ver && ['גרסה', ver], n > 0 && ['הורדות', Number(n).toLocaleString('he-IL')]].filter(Boolean);
+  const facts = [['מחיר', price], p.category !== 'paid' && ['סוג', kind], PLATFORM[p.category] && ['עובד על', PLATFORM[p.category]], ver && ['גרסה', ver], installs[p.id] && ['התקנות בכרום', installs[p.id].toLocaleString('he-IL')], n > 0 && ['הורדות', Number(n).toLocaleString('he-IL')]].filter(Boolean);
   const body = `<div class="band"><div class="w"><nav class="cr" aria-label="מיקום באתר"><a href="../index.html">דף הבית</a><span>›</span><a href="../software.html">קטלוג</a><span>›</span><span aria-current="page">${esc(p.title)}</span></nav>
 <div><h1>${esc(p.title)}</h1><p>${esc(p.subtitle)}</p><div class="cta">${links(p)}</div></div><div class="ic" aria-hidden="true"><i class="${esc(p.icon)}"></i></div></div></div>
 <div class="w two"><div>${p.alert?.text ? `<div class="nt">${p.alert.text}</div>` : ''}${p.image ? `<img class="shot" src="../${p.image}" alt="צילום מסך של ${esc(p.title)}" width="1600" height="1040">` : ''}<h2>מה זה עושה</h2><p>${esc(p.description)}</p>${p.guide ? `<h2>איך משתמשים</h2><div class="gd">${p.guide}</div>` : ''}${p.extra || ''}<h2>יש שאלה או תקלה?</h2><p>אפשר לכתוב לי ואעזור: <a style="color:var(--link)" href="${mail('שאלה על ' + p.title)}">mytovmail@gmail.com</a></p></div>
