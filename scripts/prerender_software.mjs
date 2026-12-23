@@ -26,9 +26,8 @@ ${heroSvg}</div></div>
 <div class="pr"><div class="w"><div><h2>כבר הורידו ממני ${num(dl.totalDownloads)} פעמים</h2><p>אלה ארבע התוכנות שהורידו הכי הרבה.</p></div><div class="bars">${best.map((p) => `<a href="p/${p.id}.html"><span>${esc(p.title.replace(' - החברותא', ''))}</span><em style="--w:${(dl.projects[p.id] / max * 100).toFixed(1)}%"></em><b>${num(dl.projects[p.id])}</b></a>`).join('')}</div></div></div>
 ${ad('header')}
 <section class="w" id="catalog"><h2>קטלוג הכלים</h2><p class="sub">${projects.length} תוכנות, תוספים וכלים. רובם בחינם.</p>${catalog(projects, 12)}</section>
-${ad('sidebar')}
 <div class="tips"><section class="w" id="tips"><h2>מדריכים והמלצות</h2><p class="sub">דברים קצרים ששווה להכיר.</p><div class="tp">${tips.map((t) => `<a href="${esc(t.url)}"><small>${esc(t.kind)}</small><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p></a>`).join('')}</div></section></div>
-${ad('story')}`;
+<div class="ads">${ad('sidebar')}${ad('story')}</div>`;
 fs.writeFileSync(path.join(root, 'index.html'), page({
   title: 'בניית אתרים, תוכנות ואוטומציות | לב טוב דיגיטל',
   desc: `בניית אתרים, תוכנות למחשב, אוטומציות ותוספי כרום לציבור החרדי, במחיר נוח ובהתאמה לסינון. בנוסף, קטלוג של ${projects.length} כלים, רובם בחינם.`,
@@ -40,6 +39,6 @@ fs.writeFileSync(path.join(root, 'software.html'), page({
   title: 'קטלוג תוכנות, תוספים וכלים | לב טוב דיגיטל',
   desc: `${projects.length} תוכנות למחשב, תוספים לדפדפן, אתרים ואוטומציות שפיתח לב טוב דיגיטל. רובם בחינם, עם הסבר והורדה לכל כלי.`,
   path: 'software.html', schema: [crumbs([['דף הבית', SITE], ['קטלוג', SITE + 'software.html']])],
-  body: `<div class="band"><div class="w"><nav class="cr" aria-label="מיקום באתר"><a href="index.html">דף הבית</a><span>›</span><span aria-current="page">קטלוג</span></nav><div><h1>קטלוג הכלים</h1><p>${projects.length} תוכנות, תוספים וכלים שבניתי. רובם בחינם.</p></div></div></div><section class="w" style="padding-top:28px">${ad('header')}${catalog(projects, 0, dl.projects)}</section>${ad('sidebar')}${ad('story')}`
+  body: `<div class="band"><div class="w"><nav class="cr" aria-label="מיקום באתר"><a href="index.html">דף הבית</a><span>›</span><span aria-current="page">קטלוג</span></nav><div><h1>קטלוג הכלים</h1><p>${projects.length} תוכנות, תוספים וכלים שבניתי. רובם בחינם.</p></div></div></div><section class="w" style="padding-top:28px">${ad('header')}${catalog(projects, 0, dl.projects)}</section><div class="ads">${ad('sidebar')}${ad('story')}</div>`
 }), 'utf8');
 console.log('נבנו index.html ו-software.html');

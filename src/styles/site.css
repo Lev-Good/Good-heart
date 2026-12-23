@@ -34,3 +34,5 @@ dl{margin:0;align-self:start;border-top:3px solid var(--ink)}dl div{display:flex
 .ctc{display:grid;grid-template-columns:1.2fr .8fr;gap:36px 64px;align-items:start}.ctc form{display:grid;gap:6px}.ctc label{font-weight:600}.ctc input,.ctc textarea{width:100%;min-height:48px;padding:11px 14px;border:0;border-radius:10px;background:#fff;color:#10213f;font:17px/1.5 Assistant,sans-serif;margin-bottom:8px;resize:vertical}.ctc .btn{justify-self:start}.ctc #cs{margin:8px 0 0;min-height:1.6em}.ctc .ml{font-size:clamp(21px,2.6vw,28px)}
 .fl select{min-height:46px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:600 16px Assistant,sans-serif;padding:0 12px}@media(max-width:760px){.ctc{grid-template-columns:1fr}}
 .ad{padding:28px 20px}.ad>span{display:block;margin-bottom:6px}.ad img{max-width:100%;height:auto}
+/* גודל הפרסומות */
+.ad{max-width:940px;margin-inline:auto}section.w>.ad{padding:0 0 24px}.ads{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:0 40px;padding-bottom:20px}.ads .ad{width:340px;max-width:100%;margin:0}
