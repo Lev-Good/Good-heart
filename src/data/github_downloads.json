@@ -1,18 +1,19 @@
 {
   "updatedAt": "2026-12-23T09:17:25.724Z",
-  "totalDownloads": 3340,
+  "totalDownloads": 1513,
   "projects": {
     "personal-kiosk": 89,
-    "shitufa": 108,
+    "shitufa": 109,
     "daily-tasks": 185,
-    "torah-ai": 254,
+    "torah-ai": 257,
     "purification-board": 107,
     "authenticator": 46,
     "goodmusic": 25,
-    "between-times": 285,
-    "work-clock": 2142,
+    "between-times": 277,
+    "work-clock": 170,
     "backtrack": 2,
-    "channel-center-desktop": 97
+    "channel-center-desktop": 97,
+    "roshem": 149
   },
   "latestReleases": {
     "personal-kiosk": {
@@ -113,6 +114,15 @@
       "exeUrl": "https://github.com/Lev-Good/Channel-Center-Website/releases/download/v3.1.1/Channel-Center-Setup-v3.1.1.exe",
       "zipUrl": null,
       "htmlUrl": "https://github.com/Lev-Good/Channel-Center-Website/releases/tag/v3.1.1"
+    },
+    "roshem": {
+      "tag": "v1.13.0",
+      "version": "1.13.0",
+      "name": "רושם v1.13.0",
+      "publishedAt": "2026-12-22T10:16:36Z",
+      "exeUrl": "https://github.com/Lev-Good/roshem-releases/releases/download/v1.13.0/WorkTime_1.13.0_x64-setup.exe",
+      "zipUrl": null,
+      "htmlUrl": "https://github.com/Lev-Good/roshem-releases/releases/tag/v1.13.0"
     }
   }
 }
