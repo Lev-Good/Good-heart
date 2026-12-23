@@ -52,7 +52,8 @@ ${body}
 const key='${SITE_CONFIG.supabaseAnonKey}',send=(p,b,h)=>fetch('${SITE_CONFIG.supabaseUrl}/'+p,{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json',...h},body:JSON.stringify(b)});
 cf.addEventListener('submit',async e=>{e.preventDefault();const b=cf.querySelector('button'),n=$('cn').value.trim(),m=$('ce').value.trim(),c=$('cm').value.trim();b.disabled=true;cs.textContent='שולח...';
 const r=await Promise.allSettled([send('rest/v1/comments',{post_slug:'__contact__',author_name:n,author_email:m,content:c,is_private:true,is_author_reply:false,approved:true},{Prefer:'return=minimal'}).then(x=>x.ok),send('functions/v1/notify-private-comment',{postSlug:'__contact__',authorName:n,authorEmail:m,content:c}).then(async x=>x.ok&&(await x.json()).sent===true)]);
-b.disabled=false;if(r.some(x=>x.value===true)){cf.reset();cs.textContent='ההודעה נשלחה. אחזור אליך במייל.'}else cs.textContent='ההודעה לא נשלחה. אפשר לשלוח אותה במייל ל־${EMAIL}'})}</script>
+b.disabled=false;if(r.some(x=>x.value===true)){gtag('event','contact_form');cf.reset();cs.textContent='ההודעה נשלחה. אחזור אליך במייל.'}else cs.textContent='ההודעה לא נשלחה. אפשר לשלוח אותה במייל ל־${EMAIL}'})}</script>
+<script>document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.href,id=(location.pathname.match(/\\/p\\/([\\w-]+)/)||[])[1]||'site';if(/\\/releases\\/|\\.(exe|msi|zip|apk)($|\\?)|chromewebstore\\.google/.test(h))gtag('event','software_download',{project_id:id,link_url:h});else if(h.startsWith('mailto:'))gtag('event','contact_mail',{project_id:id})})</script>
 </body>
 </html>
 `;
