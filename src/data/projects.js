@@ -7,9 +7,7 @@ export const projects = [
     "category": "desktop",
     "icon": "fa-solid fa-stopwatch",
     "colorClass": "te",
-    "githubRepos": [
-      "Lev-Good/roshem-releases"
-    ],
+    "githubRepos": ["Lev-Good/roshem-releases"],
     "badge": "חדש",
     "image": "assets/roshem.webp",
     "description": "מפעילים שעון, ורושם מחשב כמה מגיע לך. התוכנה מרכזת שעות, לקוחות, תשלומים, הוצאות ורווח במקום אחד, בעברית מלאה ועם תאריך עברי. היא מהירה, מעוצבת ומקצועית, והנתונים נשמרים במחשב שלך.",
