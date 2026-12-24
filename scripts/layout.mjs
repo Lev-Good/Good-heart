@@ -60,7 +60,7 @@ b.disabled=false;if(r.some(x=>x.value===true)){gtag('event','contact_form');cf.r
 `;
 }
 
-const TOP = ['roshem', 'mishnat-yosef', 'email-designer', 'between-times', 'torah-ai', 'daily-tasks', 'shitufa', 'work-clock', 'transcriber', 'drive', 'auto-watermark', 'personal-kiosk'];
+const TOP = ['roshem', 'mishnat-yosef', 'email-designer', 'shomer', 'between-times', 'torah-ai', 'daily-tasks', 'shitufa', 'work-clock', 'transcriber', 'drive', 'auto-watermark', 'personal-kiosk'];
 const rank = (p) => (TOP.indexOf(p.id) + 1 || 99);
 /** רשימת הכלים עם חיפוש וסינון. limit = כמה להציג בהתחלה */
 export function catalog(projects, limit, downloads) {
