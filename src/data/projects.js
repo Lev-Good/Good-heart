@@ -100,6 +100,27 @@ export const projects = [
     ]
   },
   {
+    "id": "otzaria-mcp",
+    "title": "אוצריא MCP",
+    "subtitle": "חיפוש בספריית אוצריא שלך מתוך Claude ו-ChatGPT",
+    "category": "desktop",
+    "icon": "fa-solid fa-comments",
+    "colorClass": "in",
+    "alert": {
+      "type": "warning",
+      "text": "<strong>שימו לב:</strong> הכלי נוסה בסינון אתרוג, ולא נוסה בנטפרי."
+    },
+    "description": "מחבר את ספריית אוצריא שבמחשב שלך לצ'אט של Claude או ChatGPT באתר. שואלים שאלה בתורה, והתשובה מגיעה עם מראי מקום מהספרים שאצלך. מבוסס על שרת ה-MCP הרשמי של אוצריא, חינמי, ולא צריך מנוי בתשלום לבינה המלאכותית.",
+    "guide": "<ul><li><strong>מה צריך:</strong> מחשב Windows עם ספריית אוצריא מותקנת.</li><li><strong>התקנה:</strong> מורידים את תוכנת ההתקנה מהפוסט במתמחים טופ ומפעילים.</li><li><strong>חיבור:</strong> אפשר לפתוח חשבון Cloudflare אישי, ואז הכתובת קבועה ולא תלויה בשרת שלי. או לבקש קוד אישי בטופס שבפוסט, ואז החיפושים עוברים דרך שרת הממסר שלי.</li><li><strong>בצ'אט:</strong> מוסיפים את הכתובת כחיבור MCP בהגדרות של Claude או ChatGPT. בפוסט יש מדריך וסרטון.</li><li><strong>בזמן השימוש:</strong> המחשב צריך להיות דלוק והתוכנה פועלת. אפשר לסגור את החלון, והיא ממשיכה לפעול ליד השעון.</li></ul>",
+    "links": [
+      {
+        "text": "להורדה ולמדריך במתמחים טופ <i class=\"fa-solid fa-up-right-from-square\"></i>",
+        "url": "https://mitmachim.top/topic/105400",
+        "className": "btn-primary"
+      }
+    ]
+  },
+  {
     "id": "framefit",
     "title": "FrameFit",
     "subtitle": "תוכנה ל-Windows להתאמת שולחן העבודה לשטח המסך הגלוי בפועל",
