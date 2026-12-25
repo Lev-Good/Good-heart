@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026-12-24T09:34:30.235Z",
-  "totalDownloads": 1489,
+  "updatedAt": "2026-12-25T09:37:47.350Z",
+  "totalDownloads": 1498,
   "projects": {
-    "roshem": 150,
+    "roshem": 154,
     "personal-kiosk": 60,
-    "shitufa": 109,
+    "shitufa": 110,
     "daily-tasks": 185,
-    "torah-ai": 259,
+    "torah-ai": 260,
     "purification-board": 104,
     "authenticator": 46,
     "goodmusic": 28,
     "between-times": 277,
-    "work-clock": 171,
+    "work-clock": 172,
     "backtrack": 2,
-    "channel-center-desktop": 98
+    "channel-center-desktop": 100
   },
   "latestReleases": {
     "roshem": {
