@@ -1,6 +1,36 @@
 /** Project catalog for לב טוב דיגיטל — migrated from source PROJECT_DATA */
 export const projects = [
   {
+    "id": "masach-ivri",
+    "title": "מסך עברי",
+    "subtitle": "מתרגמת לעברית כל טקסט באנגלית על המסך, בזמן אמת וגם בלי אינטרנט",
+    "category": "desktop",
+    "icon": "fa-solid fa-language",
+    "colorClass": "te",
+    "badge": "חדש",
+    "platform": "Windows 10 / 11 (64-bit)",
+    "image": "assets/masach-ivri.webp",
+    "imageSize": [
+      1317,
+      1014
+    ],
+    "description": "מסך עברי קוראת את האנגלית שמופיעה על המסך, ומציגה את התרגום לעברית בדיוק באותו מקום: באתרים, בתוכנות, בתפריטים ובכתוביות. היא עובדת גם בלי אינטרנט, כי כל מה שצריך לתרגום כלול בקובץ ההתקנה. במצב הרגיל שום טקסט לא יוצא מהמחשב, וטקסט שכבר כתוב בעברית נשאר כמו שהוא.",
+    "guide": "<ul><li><strong>התקנה:</strong> מורידים את הקובץ (25MB) ומפעילים. לא צריך הרשאות מנהל, מנוי או קוד הפעלה. אם Windows מציג אזהרה, לוחצים \"מידע נוסף\" ואז \"הפעל בכל זאת\".</li><li><strong>מתחילים לתרגם:</strong> לוחצים על \"התחלת התרגום\", או על Ctrl+Alt+T מכל מקום. אותם מקשים גם מכבים.</li><li><strong>רק חלק מהמסך:</strong> Ctrl+Alt+R, ומסמנים את האזור הרצוי.</li><li><strong>הצצה למקור:</strong> מחזיקים את מקש Ctrl הימני, והאנגלית חוזרת עד שעוזבים.</li><li><strong>תרגום דרך האינטרנט:</strong> אפשרות נוספת, כבויה עד שמפעילים אותה. כשהיא פועלת, הטקסט שעל המסך נשלח ל-Google או ל-Microsoft.</li></ul>",
+    "extra": "<h2>מה לא יתורגם</h2><div class=\"gd\"><ul><li>תפריט התחל ומסך הנעילה של Windows.</li><li>משחקים במסך מלא בלעדי. אם יש במשחק מצב \"חלון ללא מסגרת\" (Borderless), כדאי לבחור בו.</li><li>סרטונים מוצפנים, כמו בשירותי צפייה בתשלום. סרטון רגיל עם כתוביות באנגלית כן מתורגם.</li><li>דיבור בלי כתוביות. התוכנה קוראת טקסט ולא שומעת קול.</li></ul></div><p>התרגום אוטומטי ועלול לטעות, ולכן בדברים חשובים כדאי להציץ במקור.</p>",
+    "links": [
+      {
+        "text": "הורדה חינם לווינדוס (v1.1.2)",
+        "url": "https://github.com/Lev-Good/masach-ivri-releases/raw/main/MasachIvri-Setup.exe",
+        "className": "btn-primary"
+      },
+      {
+        "text": "פרטים ותנאי שימוש ב-GitHub",
+        "url": "https://github.com/Lev-Good/masach-ivri-releases",
+        "className": "btn-secondary"
+      }
+    ]
+  },
+  {
     "id": "roshem",
     "title": "רושם",
     "subtitle": "ניהול זמן עבודה, לקוחות וכסף במקום אחד. התוכנה החדשה לווינדוס",

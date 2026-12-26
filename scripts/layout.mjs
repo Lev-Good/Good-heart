@@ -35,7 +35,7 @@ ${schema.map((s) => `<script type="application/ld+json">${JSON.stringify({ '@con
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
-${icons ? '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">\n' : ''}<link rel="stylesheet" href="${base}src/styles/site.css?v=5">
+${icons ? '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">\n' : ''}<link rel="stylesheet" href="${base}src/styles/site.css?v=6">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EPXMHXC2SW"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-EPXMHXC2SW');</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NCWH7BZB"></script>
@@ -60,7 +60,7 @@ b.disabled=false;if(r.some(x=>x.value===true)){gtag('event','contact_form');cf.r
 `;
 }
 
-const TOP = ['roshem', 'mishnat-yosef', 'email-designer', 'shomer', 'between-times', 'torah-ai', 'daily-tasks', 'shitufa', 'work-clock', 'transcriber', 'drive', 'auto-watermark', 'personal-kiosk'];
+const TOP = ['masach-ivri', 'roshem', 'mishnat-yosef', 'email-designer', 'shomer', 'between-times', 'torah-ai', 'daily-tasks', 'shitufa', 'work-clock', 'transcriber', 'drive', 'auto-watermark', 'personal-kiosk'];
 const rank = (p) => (TOP.indexOf(p.id) + 1 || 99);
 /** רשימת הכלים עם חיפוש וסינון. limit = כמה להציג בהתחלה */
 export function catalog(projects, limit, downloads) {
