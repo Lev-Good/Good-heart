@@ -9,7 +9,7 @@ export const projects = [
     "colorClass": "or",
     "badge": "חדש",
     "platform": "Windows 10 / 11 (64-bit)",
-    "image": "assets/koltype.webp",
+    "image": "assets/koltype-1.8.webp",
     "imageSize": [
       1080,
       771
