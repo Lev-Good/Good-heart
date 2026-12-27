@@ -1,16 +1,17 @@
 {
-  "updatedAt": "2026-12-26T09:11:25.782Z",
-  "totalDownloads": 1499,
+  "updatedAt": "2026-12-27T09:34:39.929Z",
+  "totalDownloads": 1514,
   "projects": {
-    "roshem": 154,
-    "personal-kiosk": 60,
+    "roshem": 155,
+    "masach-ivri": 2,
+    "personal-kiosk": 61,
     "shitufa": 110,
     "daily-tasks": 185,
-    "torah-ai": 260,
-    "purification-board": 105,
-    "authenticator": 46,
-    "goodmusic": 28,
-    "between-times": 277,
+    "torah-ai": 263,
+    "purification-board": 107,
+    "authenticator": 47,
+    "goodmusic": 29,
+    "between-times": 281,
     "work-clock": 172,
     "backtrack": 2,
     "channel-center-desktop": 100
@@ -24,6 +25,15 @@
       "exeUrl": "https://github.com/Lev-Good/roshem-releases/releases/download/v1.13.0/WorkTime_1.13.0_x64-setup.exe",
       "zipUrl": null,
       "htmlUrl": "https://github.com/Lev-Good/roshem-releases/releases/tag/v1.13.0"
+    },
+    "masach-ivri": {
+      "tag": "v1.4.1",
+      "version": "1.4.1",
+      "name": "v1.4.1",
+      "publishedAt": "2026-12-26T23:30:35Z",
+      "exeUrl": "https://github.com/Lev-Good/masach-ivri-releases/releases/download/v1.4.1/MasachIvri-Setup.exe",
+      "zipUrl": null,
+      "htmlUrl": "https://github.com/Lev-Good/masach-ivri-releases/releases/tag/v1.4.1"
     },
     "personal-kiosk": {
       "tag": "v1.7.0-rc.1",
@@ -53,13 +63,13 @@
       "htmlUrl": "https://github.com/Lev-Good/daily-tasks/releases/tag/v1.4.12"
     },
     "torah-ai": {
-      "tag": "v1.1.0",
-      "version": "1.1.0",
-      "name": "עורך תורני AI - גרסה 1.1.0",
-      "publishedAt": "2026-09-09T07:54:52Z",
-      "exeUrl": "https://github.com/Lev-Good/torahai-releases/releases/download/v1.1.0/TorahAI-Setup.exe",
+      "tag": "v1.1.5",
+      "version": "1.1.5",
+      "name": "עורך תורני AI - גרסה 1.1.5",
+      "publishedAt": "2026-12-27T07:45:15Z",
+      "exeUrl": "https://github.com/Lev-Good/torahai-releases/releases/download/v1.1.5/TorahAI-Setup.exe",
       "zipUrl": null,
-      "htmlUrl": "https://github.com/Lev-Good/torahai-releases/releases/tag/v1.1.0"
+      "htmlUrl": "https://github.com/Lev-Good/torahai-releases/releases/tag/v1.1.5"
     },
     "purification-board": {
       "tag": "v3.5.5",

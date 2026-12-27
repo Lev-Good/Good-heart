@@ -37,6 +37,7 @@ export const projects = [
     "category": "desktop",
     "icon": "fa-solid fa-language",
     "colorClass": "te",
+    "githubRepos": ["Lev-Good/masach-ivri-releases"],
     "badge": "חדש",
     "platform": "Windows 10 / 11 (64-bit)",
     "video": "assets/video/masach-ivri.mp4",
@@ -51,7 +52,7 @@ export const projects = [
     "extra": "<h2>מה לא יתורגם</h2><div class=\"gd\"><ul><li>תפריט התחל ומסך הנעילה של Windows.</li><li>משחקים במסך מלא בלעדי. אם יש במשחק מצב \"חלון ללא מסגרת\" (Borderless), כדאי לבחור בו.</li><li>סרטונים מוצפנים, כמו בשירותי צפייה בתשלום. סרטון רגיל עם כתוביות באנגלית כן מתורגם.</li><li>דיבור בלי כתוביות. התוכנה קוראת טקסט ולא שומעת קול.</li></ul></div><p>התרגום אוטומטי ועלול לטעות, ולכן בדברים חשובים כדאי להציץ במקור.</p>",
     "links": [
       {
-        "text": "הורדה חינם לווינדוס (v1.5.0)",
+        "text": "הורדה חינם לווינדוס (v1.4.1)",
         "url": "https://github.com/Lev-Good/masach-ivri-releases/raw/main/MasachIvri-Setup.exe",
         "className": "btn-primary"
       },
@@ -314,8 +315,8 @@ export const projects = [
     "guide": "<ul><li><strong>הורדה והתקנה פשוטה:</strong> מורידים את קובץ ההתקנה (<code>DailyTasks-Setup.exe</code>) מ-GitHub Releases, מפעילים — והתוכנה מותקנת ומוכנה לפעולה.</li><li><strong>ניהול משימות יומיות:</strong> מוסיפים ומעדכנים בקלות משימות ומטלות ליום-יום בממשק נוח ונגיש.</li><li><strong>התראות קופצות:</strong> התוכנה מתריעה על גבי שולחן העבודה בזמן אמת על משימות ומטלות שהגיע זמנן.</li></ul>",
     "links": [
       {
-        "text": "הורדה ישירה ל-Windows (v1.5.02) <i class=\"fa-solid fa-download\"></i>",
-        "url": "https://github.com/Lev-Good/daily-tasks/releases/download/v1.5.02/DailyTasks-Setup.exe",
+        "text": "הורדה ישירה ל-Windows (v1.4.12) <i class=\"fa-solid fa-download\"></i>",
+        "url": "https://github.com/Lev-Good/daily-tasks/releases/download/v1.4.12/DailyTasks-Setup.exe",
         "className": "btn-primary"
       },
       {
