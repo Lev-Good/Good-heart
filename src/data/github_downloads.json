@@ -27,13 +27,13 @@
       "htmlUrl": "https://github.com/Lev-Good/roshem-releases/releases/tag/v1.13.0"
     },
     "masach-ivri": {
-      "tag": "v1.4.1",
-      "version": "1.4.1",
-      "name": "v1.4.1",
+      "tag": "v1.5.1",
+      "version": "1.5.1",
+      "name": "v1.5.1",
       "publishedAt": "2026-12-26T23:30:35Z",
-      "exeUrl": "https://github.com/Lev-Good/masach-ivri-releases/releases/download/v1.4.1/MasachIvri-Setup.exe",
+      "exeUrl": "https://github.com/Lev-Good/masach-ivri-releases/raw/main/MasachIvri-Setup.exe",
       "zipUrl": null,
-      "htmlUrl": "https://github.com/Lev-Good/masach-ivri-releases/releases/tag/v1.4.1"
+      "htmlUrl": "https://github.com/Lev-Good/masach-ivri-releases"
     },
     "personal-kiosk": {
       "tag": "v1.7.0-rc.1",

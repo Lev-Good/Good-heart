@@ -177,6 +177,18 @@ async function run() {
     console.log(`  ${id}: ${projectTotal} downloads (Latest: ${latestReleases[id]?.tag || 'none'})`);
   }
 
+  // מסך עברי: קובץ ההתקנה שבמאגר חדש יותר מה-Release כל עוד לא פורסם Release לגרסה האחרונה
+  try {
+    const raw = 'https://github.com/Lev-Good/masach-ivri-releases/raw/main/', r = await fetch(raw + 'version.txt');
+    const v = r.ok ? (await r.text()).trim() : '', key = (x) => String(x || '0').split('.').map((n) => n.padStart(4, '0')).join('.');
+    const old = latestReleases['masach-ivri'];
+    if (/^\d+\.\d+\.\d+$/.test(v) && key(v) > key(old?.version)) {
+      latestReleases['masach-ivri'] = { ...old, tag: 'v' + v, version: v, name: 'v' + v, exeUrl: raw + 'MasachIvri-Setup.exe', zipUrl: null, htmlUrl: 'https://github.com/Lev-Good/masach-ivri-releases' };
+    }
+  } catch (err) {
+    console.warn('masach-ivri version:', err.message);
+  }
+
   // Update projects.js with latest release links & version text
   for (const [id, release] of Object.entries(latestReleases)) {
     projectsContent = updateProjectInContent(projectsContent, id, release);
