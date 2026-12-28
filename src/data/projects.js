@@ -315,8 +315,8 @@ export const projects = [
     "guide": "<ul><li><strong>הורדה והתקנה פשוטה:</strong> מורידים את קובץ ההתקנה (<code>DailyTasks-Setup.exe</code>) מ-GitHub Releases, מפעילים — והתוכנה מותקנת ומוכנה לפעולה.</li><li><strong>ניהול משימות יומיות:</strong> מוסיפים ומעדכנים בקלות משימות ומטלות ליום-יום בממשק נוח ונגיש.</li><li><strong>התראות קופצות:</strong> התוכנה מתריעה על גבי שולחן העבודה בזמן אמת על משימות ומטלות שהגיע זמנן.</li></ul>",
     "links": [
       {
-        "text": "הורדה ישירה ל-Windows (v1.4.12) <i class=\"fa-solid fa-download\"></i>",
-        "url": "https://github.com/Lev-Good/daily-tasks/releases/download/v1.4.12/DailyTasks-Setup.exe",
+        "text": "הורדה ישירה ל-Windows (v1.7.0) <i class=\"fa-solid fa-download\"></i>",
+        "url": "https://github.com/Lev-Good/daily-tasks/releases/download/v1.7.0/DailyTasks-Setup.exe",
         "className": "btn-primary"
       },
       {

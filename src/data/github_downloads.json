@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-27T09:34:39.929Z",
-  "totalDownloads": 1514,
+  "updatedAt": "2026-12-28T10:30:17.672Z",
+  "totalDownloads": 1625,
   "projects": {
-    "roshem": 155,
-    "masach-ivri": 2,
+    "roshem": 160,
+    "masach-ivri": 20,
     "personal-kiosk": 61,
-    "shitufa": 110,
-    "daily-tasks": 185,
-    "torah-ai": 263,
-    "purification-board": 107,
-    "authenticator": 47,
-    "goodmusic": 29,
-    "between-times": 281,
-    "work-clock": 172,
-    "backtrack": 2,
-    "channel-center-desktop": 100
+    "shitufa": 113,
+    "daily-tasks": 240,
+    "torah-ai": 284,
+    "purification-board": 110,
+    "authenticator": 48,
+    "goodmusic": 30,
+    "between-times": 282,
+    "work-clock": 173,
+    "backtrack": 3,
+    "channel-center-desktop": 101
   },
   "latestReleases": {
     "roshem": {
@@ -54,22 +54,22 @@
       "htmlUrl": "https://github.com/Lev-Good/shitufa-releases/releases/tag/v1.2.3"
     },
     "daily-tasks": {
-      "tag": "v1.4.12",
-      "version": "1.4.12",
-      "name": "משימות יומיות v1.4.12",
-      "publishedAt": "2026-09-16T17:08:06Z",
-      "exeUrl": "https://github.com/Lev-Good/daily-tasks/releases/download/v1.4.12/DailyTasks-Setup.exe",
-      "zipUrl": "https://github.com/Lev-Good/daily-tasks/releases/download/v1.4.12/DailyTasks-Setup.zip",
-      "htmlUrl": "https://github.com/Lev-Good/daily-tasks/releases/tag/v1.4.12"
+      "tag": "v1.7.0",
+      "version": "1.7.0",
+      "name": "משימות יומיות v1.7.0",
+      "publishedAt": "2026-12-28T10:19:49Z",
+      "exeUrl": "https://github.com/Lev-Good/daily-tasks/releases/download/v1.7.0/DailyTasks-Setup.exe",
+      "zipUrl": "https://github.com/Lev-Good/daily-tasks/releases/download/v1.7.0/DailyTasks-Setup.zip",
+      "htmlUrl": "https://github.com/Lev-Good/daily-tasks/releases/tag/v1.7.0"
     },
     "torah-ai": {
-      "tag": "v1.1.5",
-      "version": "1.1.5",
-      "name": "עורך תורני AI - גרסה 1.1.5",
-      "publishedAt": "2026-12-27T07:45:15Z",
-      "exeUrl": "https://github.com/Lev-Good/torahai-releases/releases/download/v1.1.5/TorahAI-Setup.exe",
-      "zipUrl": null,
-      "htmlUrl": "https://github.com/Lev-Good/torahai-releases/releases/tag/v1.1.5"
+      "tag": "v1.1.7",
+      "version": "1.1.7",
+      "name": "עורך תורני AI - גרסה 1.1.7",
+      "publishedAt": "2026-12-28T09:04:23Z",
+      "exeUrl": "https://github.com/Lev-Good/torahai-releases/releases/download/v1.1.7/TorahAI-Setup.exe",
+      "zipUrl": "https://github.com/Lev-Good/torahai-releases/releases/download/v1.1.7/TorahAI-Check.zip",
+      "htmlUrl": "https://github.com/Lev-Good/torahai-releases/releases/tag/v1.1.7"
     },
     "purification-board": {
       "tag": "v3.5.5",
