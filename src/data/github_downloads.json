@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-28T10:30:17.672Z",
-  "totalDownloads": 1625,
+  "updatedAt": "2026-12-29T10:09:46.203Z",
+  "totalDownloads": 1688,
   "projects": {
-    "roshem": 160,
-    "masach-ivri": 20,
-    "personal-kiosk": 61,
-    "shitufa": 113,
-    "daily-tasks": 240,
-    "torah-ai": 284,
-    "purification-board": 110,
-    "authenticator": 48,
-    "goodmusic": 30,
+    "roshem": 173,
+    "masach-ivri": 21,
+    "personal-kiosk": 62,
+    "shitufa": 114,
+    "daily-tasks": 263,
+    "torah-ai": 289,
+    "purification-board": 125,
+    "authenticator": 49,
+    "goodmusic": 31,
     "between-times": 282,
     "work-clock": 173,
-    "backtrack": 3,
-    "channel-center-desktop": 101
+    "backtrack": 4,
+    "channel-center-desktop": 102
   },
   "latestReleases": {
     "roshem": {
@@ -27,9 +27,9 @@
       "htmlUrl": "https://github.com/Lev-Good/roshem-releases/releases/tag/v1.13.0"
     },
     "masach-ivri": {
-      "tag": "v1.5.1",
-      "version": "1.5.1",
-      "name": "v1.5.1",
+      "tag": "v1.6.0",
+      "version": "1.6.0",
+      "name": "v1.6.0",
       "publishedAt": "2026-12-26T23:30:35Z",
       "exeUrl": "https://github.com/Lev-Good/masach-ivri-releases/raw/main/MasachIvri-Setup.exe",
       "zipUrl": null,
@@ -54,13 +54,13 @@
       "htmlUrl": "https://github.com/Lev-Good/shitufa-releases/releases/tag/v1.2.3"
     },
     "daily-tasks": {
-      "tag": "v1.7.0",
-      "version": "1.7.0",
-      "name": "משימות יומיות v1.7.0",
-      "publishedAt": "2026-12-28T10:19:49Z",
-      "exeUrl": "https://github.com/Lev-Good/daily-tasks/releases/download/v1.7.0/DailyTasks-Setup.exe",
-      "zipUrl": "https://github.com/Lev-Good/daily-tasks/releases/download/v1.7.0/DailyTasks-Setup.zip",
-      "htmlUrl": "https://github.com/Lev-Good/daily-tasks/releases/tag/v1.7.0"
+      "tag": "v1.8.2",
+      "version": "1.8.2",
+      "name": "v1.8.2",
+      "publishedAt": "2026-12-28T18:59:53Z",
+      "exeUrl": "https://github.com/Lev-Good/daily-tasks/releases/download/v1.8.2/DailyTasks-Setup.exe",
+      "zipUrl": "https://github.com/Lev-Good/daily-tasks/releases/download/v1.8.2/DailyTasks-Setup.zip",
+      "htmlUrl": "https://github.com/Lev-Good/daily-tasks/releases/tag/v1.8.2"
     },
     "torah-ai": {
       "tag": "v1.1.7",
