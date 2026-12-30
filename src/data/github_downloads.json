@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-29T10:09:46.203Z",
-  "totalDownloads": 1688,
+  "updatedAt": "2026-12-30T10:01:24.750Z",
+  "totalDownloads": 1705,
   "projects": {
-    "roshem": 173,
-    "masach-ivri": 21,
+    "roshem": 174,
+    "masach-ivri": 22,
     "personal-kiosk": 62,
     "shitufa": 114,
-    "daily-tasks": 263,
-    "torah-ai": 289,
-    "purification-board": 125,
-    "authenticator": 49,
-    "goodmusic": 31,
-    "between-times": 282,
-    "work-clock": 173,
+    "daily-tasks": 264,
+    "torah-ai": 295,
+    "purification-board": 126,
+    "authenticator": 52,
+    "goodmusic": 32,
+    "between-times": 283,
+    "work-clock": 174,
     "backtrack": 4,
-    "channel-center-desktop": 102
+    "channel-center-desktop": 103
   },
   "latestReleases": {
     "roshem": {
