@@ -15,6 +15,7 @@ const urls = [
   { loc: 'https://digital.levtov.uk/software.html' },
   { loc: 'https://digital.levtov.uk/about.html' },
   { loc: 'https://digital.levtov.uk/work-clock.html' },
+  { loc: 'https://digital.levtov.uk/mishnat/' },
   { loc: 'https://digital.levtov.uk/taharah/' },
   { loc: 'https://digital.levtov.uk/privacy.html' },
   { loc: 'https://digital.levtov.uk/work-clock-privacy.html' },

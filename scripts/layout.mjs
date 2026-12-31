@@ -13,7 +13,7 @@ export const ad = (slot) => `<div class="ad" aria-label="פרסומת"><span>פ�
 /** תיאור קצר לגוגל, נחתך בסוף מילה */
 export const short = (s, n = 155) => { s = String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); return s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, '') + '…'; };
 
-export function page({ title, desc, path, base = '', canonical, schema = [], icons = false, type = 'website', body }) {
+export function page({ title, desc, path, base = '', canonical, schema = [], icons = false, type = 'website', image, body }) {
   const url = canonical || SITE + path;
   return `<!DOCTYPE html>
 <html lang="he" dir="rtl">
@@ -30,13 +30,13 @@ export function page({ title, desc, path, base = '', canonical, schema = [], ico
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${SITE}assets/og.png">
+<meta property="og:image" content="${image || SITE + 'assets/og.png'}">
 <meta name="twitter:card" content="summary_large_image">
 ${schema.map((s) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...s }).replace(/</g, '\\u003c')}</script>`).join('\n')}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
-${icons ? '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">\n' : ''}<link rel="stylesheet" href="${base}src/styles/site.css?v=9">
+${icons ? '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">\n' : ''}<link rel="stylesheet" href="${base}src/styles/site.css?v=10">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EPXMHXC2SW"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-EPXMHXC2SW');</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NCWH7BZB"></script>
@@ -79,7 +79,7 @@ const draw=()=>{const s=q.value.trim().toLowerCase(),v=so?so.value:'',n=s||f!=='
 const list=[...its];if(v==='d')list.sort((a,b)=>(b.dataset.d||0)-(a.dataset.d||0));if(v==='a')list.sort((a,b)=>a.firstChild.textContent.localeCompare(b.firstChild.textContent,'he'));list.forEach(a=>(v?flat:home.get(a)).append(a));
 let total=0,cut=false;const seen={};its.forEach(a=>{const ok=hit(a);if(ok)total++;const k=a.dataset.t;seen[k]=(seen[k]||0)+(ok?1:0);a.hidden=!ok||seen[k]>n;if(ok&&a.hidden)cut=true});
 flat.hidden=!v;grs.forEach(g=>g.hidden=!!v||!seen[g.dataset.t]);more.hidden=!cut;more.textContent='להצגת כל '+total+' הכלים';none.hidden=total>0};
-bs.forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));q.addEventListener('input',draw);more.addEventListener('click',()=>{lim=999;draw()});so?.addEventListener('change',draw);draw()}</script>`;
+bs.forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));q.addEventListener('input',draw);const byHash=()=>{const b=bs.find(x=>x.dataset.f===location.hash.slice(1));if(b){b.click();b.scrollIntoView({block:'start'})}};addEventListener('hashchange',byHash);setTimeout(byHash);more.addEventListener('click',()=>{lim=999;draw()});so?.addEventListener('change',draw);draw()}</script>`;
 }
 export const item = (p, dir = 'p/', n = 0) => {
   const t = topics.find((x) => x.id === p.topic), main = p.id === 'roshem' && dir === 'p/';

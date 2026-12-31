@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-<link rel="stylesheet" href="src/styles/site.css?v=9">
+<link rel="stylesheet" href="src/styles/site.css?v=10">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EPXMHXC2SW"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-EPXMHXC2SW');</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NCWH7BZB"></script>
@@ -132,7 +132,7 @@ const draw=()=>{const s=q.value.trim().toLowerCase(),v=so?so.value:'',n=s||f!=='
 const list=[...its];if(v==='d')list.sort((a,b)=>(b.dataset.d||0)-(a.dataset.d||0));if(v==='a')list.sort((a,b)=>a.firstChild.textContent.localeCompare(b.firstChild.textContent,'he'));list.forEach(a=>(v?flat:home.get(a)).append(a));
 let total=0,cut=false;const seen={};its.forEach(a=>{const ok=hit(a);if(ok)total++;const k=a.dataset.t;seen[k]=(seen[k]||0)+(ok?1:0);a.hidden=!ok||seen[k]>n;if(ok&&a.hidden)cut=true});
 flat.hidden=!v;grs.forEach(g=>g.hidden=!!v||!seen[g.dataset.t]);more.hidden=!cut;more.textContent='להצגת כל '+total+' הכלים';none.hidden=total>0};
-bs.forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));q.addEventListener('input',draw);more.addEventListener('click',()=>{lim=999;draw()});so?.addEventListener('change',draw);draw()}</script></section>
+bs.forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));q.addEventListener('input',draw);const byHash=()=>{const b=bs.find(x=>x.dataset.f===location.hash.slice(1));if(b){b.click();b.scrollIntoView({block:'start'})}};addEventListener('hashchange',byHash);setTimeout(byHash);more.addEventListener('click',()=>{lim=999;draw()});so?.addEventListener('change',draw);draw()}</script></section>
 <div class="tips"><section class="w" id="tips"><h2>מדריכים והמלצות</h2><p class="sub">דברים קצרים ששווה להכיר.</p><div class="tp"><a href="https://lev-good.github.io/Email-Survey-Guide/"><small>מדריך</small><h3>איך עושים סקר במייל</h3><p>פתרון למי שגולש בסינון: הנמענים עונים מתוך המייל.</p></a><a href="https://lev-good.github.io/A-guide-to-a-script-for-extracting-files-from-email/"><small>מדריך</small><h3>איך שומרים קבצים מהמייל ישר לדרייב</h3><p>סקריפט אחד שמחלץ את הקבצים המצורפים בשבילך.</p></a><a href="blog/smart-automations-that-save-hours.html"><small>טיפ</small><h3>5 אוטומציות קטנות שחוסכות שעות</h3><p>מסנכרון קבצים ועד משימות שקורות לבד.</p></a><a href="blog/building-clean-ai-tools.html"><small>הסבר</small><h3>איך בונים כלי AI לציבור התורני</h3><p>על דיוק ואחריות בכלים כמו מגיה תורני.</p></a></div></section></div>
 <div class="ads"><div class="ad" aria-label="פרסומת"><span>פרסום</span><script defer src="https://easy-click.online/wp-content/plugins/easy-click/ads.js?ref=153&slot=sidebar"></script></div><div class="ad" aria-label="פרסומת"><span>פרסום</span><script defer src="https://easy-click.online/wp-content/plugins/easy-click/ads.js?ref=153&slot=story"></script></div></div>
 </main>

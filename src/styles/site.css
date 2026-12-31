@@ -56,3 +56,9 @@ dl{margin:0;align-self:start;border-top:3px solid var(--ink)}dl div{display:flex
 @media(max-width:800px){.mi .w{grid-template-columns:1fr;padding-block:44px}}
 .gr{margin-top:44px}.gr h3{display:flex;align-items:center;gap:12px;font-size:27px;margin:0 0 6px}.gr h3 i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:20px;color:var(--bg);background:var(--c)}.gr>p{color:var(--mut);margin:0 0 18px;max-width:62ch}
 .fl button i{margin-inline-end:8px;color:var(--c)}.fl button[aria-pressed=true] i{color:#fff}
+/* דפי הפרויקטים */
+.band.cat{background:var(--b)}.band.cat .ic{color:var(--b)}.band.cat .btn:not(.gh){background:#fff;color:#10213f}
+.two.pj{align-items:start}.box{border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin-bottom:20px}.two .box h2{display:flex;align-items:center;gap:12px;font-size:26px;margin:0 0 14px}.box h2::before{content:'';flex:none;width:6px;height:1em;border-radius:3px;background:var(--c)}.box>:last-child{margin-bottom:0}
+.pj .gd li{border:0;border-inline-start:3px solid var(--c);border-radius:8px;background:color-mix(in srgb,var(--c) 6%,transparent);padding:12px 16px;margin-bottom:10px}.pj .gd li:last-child{margin-bottom:0}
+.pj dl{position:sticky;top:16px;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:16px;padding:4px 20px}.pj dl div:last-child{border:0}.pj .shot{width:100%;height:auto;display:block;border-radius:16px;margin-bottom:20px}
+@media(max-width:860px){.pj dl{position:static}}@media(max-width:580px){.box{padding:18px 16px}}

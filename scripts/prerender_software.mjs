@@ -47,7 +47,7 @@ fs.writeFileSync(path.join(root, 'index.html'), page({
 fs.writeFileSync(path.join(root, 'software.html'), page({
   title: 'קטלוג תוכנות, תוספים וכלים | לב טוב דיגיטל',
   desc: `${projects.length} תוכנות למחשב, תוספים לדפדפן, אתרים ואוטומציות שפיתח לב טוב דיגיטל. רובם בחינם, עם הסבר והורדה לכל כלי.`,
-  path: 'software.html', icons: true, schema: [crumbs([['דף הבית', SITE], ['קטלוג', SITE + 'software.html']])],
+  path: 'software.html', icons: true, schema: [crumbs([['דף הבית', SITE], ['קטלוג', SITE + 'software.html']]), { '@type': 'ItemList', numberOfItems: projects.length, itemListElement: projects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title, url: `${SITE}p/${p.id}.html` })) }],
   body: `<div class="band"><div class="w"><nav class="cr" aria-label="מיקום באתר"><a href="index.html">דף הבית</a><span>›</span><span aria-current="page">קטלוג</span></nav><div><h1>קטלוג הכלים</h1><p>${projects.length} תוכנות, תוספים וכלים שבניתי. רובם בחינם.</p></div></div></div><section class="w" style="padding-top:28px">${ad('header')}${catalog(projects, 0, dl.projects)}</section><div class="ads">${ad('sidebar')}${ad('story')}</div>`
 }), 'utf8');
 console.log('נבנו index.html ו-software.html');
