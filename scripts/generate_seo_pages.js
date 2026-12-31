@@ -2,7 +2,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { projects } from '../src/data/projects.js';
+import { projects, topics } from '../src/data/projects.js';
 import { installs } from '../src/data/installs.js';
 import { SITE, KIND, esc, mail, priceOf, short, page, item, crumbs, ad } from './layout.mjs';
 
@@ -36,12 +36,12 @@ for (const p of projects) {
   const kind = KIND[p.category] || '', price = priceOf(p), n = dl.projects?.[p.id], ver = dl.latestReleases?.[p.id]?.version;
   const url = `${SITE}p/${p.id}.html`;
   const amount = price === 'חינם' ? '0' : (price.match(/\d+/) || [])[0];
-  const same = projects.filter((o) => o.id !== p.id && o.category === p.category), at = projects.filter((o) => o.category === p.category).indexOf(p);
-  const related = [...same.slice(at), ...same.slice(0, at), ...projects.filter((o) => o.category !== p.category)].slice(0, 3);
-  const facts = [['מחיר', price], p.category !== 'paid' && ['סוג', kind], (p.platform || PLATFORM[p.category]) && ['עובד על', p.platform || PLATFORM[p.category]], ver && ['גרסה', ver], installs[p.id] && ['התקנות בכרום', installs[p.id].toLocaleString('he-IL')], n > 0 && ['הורדות', Number(n).toLocaleString('he-IL')]].filter(Boolean);
+  const same = projects.filter((o) => o.id !== p.id && o.topic === p.topic), at = projects.filter((o) => o.topic === p.topic).indexOf(p);
+  const related = [...same.slice(at), ...same.slice(0, at), ...projects.filter((o) => o.topic !== p.topic)].slice(0, 3);
+  const facts = [['מחיר', price], ['קטגוריה', topics.find((t) => t.id === p.topic)?.label], p.category !== 'paid' && ['סוג', kind], (p.platform || PLATFORM[p.category]) && ['עובד על', p.platform || PLATFORM[p.category]], ver && ['גרסה', ver], installs[p.id] && ['התקנות בכרום', installs[p.id].toLocaleString('he-IL')], n > 0 && ['הורדות', Number(n).toLocaleString('he-IL')]].filter(Boolean);
   const body = `<div class="band"><div class="w"><nav class="cr" aria-label="מיקום באתר"><a href="../index.html">דף הבית</a><span>›</span><a href="../software.html">קטלוג</a><span>›</span><span aria-current="page">${esc(p.title)}</span></nav>
 <div><h1>${esc(p.title)}</h1><p>${esc(p.subtitle)}</p><div class="cta">${links(p)}</div></div><div class="ic" aria-hidden="true"><i class="${esc(p.icon)}"></i></div></div></div>
-<div class="w two"><div>${p.alert?.text ? `<div class="nt">${p.alert.text}</div>` : ''}${p.video ? `<video class="shot" controls muted loop playsinline preload="none" width="1280" height="720" poster="../${p.videoPoster}" aria-label="סרטון הדגמה קצר, בלי קול, של ${esc(p.title)}"><source src="../${p.video}" type="video/mp4"></video>` : ''}${p.image ? `<img class="shot" src="../${p.image}" alt="צילום מסך של ${esc(p.title)}" width="${p.imageSize?.[0] || 1600}" height="${p.imageSize?.[1] || 1040}">` : ''}<h2>מה זה עושה</h2><p>${esc(p.description)}</p>${p.guide ? `<h2>איך משתמשים</h2><div class="gd">${p.guide}</div>` : ''}${p.extra || ''}<h2>יש שאלה או תקלה?</h2><p>אפשר לכתוב לי ואעזור: <a style="color:var(--link)" href="${mail('שאלה על ' + p.title)}">mytovmail@gmail.com</a></p></div>
+<div class="w two"><div>${p.alert?.text ? `<div class="nt">${p.alert.text}</div>` : ''}${p.video ? `<video class="shot" controls muted loop playsinline preload="none" width="1280" height="720" poster="../${p.videoPoster}" aria-label="סרטון הדגמה קצר, בלי קול, של ${esc(p.title)}"><source src="../${p.video}" type="video/mp4"></video>` : ''}${p.image ? `<img class="shot" src="../${p.image}" alt="צילום מסך של ${esc(p.title)}" width="${p.imageSize?.[0] || 1600}" height="${p.imageSize?.[1] || 1040}">` : ''}<h2>מה זה עושה</h2><p>${esc(p.description)}</p>${p.enName ? `<p>במחשב ובאתרי ההורדה הכלי מופיע בשם <bdi>${esc(p.enName)}</bdi>.</p>` : ''}${p.guide ? `<h2>איך משתמשים</h2><div class="gd">${p.guide}</div>` : ''}${p.extra || ''}<h2>יש שאלה או תקלה?</h2><p>אפשר לכתוב לי ואעזור: <a style="color:var(--link)" href="${mail('שאלה על ' + p.title)}">mytovmail@gmail.com</a></p></div>
 <dl>${facts.map(([a, b]) => `<div><dt>${a}</dt><dd><bdi>${esc(b)}</bdi></dd></div>`).join('')}</dl></div>
 ${ad('header')}
 <div class="rel"><section class="w"><h2>עוד כלים</h2><div class="ct">${related.map((r) => item(r, '')).join('')}</div></section></div>`;

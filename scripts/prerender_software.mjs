@@ -34,7 +34,7 @@ ${heroSvg}</div></div>
 <section class="w two2"><a href="p/mishnat-yosef.html"><h3>מוסיף למשנת</h3><p>קונים ב"משנת יוסף"? התוסף מוסיף את המוצרים הקבועים בלחיצה, משווה מחירים לרשתות ושומר על התקציב.</p><b>${num(installs['mishnat-yosef'])} התקנות, דירוג 5.0 בחנות כרום</b><u>להתקנה ולמדריך</u></a><a href="p/email-designer.html"><h3>עיצובימייל</h3><p>מעצבים מיילים ישר בתוך ג'ימייל: תבניות מוכנות, מקטעים וכפתורים צבעוניים בלחיצה.</p><b>${num(installs['email-designer'])} התקנות, דירוג 5.0 בחנות כרום</b><u>להתקנה ולמדריך</u></a></section>
 <div class="pr"><div class="w"><div><h2>יותר מ־${num(floor100(totalInstalls))} התקנות של התוספים שלי</h2><p>ועוד ${num(floor100(dl.totalDownloads))}+ הורדות של התוכנות למחשב. המספרים מצטברים, מאז שכל תוסף יצא.</p></div><div class="bars">${best.map((p) => `<a href="p/${p.id}.html"><span>${esc(p.title.split(/ [-—(]/)[0])}</span><em style="--w:${(installs[p.id] / max * 100).toFixed(1)}%"></em><b>${num(installs[p.id])}</b></a>`).join('')}</div></div></div>
 ${ad('header')}
-<section class="w" id="catalog"><h2>קטלוג הכלים</h2><p class="sub">${projects.length} תוכנות, תוספים וכלים. רובם בחינם.</p>${catalog(projects, 12)}</section>
+<section class="w" id="catalog"><h2>קטלוג הכלים</h2><p class="sub">${projects.length} תוכנות, תוספים וכלים. רובם בחינם.</p>${catalog(projects, 3)}</section>
 <div class="tips"><section class="w" id="tips"><h2>מדריכים והמלצות</h2><p class="sub">דברים קצרים ששווה להכיר.</p><div class="tp">${tips.map((t) => `<a href="${esc(t.url)}"><small>${esc(t.kind)}</small><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p></a>`).join('')}</div></section></div>
 <div class="ads">${ad('sidebar')}${ad('story')}</div>`;
 fs.writeFileSync(path.join(root, 'index.html'), page({
