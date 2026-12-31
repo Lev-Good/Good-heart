@@ -40,14 +40,14 @@ ${ad('header')}
 fs.writeFileSync(path.join(root, 'index.html'), page({
   title: 'בניית אתרים, תוכנות ואוטומציות | לב טוב דיגיטל',
   desc: `בניית אתרים, תוכנות למחשב, אוטומציות ותוספי כרום לציבור החרדי, במחיר נוח ובהתאמה לסינון. בנוסף, קטלוג של ${projects.length} כלים, רובם בחינם.`,
-  path: '', body: home,
+  path: '', icons: true, body: home,
   schema: [{ '@type': 'WebSite', name: 'לב טוב דיגיטל', url: SITE, inLanguage: 'he' }, { '@type': 'ProfessionalService', name: 'לב טוב דיגיטל', url: SITE, email: EMAIL, logo: SITE + 'favicon.png', image: SITE + 'assets/og.png', description: 'בניית אתרים, תוכנות, אוטומציות ותוספי כרום' }]
 }), 'utf8');
 
 fs.writeFileSync(path.join(root, 'software.html'), page({
   title: 'קטלוג תוכנות, תוספים וכלים | לב טוב דיגיטל',
   desc: `${projects.length} תוכנות למחשב, תוספים לדפדפן, אתרים ואוטומציות שפיתח לב טוב דיגיטל. רובם בחינם, עם הסבר והורדה לכל כלי.`,
-  path: 'software.html', schema: [crumbs([['דף הבית', SITE], ['קטלוג', SITE + 'software.html']])],
+  path: 'software.html', icons: true, schema: [crumbs([['דף הבית', SITE], ['קטלוג', SITE + 'software.html']])],
   body: `<div class="band"><div class="w"><nav class="cr" aria-label="מיקום באתר"><a href="index.html">דף הבית</a><span>›</span><span aria-current="page">קטלוג</span></nav><div><h1>קטלוג הכלים</h1><p>${projects.length} תוכנות, תוספים וכלים שבניתי. רובם בחינם.</p></div></div></div><section class="w" style="padding-top:28px">${ad('header')}${catalog(projects, 0, dl.projects)}</section><div class="ads">${ad('sidebar')}${ad('story')}</div>`
 }), 'utf8');
 console.log('נבנו index.html ו-software.html');

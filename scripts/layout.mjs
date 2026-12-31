@@ -36,7 +36,7 @@ ${schema.map((s) => `<script type="application/ld+json">${JSON.stringify({ '@con
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
-${icons ? '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">\n' : ''}<link rel="stylesheet" href="${base}src/styles/site.css?v=8">
+${icons ? '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">\n' : ''}<link rel="stylesheet" href="${base}src/styles/site.css?v=9">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EPXMHXC2SW"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-EPXMHXC2SW');</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NCWH7BZB"></script>
@@ -69,8 +69,8 @@ export const typeOf = (p) => p.type || TYPE[p.category];
 /** הקטלוג לפי קטגוריות, עם חיפוש וסינון. limit = להציג בהתחלה רק כמה כלים בכל קטגוריה */
 export function catalog(projects, limit, downloads) {
   const groups = topics.map((t) => [t, projects.filter((p) => p.topic === t.id).sort((a, b) => rank(a) - rank(b))]);
-  return `<div class="fl"><input id="q" type="search" placeholder="חיפוש בקטלוג" aria-label="חיפוש בקטלוג"><button type="button" aria-pressed="true" data-f="all">הכול</button>${topics.map((t) => `<button type="button" aria-pressed="false" data-f="${t.id}">${t.label}</button>`).join('')}${downloads ? '<select id="so" aria-label="מיון"><option value="">מיון: לפי קטגוריות</option><option value="d">הכי פופולריים</option><option value="a">לפי א־ב</option></select>' : ''}</div>
-${groups.map(([t, list]) => `<div class="gr" data-t="${t.id}"><h3>${t.label}</h3><p>${t.intro}</p><div class="ct">${list.map((p) => item(p, 'p/', downloads?.[p.id])).join('\n')}</div></div>`).join('\n')}
+  return `<div class="fl"><input id="q" type="search" placeholder="חיפוש בקטלוג" aria-label="חיפוש בקטלוג"><button type="button" aria-pressed="true" data-f="all">הכול</button>${topics.map((t) => `<button type="button" aria-pressed="false" data-f="${t.id}" style="--c:light-dark(${t.color[0]},${t.color[1]})"><i class="${t.icon}" aria-hidden="true"></i>${t.label}</button>`).join('')}${downloads ? '<select id="so" aria-label="מיון"><option value="">מיון: לפי קטגוריות</option><option value="d">הכי פופולריים</option><option value="a">לפי א־ב</option></select>' : ''}</div>
+${groups.map(([t, list]) => `<div class="gr" data-t="${t.id}" style="--c:light-dark(${t.color[0]},${t.color[1]})"><h3><i class="${t.icon}" aria-hidden="true"></i>${t.label}</h3><p>${t.intro}</p><div class="ct">${list.map((p) => item(p, 'p/', downloads?.[p.id])).join('\n')}</div></div>`).join('\n')}
 <div class="ct" id="flat" hidden></div>
 <p id="none" hidden>לא נמצא כלי כזה. אפשר לנסות מילה אחרת, או לבקש ממני לבנות אותו.</p>
 <button class="btn" id="more" type="button" hidden></button>
@@ -81,5 +81,9 @@ let total=0,cut=false;const seen={};its.forEach(a=>{const ok=hit(a);if(ok)total+
 flat.hidden=!v;grs.forEach(g=>g.hidden=!!v||!seen[g.dataset.t]);more.hidden=!cut;more.textContent='להצגת כל '+total+' הכלים';none.hidden=total>0};
 bs.forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));q.addEventListener('input',draw);more.addEventListener('click',()=>{lim=999;draw()});so?.addEventListener('change',draw);draw()}</script>`;
 }
-export const item = (p, dir = 'p/', n = 0) => `<a class="it${p.id === 'roshem' ? ' main' : ''}"${installs[p.id] || n ? ` data-d="${installs[p.id] || n}"` : ''} data-t="${p.topic}"${p.enName ? ` data-q="${esc(p.enName)}"` : ''} href="${dir}${p.id}.html"><b>${esc(p.title)}</b><span>${esc(p.subtitle)}${installs[p.id] ? `, ${installs[p.id].toLocaleString('he-IL')} התקנות` : n ? `, ${Number(n).toLocaleString('he-IL')} הורדות` : ''}</span>${typeOf(p) ? `<small>${typeOf(p)}</small>` : ''}<i${priceOf(p) === 'חינם' ? '' : ' class="pay"'}>${esc(priceOf(p))}</i></a>`;
+export const item = (p, dir = 'p/', n = 0) => {
+  const t = topics.find((x) => x.id === p.topic), main = p.id === 'roshem' && dir === 'p/';
+  const count = installs[p.id] ? `, ${installs[p.id].toLocaleString('he-IL')} התקנות` : n ? `, ${Number(n).toLocaleString('he-IL')} הורדות` : '';
+  return `<a class="it${main ? ' main' : ''}"${installs[p.id] || n ? ` data-d="${installs[p.id] || n}"` : ''} data-t="${p.topic}"${p.enName ? ` data-q="${esc(p.enName)}"` : ''} style="--c:light-dark(${t.color[0]},${t.color[1]})" href="${dir}${p.id}.html"><b>${esc(p.title)}</b><i class="${esc(p.icon)}" aria-hidden="true"></i><span>${main ? '<strong>התוכנה המרכזית שלי</strong>' : ''}${esc(p.subtitle)}${count}</span><small>${typeOf(p)}</small><em${priceOf(p) === 'חינם' ? '' : ' class="pay"'}>${esc(priceOf(p))}</em>${main ? '<img src="assets/roshem.webp" width="1600" height="1040" loading="lazy" alt="מסך העבודה של רושם">' : ''}</a>`;
+};
 export const crumbs = (list) => ({ '@type': 'BreadcrumbList', itemListElement: list.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url })) });
