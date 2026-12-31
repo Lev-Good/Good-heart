@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-30T10:01:24.750Z",
-  "totalDownloads": 1705,
+  "updatedAt": "2026-12-31T09:55:36.082Z",
+  "totalDownloads": 1728,
   "projects": {
-    "roshem": 174,
-    "masach-ivri": 22,
+    "roshem": 179,
+    "masach-ivri": 28,
     "personal-kiosk": 62,
     "shitufa": 114,
-    "daily-tasks": 264,
-    "torah-ai": 295,
-    "purification-board": 126,
+    "daily-tasks": 265,
+    "torah-ai": 299,
+    "purification-board": 129,
     "authenticator": 52,
     "goodmusic": 32,
-    "between-times": 283,
+    "between-times": 286,
     "work-clock": 174,
     "backtrack": 4,
-    "channel-center-desktop": 103
+    "channel-center-desktop": 104
   },
   "latestReleases": {
     "roshem": {
@@ -27,13 +27,13 @@
       "htmlUrl": "https://github.com/Lev-Good/roshem-releases/releases/tag/v1.13.0"
     },
     "masach-ivri": {
-      "tag": "v1.6.0",
-      "version": "1.6.0",
-      "name": "v1.6.0",
-      "publishedAt": "2026-12-26T23:30:35Z",
-      "exeUrl": "https://github.com/Lev-Good/masach-ivri-releases/raw/main/MasachIvri-Setup.exe",
+      "tag": "v1.6.1",
+      "version": "1.6.1",
+      "name": "מסך עברי 1.6.1",
+      "publishedAt": "2026-12-30T11:11:19Z",
+      "exeUrl": "https://github.com/Lev-Good/masach-ivri-releases/releases/download/v1.6.1/MasachIvri-Setup.exe",
       "zipUrl": null,
-      "htmlUrl": "https://github.com/Lev-Good/masach-ivri-releases"
+      "htmlUrl": "https://github.com/Lev-Good/masach-ivri-releases/releases/tag/v1.6.1"
     },
     "personal-kiosk": {
       "tag": "v1.7.0-rc.1",
