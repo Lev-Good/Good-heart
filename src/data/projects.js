@@ -81,8 +81,8 @@ export const projects = [
     "extra": "<h2>רושם או זמן עבודה ונוכחות?</h2><p>שתי התוכנות בחינם, ובלי קוד הפעלה. רושם היא החדשה והמתקדמת יותר, ולרוב האנשים היא הבחירה הנכונה. מי שצריך חישוב מעשר ימצא אותו ב<a href=\"work-clock.html\">זמן עבודה ונוכחות</a>.</p><div class=\"cmp\"><table><thead><tr><th></th><th>רושם</th><th>זמן עבודה ונוכחות</th></tr></thead><tbody><tr><th>פיתוח</th><td>מתעדכנת ומקבלת תכונות חדשות</td><td>זמינה, אבל כבר לא מתפתחת</td></tr><tr><th>צ'אט AI בעברית</th><td>יש</td><td>אין</td></tr><tr><th>הוצאות ורווח לפי לקוח</th><td>יש</td><td>אין</td></tr><tr><th>כמה שעונים במקביל</th><td>יש</td><td>אין</td></tr><tr><th>עורכי משנה ומחיר קבוע לעבודה</th><td>יש</td><td>אין</td></tr><tr><th>חישוב צדקה ומעשר</th><td>אין</td><td>יש</td></tr></tbody></table></div>",
     "links": [
       {
-        "text": "הורדה חינם לווינדוס (v1.13.0)",
-        "url": "https://github.com/Lev-Good/roshem-releases/releases/download/v1.13.0/WorkTime_1.13.0_x64-setup.exe",
+        "text": "הורדה חינם לווינדוס (v1.14.0)",
+        "url": "https://github.com/Lev-Good/roshem-releases/releases/download/v1.14.0/WorkTime_1.14.0_x64-setup.exe",
         "className": "btn-primary"
       },
       {

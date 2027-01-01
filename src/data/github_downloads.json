@@ -1,30 +1,30 @@
 {
-  "updatedAt": "2026-12-31T09:55:36.082Z",
-  "totalDownloads": 1728,
+  "updatedAt": "2027-01-01T10:24:05.186Z",
+  "totalDownloads": 1806,
   "projects": {
-    "roshem": 179,
-    "masach-ivri": 28,
+    "roshem": 212,
+    "masach-ivri": 56,
     "personal-kiosk": 62,
     "shitufa": 114,
-    "daily-tasks": 265,
-    "torah-ai": 299,
-    "purification-board": 129,
-    "authenticator": 52,
-    "goodmusic": 32,
+    "daily-tasks": 267,
+    "torah-ai": 304,
+    "purification-board": 131,
+    "authenticator": 54,
+    "goodmusic": 34,
     "between-times": 286,
     "work-clock": 174,
-    "backtrack": 4,
-    "channel-center-desktop": 104
+    "backtrack": 5,
+    "channel-center-desktop": 107
   },
   "latestReleases": {
     "roshem": {
-      "tag": "v1.13.0",
-      "version": "1.13.0",
-      "name": "רושם v1.13.0",
-      "publishedAt": "2026-12-22T10:16:36Z",
-      "exeUrl": "https://github.com/Lev-Good/roshem-releases/releases/download/v1.13.0/WorkTime_1.13.0_x64-setup.exe",
+      "tag": "v1.14.0",
+      "version": "1.14.0",
+      "name": "רושם v1.14.0",
+      "publishedAt": "2027-01-01T06:46:04Z",
+      "exeUrl": "https://github.com/Lev-Good/roshem-releases/releases/download/v1.14.0/WorkTime_1.14.0_x64-setup.exe",
       "zipUrl": null,
-      "htmlUrl": "https://github.com/Lev-Good/roshem-releases/releases/tag/v1.13.0"
+      "htmlUrl": "https://github.com/Lev-Good/roshem-releases/releases/tag/v1.14.0"
     },
     "masach-ivri": {
       "tag": "v1.6.1",
